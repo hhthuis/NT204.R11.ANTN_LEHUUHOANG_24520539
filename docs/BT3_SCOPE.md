@@ -6,9 +6,10 @@
 DetectionEvent; ghi rõ cú pháp hỗ trợ và policy lỗi. Mã tại
 [ids/engine/models.py](../ids/engine/models.py).
 
-**Chưa thực hiện:** config loader, adapter, suy luận role, rule loader/parser/
-validator/indexer, matcher, evaluator, detection generator hay nối CLI/pipeline.
-Task này không hoàn thành case nào trong TC01–TC14. Tên các keyword dưới đây
+**Tại mốc Task 01** chưa có adapter hoặc suy luận role; Task 02 đã bổ sung hai
+phần này, xem mục 7. Chưa có config loader, rule loader/parser/validator/indexer,
+matcher, evaluator, detection generator hay nối CLI/pipeline.
+Hai task nền tảng chưa hoàn thành case nào trong TC01–TC14. Tên các keyword dưới đây
 là phạm vi sẽ triển khai ở task tương ứng, không phải tính năng hiện đã chạy.
 
 ## 2. Các model và quan hệ
@@ -140,6 +141,81 @@ Kiểm tra riêng hợp đồng bằng:
 Các test này không chạy parser, không tìm content và không chứng minh Detection
 Generator đã hoạt động. Formal TC01–TC14 sẽ có kết quả riêng ở TEST/BT3/ khi làm
 đến module tương ứng.
+
+## 7. Task 02 — Adapter và flow context
+
+API đã có trong [ids/engine/adapter.py](../ids/engine/adapter.py):
+
+```python
+from ids.engine.adapter import adapt_event
+
+saved = tracker.track(preprocessed_event)
+result = adapt_event(saved, tracker)  # Cùng thread, ngay sau tracking.
+if result.engine_input is not None:
+    engine_input = result.engine_input
+    # Task sau mới đưa engine_input vào evaluator.
+# Caller cần giữ result.issues để ghi log, không bỏ qua âm thầm.
+```
+
+`AdapterResult.engine_input=None` khi metadata cơ bản unsafe. Payload/context
+không khả dụng chỉ làm mất capability tương ứng; issue có code/message.
+Không sửa event của bài 2, không thay status/errors cũ hoặc tăng counters.
+Adapter không thực hiện tracking lần nữa, không tạo flow giả và không import Scapy.
+
+| Dữ liệu sau adapt | Ý nghĩa |
+|---|---|
+| engine_input.event.normalized.network/transport | Metadata đã đối chiếu raw IP/port/protocol/flags |
+| engine_input.event.normalized.timestamp | Timestamp UTC được đối chiếu raw |
+| engine_input.buffers["payload"] | Full payload bytes sau khôi phục Base64; không dùng preview |
+| engine_input.event.normalized.payload_length | Độ dài buffer đã xác minh; None khi buffer không khả dụng |
+| engine_input.flow.record | Snapshot đầy đủ FlowRecord: state, counters, thời gian, duration |
+| engine_input.flow.direction | forward/backward; chưa tự diễn giải thành client/server |
+| engine_input.flow.client/server/role_reason | Endpoint và bằng chứng; None nếu chưa biết hoặc mâu thuẫn |
+| engine_input.flow.established | True/False/None theo bằng chứng TCP, độc lập với role |
+
+Adapter bổ sung payload_length vào bản sao normalized; khi raw TCP flags thiếu,
+thay flags=[] mà normalizer bài 2 tạo ra bằng flags=None trong bản sao engine.
+Điều này phân biệt cờ chưa biết với packet thực sự có zero flags. UDP flags=None.
+Raw event và output JSONL bài 2 không bị thay đổi.
+
+Payload limit mặc định 1 MiB, thay được bằng tham số max_payload_bytes; đây không
+phải một config subsystem mới. Kiểm tra declared length và độ dài chuỗi Base64
+trước cấp phát bytes; sai Base64, length mismatch, thiếu hoặc vượt giới hạn thì
+không có payload buffer/payload_length và có issue. Không cắt ngắn rồi báo đủ.
+
+FlowTracker.snapshot_for(saved) tra theo key, chỉ trả snapshot của observation
+mới nhất trong flow, cùng ID/direction/state và metadata quan sát. Event cũ
+không đọc được thống kê mới hơn dù state chưa đổi; flow đã expire/remove/finish
+hoặc generation mới cũng không trả context cũ. API dành cho một stream với
+packet_id phân biệt các observation, gọi cùng thread ngay sau track(); không
+phải cơ chế xác thực chống giả mạo hoặc replay nhiều capture có ID trùng nhau.
+
+Bằng chứng được giữ trong tracker theo vòng đời, không có cache role không
+giới hạn riêng ở adapter. Remove/expiry/capacity/finish dọn role và observation;
+generation mới bắt đầu lại evidence. Thay đổi role được chuẩn bị trước commit
+record để lỗi transition không cập nhật nửa chừng.
+
+| Bằng chứng | Xác định role |
+|---|---|
+| SYN không ACK/FIN/RST | src là client |
+| SYN/ACK không FIN/RST | src là server, kể cả capture bắt đầu ở SYN/ACK |
+| HTTP request / response | src là client / server |
+| DNS query / response | src là client / server |
+| SMTP command / response | src là client / server |
+| Port thấp/cao, chỉ ACK, SMTP DATA/MIME, UDP chưa nhận diện | Không đủ bằng chứng |
+| Bằng chứng trái ngược trong cùng lifetime | Xóa client/server; giữ unknown tới lifetime mới, có issue |
+
+Application hint chỉ dùng khi protocol/kind normalized giữ đúng identity từ
+parser. Đây là nhận diện bảo thủ từ packet đã parse, không xác thực danh tính
+client/server và không mô phỏng toàn bộ protocol session.
+
+Establishment: HANDSHAKE=False; đã thấy ESTABLISHED thì giữ True khi CLOSING;
+CLOSED/RESET=False; chỉ ACK/FIN giữa phiên chưa có handshake=None; UDP=None.
+Role từ HTTP request không tự chứng minh TCP established.
+
+Evidence/log: [TEST/BT3/task02/](../TEST/BT3/task02/README.md). Kiểm thử bằng model
+và 7 PCAP có sẵn đi qua pipeline bài 2. Chưa có Flow Matcher nên chưa tính TC08
+hoàn thành. Chưa nối Adapter vào CLI/pipeline runtime; đây là bước tích hợp sau.
 
 ## Nguồn đối chiếu
 

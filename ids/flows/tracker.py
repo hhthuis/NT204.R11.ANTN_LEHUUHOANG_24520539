@@ -10,8 +10,10 @@ from ipaddress import ip_address
 from ids.config import CapacityPolicy, TrackerConfig
 from ids.flows.expiry import idle_timeout, is_expired, utc_time
 from ids.flows.models import Endpoint, FlowDirection, FlowKey, FlowProtocol, FlowRecord, TcpState
+from ids.flows.roles import FlowSnapshot, RoleEvidence, update_roles
 from ids.flows.statistics import update_statistics
 from ids.flows.tcp import TcpClose, TcpHandshake, update_close, update_handshake
+from ids.models import ApplicationInfo
 from ids.preprocessors.validation import TCP_FLAGS, validate_packet
 from ids.processing_models import (
     PreprocessStatus, ProcessedEvent, ProcessingAction, ProcessingError, ProcessingStage,
@@ -128,6 +130,8 @@ class FlowTracker:
         self._generations: dict[FlowKey, int] = {}
         self._tcp_handshakes: dict[FlowKey, TcpHandshake] = {}
         self._tcp_closes: dict[FlowKey, TcpClose] = {}
+        self._roles: dict[FlowKey, RoleEvidence] = {}
+        self._last_observations: dict[FlowKey, tuple[int, _TrackingInput]] = {}
         self._completed_flows: list[FlowRecord] = []
         self._completed_meta: dict[str, dict] = {}
         self._watermark: datetime | None = None
@@ -150,6 +154,27 @@ class FlowTracker:
         """Legacy inspection view: record fields for residents and pending lifetimes."""
         records = [*self._completed_flows, *self._active_flows.values()]
         return [record.to_dict() for record in sorted(records, key=lambda flow: flow.flow_id)]
+
+    def snapshot_for(self, event: ProcessedEvent) -> FlowSnapshot | None:
+        """Read this flow's latest observation without scanning the table.
+
+        Call immediately after track(), on the same processing thread. Old
+        packets cannot read later statistics, expired records or a new lifetime.
+        Packet IDs identify observations in the tracker's single input stream.
+        """
+        try:
+            if not isinstance(event, ProcessedEvent) or event.flow is None:
+                return None
+            data = _tracking_input(event)
+            record = self._active_flows.get(data.key)
+            if record is None or self._last_observations.get(data.key) != (event.packet.packet_id, data):
+                return None
+            direction = FlowDirection.FORWARD if (data.src, data.dst) == (record.endpoint_a, record.endpoint_b) else FlowDirection.BACKWARD
+            if (event.flow.flow_id, event.flow.direction, event.flow.state) != (record.flow_id, direction, record.state):
+                return None
+            return FlowSnapshot(deepcopy(record), self._roles[data.key])
+        except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+            return None
 
     def pending_summary(self) -> dict | None:
         """Peek one detached summary; acknowledge only after a successful write."""
@@ -176,6 +201,8 @@ class FlowTracker:
         flow = self._active_flows.pop(key, None)
         self._tcp_handshakes.pop(key, None)
         self._tcp_closes.pop(key, None)
+        self._roles.pop(key, None)
+        self._last_observations.pop(key, None)
         return deepcopy(flow) if flow is not None else None
 
     def _now(self, value: datetime) -> datetime:
@@ -297,12 +324,23 @@ class FlowTracker:
                 state, close = update_close(state, TcpClose() if is_new else self._tcp_closes[key],
                                            direction=direction, flags=data.flags)
                 updated = replace(updated, state=state)
+            application = processed.normalized.get("application")
+            kind = application.get("kind") if isinstance(application, dict) else None
+            raw_application = processed.packet.application
+            if not (isinstance(raw_application, ApplicationInfo) and isinstance(raw_application.protocol, str)
+                    and raw_application.protocol.strip().upper() == data.application and raw_application.kind == kind):
+                kind = None  # Only use application identity preserved from the parser.
+            roles = update_roles(RoleEvidence() if is_new else self._roles[key],
+                                 protocol=key.protocol, src=src, dst=dst, flags=data.flags,
+                                 application=data.application, kind=kind, state=updated.state)
             processed.flow = updated.association(direction)
             # No mutations above this line: transition failures cannot partially expire/evict.
             self._queue(completed)
             for candidate in removals:
                 self.remove_flow(candidate)
             self._active_flows[key] = updated
+            self._roles[key] = roles
+            self._last_observations[key] = (processed.packet.packet_id, data)
             if key.protocol == FlowProtocol.TCP:
                 self._tcp_handshakes[key], self._tcp_closes[key] = handshake, close
             if is_new:

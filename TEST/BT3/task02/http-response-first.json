@@ -1,0 +1,182 @@
+[
+  {
+    "engine_input": {
+      "event": {
+        "packet": {
+          "packet_id": 1,
+          "timestamp": "2026-09-17T12:35:39.129485Z",
+          "source": {
+            "type": "pcap",
+            "name": "http-response.pcap"
+          },
+          "captured_length": 167,
+          "schema_version": "1.0",
+          "wire_length": 167,
+          "network": {
+            "protocol": "IPv4",
+            "src_ip": "10.0.0.2",
+            "dst_ip": "10.0.0.1",
+            "ttl": 64,
+            "packet_length": 153,
+            "identification": 1,
+            "flags": [],
+            "fragment_offset": 0
+          },
+          "transport": {
+            "protocol": "TCP",
+            "src_port": 8080,
+            "dst_port": 51002,
+            "fields": {
+              "sequence_number": 5001,
+              "acknowledgment_number": 6001,
+              "flags": [
+                "PSH",
+                "ACK"
+              ],
+              "window_size": 8192,
+              "header_length": 20,
+              "checksum": 46435
+            }
+          },
+          "application": {
+            "protocol": "HTTP",
+            "kind": "response",
+            "fields": {
+              "start_line": "HTTP/1.1 200 OK",
+              "headers": {
+                "server": "IDS-Test/1.0",
+                "content-type": "text/plain; charset=utf-8",
+                "content-length": "11"
+              },
+              "body": "Hello, IDS!",
+              "body_base64": "SGVsbG8sIElEUyE=",
+              "body_length": 11,
+              "content_length": 11,
+              "remaining_bytes": 0,
+              "message_complete": true,
+              "version": "HTTP/1.1",
+              "status_code": 200,
+              "reason_phrase": "OK"
+            }
+          },
+          "payload": {
+            "length": 113,
+            "base64": "SFRUUC8xLjEgMjAwIE9LDQpTZXJ2ZXI6IElEUy1UZXN0LzEuMA0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PXV0Zi04DQpDb250ZW50LUxlbmd0aDogMTENCg0KSGVsbG8sIElEUyE=",
+            "preview": "HTTP/1.1 200 OK\r\nServer: IDS-Test/1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 11\r\n\r\nHello, IDS!",
+            "truncated": false
+          },
+          "parse_status": "ok",
+          "errors": []
+        },
+        "schema_version": "1.0",
+        "decoded": {
+          "http": {
+            "uri": null,
+            "form": null,
+            "html": {
+              "text": "Hello, IDS!",
+              "charset": "utf-8",
+              "status": "ok",
+              "errors": []
+            },
+            "status": "ok",
+            "errors": []
+          }
+        },
+        "normalized": {
+          "timestamp": "2026-09-17T12:35:39.129485Z",
+          "captured_length": 167,
+          "network": {
+            "protocol": "IPv4",
+            "src_ip": "10.0.0.2",
+            "dst_ip": "10.0.0.1"
+          },
+          "transport": {
+            "protocol": "TCP",
+            "src_port": 8080,
+            "dst_port": 51002,
+            "flags": [
+              "PSH",
+              "ACK"
+            ]
+          },
+          "application": {
+            "protocol": "HTTP",
+            "kind": "response",
+            "fields": {
+              "headers": {
+                "server": [
+                  "IDS-Test/1.0"
+                ],
+                "content-type": [
+                  "text/plain; charset=utf-8"
+                ],
+                "content-length": [
+                  "11"
+                ]
+              }
+            }
+          },
+          "payload_length": 113
+        },
+        "decode_status": "ok",
+        "preprocess_status": "valid",
+        "processing_action": "track",
+        "reason": null,
+        "flow": {
+          "flow_id": "flow-033e0f58179a3c70779f292257230cf2cf835550cd1ffd90992580ba6d8b531e",
+          "direction": "forward",
+          "state": "NEW"
+        },
+        "errors": []
+      },
+      "flow": {
+        "record": {
+          "flow_id": "flow-033e0f58179a3c70779f292257230cf2cf835550cd1ffd90992580ba6d8b531e",
+          "protocol": "TCP",
+          "endpoint_a": {
+            "ip": "10.0.0.2",
+            "port": 8080
+          },
+          "endpoint_b": {
+            "ip": "10.0.0.1",
+            "port": 51002
+          },
+          "start_time": "2026-09-17T12:35:39.129485Z",
+          "last_seen": "2026-09-17T12:35:39.129485Z",
+          "application_protocol": "HTTP",
+          "packet_count": 1,
+          "byte_count": 167,
+          "forward_packet_count": 1,
+          "forward_byte_count": 167,
+          "backward_packet_count": 0,
+          "backward_byte_count": 0,
+          "syn_count": 0,
+          "ack_count": 1,
+          "fin_count": 0,
+          "rst_count": 0,
+          "state": "NEW",
+          "duration": 0.0
+        },
+        "direction": "forward",
+        "established": null,
+        "client": {
+          "ip": "10.0.0.1",
+          "port": 51002
+        },
+        "server": {
+          "ip": "10.0.0.2",
+          "port": 8080
+        },
+        "role_reason": "http_response"
+      },
+      "buffers": {
+        "payload": {
+          "base64": "SFRUUC8xLjEgMjAwIE9LDQpTZXJ2ZXI6IElEUy1UZXN0LzEuMA0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PXV0Zi04DQpDb250ZW50LUxlbmd0aDogMTENCg0KSGVsbG8sIElEUyE=",
+          "length": 113
+        }
+      }
+    },
+    "issues": []
+  }
+]

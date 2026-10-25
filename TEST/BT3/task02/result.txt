@@ -1,0 +1,92 @@
+BT3 Phase 1 Task 02 — Adapter and flow context — 2026-10-25
+No rule matching or Detection Event generation is performed.
+
+Command: <repo>/venv/bin/python -m tests.bt3.reproduce_task02
+http-url: PASS; events=5; flow contexts=4
+tcp-handshake: PASS; events=3; flow contexts=3
+tcp-fin: PASS; events=7; flow contexts=7
+tcp-rst: PASS; events=4; flow contexts=4
+dns-udp: PASS; events=2; flow contexts=2
+http-response-first: PASS; events=1; flow contexts=1
+smtp-response-first: PASS; events=4; flow contexts=4
+Task 02 replay PASS; Adapter only, no rule matching or detections
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_adapter.py tests/bt3/test_adapter_pipeline.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/lehuuhoang/NT204/IDPS---NT204.R11.ANTN/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/lehuuhoang/NT204/IDPS---NT204.R11.ANTN
+collecting ... collected 51 items
+
+tests/bt3/test_adapter.py::test_binary_payload_normalized_metadata_flags_and_live_statistics_are_available_without_mutation PASSED [  1%]
+tests/bt3/test_adapter.py::test_handshake_roles_state_counters_and_establishment_survive_closing_then_end PASSED [  3%]
+tests/bt3/test_adapter.py::test_response_first_or_syn_ack_first_can_make_endpoint_a_the_server[UNKNOWN-None-TCP-flags0-tcp_syn_ack] PASSED [  5%]
+tests/bt3/test_adapter.py::test_response_first_or_syn_ack_first_can_make_endpoint_a_the_server[HTTP-response-TCP-flags1-http_response] PASSED [  7%]
+tests/bt3/test_adapter.py::test_response_first_or_syn_ack_first_can_make_endpoint_a_the_server[DNS-response-UDP-flags2-dns_response] PASSED [  9%]
+tests/bt3/test_adapter.py::test_response_first_or_syn_ack_first_can_make_endpoint_a_the_server[SMTP-response-TCP-flags3-smtp_response] PASSED [ 11%]
+tests/bt3/test_adapter.py::test_application_request_provides_roles_without_claiming_tcp_handshake[HTTP-request-TCP] PASSED [ 13%]
+tests/bt3/test_adapter.py::test_application_request_provides_roles_without_claiming_tcp_handshake[DNS-query-UDP] PASSED [ 15%]
+tests/bt3/test_adapter.py::test_application_request_provides_roles_without_claiming_tcp_handshake[SMTP-command-TCP] PASSED [ 17%]
+tests/bt3/test_adapter.py::test_generic_udp_and_midstream_tcp_fin_do_not_guess_roles_from_ports_or_claim_not_established PASSED [ 19%]
+tests/bt3/test_adapter.py::test_conflicting_role_evidence_is_unknown_until_new_lifetime PASSED [ 21%]
+tests/bt3/test_adapter.py::test_reset_ends_establishment_but_does_not_change_previously_exported_context PASSED [ 23%]
+tests/bt3/test_adapter.py::test_older_same_state_event_does_not_receive_later_flow_statistics PASSED [ 25%]
+tests/bt3/test_adapter.py::test_role_and_observation_evidence_are_cleaned_when_flow_leaves_the_table[expire] PASSED [ 27%]
+tests/bt3/test_adapter.py::test_role_and_observation_evidence_are_cleaned_when_flow_leaves_the_table[finish] PASSED [ 29%]
+tests/bt3/test_adapter.py::test_role_and_observation_evidence_are_cleaned_when_flow_leaves_the_table[remove] PASSED [ 31%]
+tests/bt3/test_adapter.py::test_role_and_observation_evidence_are_cleaned_when_flow_leaves_the_table[capacity] PASSED [ 33%]
+tests/bt3/test_adapter.py::test_expired_same_key_gets_fresh_roles_and_statistics PASSED [ 35%]
+tests/bt3/test_adapter.py::test_skipped_event_does_not_poison_roles_or_change_latest_snapshot PASSED [ 37%]
+tests/bt3/test_adapter.py::test_role_transition_failure_is_atomic_for_record_and_private_evidence PASSED [ 39%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>0] PASSED [ 41%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>1] PASSED [ 43%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>2] PASSED [ 45%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>3] PASSED [ 47%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>4] PASSED [ 49%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>5] PASSED [ 50%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>6] PASSED [ 52%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>7] PASSED [ 54%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>8] PASSED [ 56%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>9] PASSED [ 58%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>10] PASSED [ 60%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>11] PASSED [ 62%]
+tests/bt3/test_adapter.py::test_unsafe_or_inconsistent_normalized_metadata_is_rejected_without_crashing[<lambda>12] PASSED [ 64%]
+tests/bt3/test_adapter.py::test_payload_errors_keep_safe_header_input_but_remove_payload_capability[None-1-payload_unavailable] PASSED [ 66%]
+tests/bt3/test_adapter.py::test_payload_errors_keep_safe_header_input_but_remove_payload_capability[%-1-payload_base64_invalid] PASSED [ 68%]
+tests/bt3/test_adapter.py::test_payload_errors_keep_safe_header_input_but_remove_payload_capability[False-1-payload_base64_invalid] PASSED [ 70%]
+tests/bt3/test_adapter.py::test_payload_errors_keep_safe_header_input_but_remove_payload_capability[-1-payload_length_mismatch] PASSED [ 72%]
+tests/bt3/test_adapter.py::test_payload_errors_keep_safe_header_input_but_remove_payload_capability[QQ==-0-payload_length_mismatch] PASSED [ 74%]
+tests/bt3/test_adapter.py::test_payload_errors_keep_safe_header_input_but_remove_payload_capability[QQ==--1-payload_metadata_invalid] PASSED [ 76%]
+tests/bt3/test_adapter.py::test_missing_payload_metadata_is_unavailable_while_empty_payload_is_a_real_buffer PASSED [ 78%]
+tests/bt3/test_adapter.py::test_payload_limit_is_enforced_before_base64_allocation PASSED [ 80%]
+tests/bt3/test_adapter.py::test_missing_flags_remain_unknown_instead_of_matching_flags_zero PASSED [ 82%]
+tests/bt3/test_adapter.py::test_flow_context_is_optional_and_unavailable_context_is_not_fabricated PASSED [ 84%]
+tests/bt3/test_adapter.py::test_adapter_import_does_not_load_scapy_or_pyshark PASSED [ 86%]
+tests/bt3/test_adapter_pipeline.py::test_adapter_consumes_real_lab2_pipeline_output_from_existing_pcaps[http-url] PASSED [ 88%]
+tests/bt3/test_adapter_pipeline.py::test_adapter_consumes_real_lab2_pipeline_output_from_existing_pcaps[tcp-handshake] PASSED [ 90%]
+tests/bt3/test_adapter_pipeline.py::test_adapter_consumes_real_lab2_pipeline_output_from_existing_pcaps[tcp-fin] PASSED [ 92%]
+tests/bt3/test_adapter_pipeline.py::test_adapter_consumes_real_lab2_pipeline_output_from_existing_pcaps[tcp-rst] PASSED [ 94%]
+tests/bt3/test_adapter_pipeline.py::test_adapter_consumes_real_lab2_pipeline_output_from_existing_pcaps[dns-udp] PASSED [ 96%]
+tests/bt3/test_adapter_pipeline.py::test_adapter_consumes_real_lab2_pipeline_output_from_existing_pcaps[http-response-first] PASSED [ 98%]
+tests/bt3/test_adapter_pipeline.py::test_adapter_consumes_real_lab2_pipeline_output_from_existing_pcaps[smtp-response-first] PASSED [100%]
+
+============================== 51 passed in 0.69s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 24%]
+........................................................................ [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 48%]
+........................................................................ [ 56%]
+........................................................................ [ 64%]
+........................................................................ [ 72%]
+........................................................................ [ 80%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+..............................                                           [100%]
+894 passed in 9.60s
+Exit code: 0

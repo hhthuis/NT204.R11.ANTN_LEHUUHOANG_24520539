@@ -9,8 +9,8 @@ Bài tập 2 bổ sung Decoder → Preprocessor → Flow Tracker, cấu hình TO
 ProcessedEvent và flow summary JSONL. CLI `--mode processed` chạy pipeline này
 cho PCAP hoặc interface; mode mặc định `parser` chạy bài 1.
 
-**Tiến độ hiện tại:** Task 01–17 đã triển khai; bài 1 đạt 12/12 case bắt buộc,
-bài 2 đạt T01–T14 (14/14). Toàn bộ suite **838 passed**. Task 17 có 13 lần chạy
+**Bài 1–2:** Task 01–17 bài 2 đã triển khai; bài 1 đạt 12/12 case bắt buộc,
+bài 2 đạt T01–T14 (14/14). Suite tại mốc hoàn thành bài 2 **838 passed**. Task 17 có 13 lần chạy
 CLI PCAP với 93 events/21 summaries; live được kiểm thử mô phỏng, chưa có
 bằng chứng capture thật trong task này. Xem [kết quả Task 17](TEST/lab02/task17/README.md).
 Các mục theo task bên dưới ghi kết quả tại thời điểm hoàn thành từng task;
@@ -28,6 +28,25 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
   Kết quả: **5 passed**; toàn bộ suite **843 passed**. Log tại
   [TEST/BT3/task01/](TEST/BT3/task01/README.md).
   Bước tiếp theo: Task 02 — Adapter và flow context.
+
+### Bài 3 — Giai đoạn 1, Task 02: Adapter và flow context
+
+- `ids/engine/adapter.py`: adapt_event() lấy normalized metadata, đối chiếu với
+  raw event, khôi phục full payload bytes và tạo EngineInput. Lỗi metadata trả
+  input=None; payload/context thiếu chỉ mất capability đó, kèm issues.
+- `ids/flows/roles.py`: bằng chứng SYN/SYN-ACK, HTTP/DNS/SMTP request/response
+  để nhận diện client/server; không đoán theo port hoặc forward. Mâu thuẫn giữ
+  unknown đến generation mới. Establishment được giữ khi TCP chuyển CLOSING.
+- `FlowTracker.snapshot_for(event)` trả state/statistics đúng observation; từ
+  chối event cũ/final context. Role/observation được dọn khi flow rời bảng.
+- Adapter không import Scapy, không gọi parser/tracker lần nữa và không sửa
+  output bài 2. API sẵn sàng để evaluator dùng sau; chưa nối CLI/detection.
+- 7 PCAP replay tạo 26 EngineInput/25 contexts. Có kiểm thử metadata/payload lỗi,
+  role unknown/conflict, stale snapshot, lifecycle cleanup và Scapy-free import.
+  Kết quả Task 02: **51 passed**; toàn bộ suite hiện tại **894 passed**.
+  [Tài liệu và log Task 02](TEST/BT3/task02/README.md),
+  [interface](docs/BT3_SCOPE.md#7-task-02--adapter-và-flow-context).
+- Bước tiếp theo: Task 03 — Rule Loader. Formal TC01–TC14 bài 3 vẫn 0/14.
 
 ## Trạng thái hiện tại
 
@@ -1004,6 +1023,8 @@ Tiến độ test case bắt buộc: 12/12, đạt 100%.
   detector, pipeline, JSONL writer, kiểm thử tự động và tài liệu kiểm thử.
 - Các phần có sử dụng hỗ trợ AI: `ids/models.py`, `ids/output/jsonl.py`,
   `ids/engine/__init__.py`, `ids/engine/models.py`, `tests/bt3/test_models.py`,
+  `ids/engine/adapter.py`, `ids/flows/roles.py`, `tests/bt3/test_adapter.py`,
+  `tests/bt3/test_adapter_pipeline.py`, `tests/bt3/reproduce_task02.py`,
   `docs/BT3_SCOPE.md`,
   `ids/processing_models.py`, `tests/lab02/test_processing_models.py`,
   `ids/flows/models.py`, `tests/lab02/test_flow_models.py`,
@@ -1058,9 +1079,9 @@ Tiến độ test case bắt buộc: 12/12, đạt 100%.
 
 ## Kế hoạch tiếp theo
 
-1. Kiểm thử traffic thực tế trên interface của máy, lưu events/flows và log
+1. Bài 3 Task 03: Rule Loader đọc file .rules, bỏ dòng trống/comment, giữ source
+   location và hỗ trợ bật/tắt rule/file theo kế hoạch.
+2. Kiểm thử traffic thực tế trên interface của máy, lưu events/flows và log
    thao tác để bổ sung bằng chứng ngoài các PCAP tổng hợp và live mock tests.
-2. Dùng ProcessedEvent/FlowRecord làm đầu vào cho module IDS tiếp theo theo
-   yêu cầu bài tập mới.
 3. Nghiên cứu TCP stream reassembly cho message qua nhiều segment; đây là
    hướng mở rộng từ giới hạn parser hiện tại.

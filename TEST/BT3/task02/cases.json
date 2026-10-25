@@ -1,0 +1,65 @@
+[
+  {
+    "case": "http-url",
+    "input": "TEST/lab02/T01/input.pcap",
+    "input_sha256": "e1ac908766f68d686e87bf811c4fafe28fecc7bf0081e361798eb7f3a3eac1cb",
+    "output": "http-url.json",
+    "events": 5,
+    "contexts": 4,
+    "status": "PASS"
+  },
+  {
+    "case": "tcp-handshake",
+    "input": "TEST/lab02/T07/input.pcap",
+    "input_sha256": "37ee2e4028a41953656ae89a6cde04c37174d93df0b4734a3f6901063e85b7f5",
+    "output": "tcp-handshake.json",
+    "events": 3,
+    "contexts": 3,
+    "status": "PASS"
+  },
+  {
+    "case": "tcp-fin",
+    "input": "TEST/lab02/T09/fin/input.pcap",
+    "input_sha256": "2ae9e28a59be27c026c77d3dafe7590f4c6be53611953068018cbe14cd8613bf",
+    "output": "tcp-fin.json",
+    "events": 7,
+    "contexts": 7,
+    "status": "PASS"
+  },
+  {
+    "case": "tcp-rst",
+    "input": "TEST/lab02/T09/rst/input.pcap",
+    "input_sha256": "9e7dccbad2ce77eaba1779acd0ae0fff73338f5826853ba927e82f7caf784fa9",
+    "output": "tcp-rst.json",
+    "events": 4,
+    "contexts": 4,
+    "status": "PASS"
+  },
+  {
+    "case": "dns-udp",
+    "input": "TEST/lab02/T10/input.pcap",
+    "input_sha256": "05c3448eb3acf1afa6cbd8a1aedf31e8da7de0492942dc422e6fa46388eebfb5",
+    "output": "dns-udp.json",
+    "events": 2,
+    "contexts": 2,
+    "status": "PASS"
+  },
+  {
+    "case": "http-response-first",
+    "input": "TEST/http-response.pcap",
+    "input_sha256": "9209fa382916d4edecff8576eb0485798ff5ce79b0180c75479c4a697f206321",
+    "output": "http-response-first.json",
+    "events": 1,
+    "contexts": 1,
+    "status": "PASS"
+  },
+  {
+    "case": "smtp-response-first",
+    "input": "TEST/smtp-response.pcap",
+    "input_sha256": "ceabcd5611a845087dc093df407faca7f3437c6de562aa130ea0a50624092121",
+    "output": "smtp-response-first.json",
+    "events": 4,
+    "contexts": 4,
+    "status": "PASS"
+  }
+]
