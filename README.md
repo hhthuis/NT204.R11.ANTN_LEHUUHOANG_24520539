@@ -16,6 +16,15 @@ bằng chứng capture thật trong task này. Xem [kết quả Task 17](TEST/la
 Các mục theo task bên dưới ghi kết quả tại thời điểm hoàn thành từng task;
 những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi đó.
 
+### Khai báo sử dụng công cụ AI — Bài 3
+
+| Công cụ | Mục đích | Phần liên quan |
+|---|---|---|
+| Claude Code (Claude Opus 5.5) | Rà soát thiết kế, viết mã nguồn, viết kiểm thử, tạo bằng chứng kiểm thử và tài liệu | Mục 8–9 trong docs/BT3_SCOPE.md; ids/engine/config.py, ids/engine/loader.py, config/engine.toml, rules/local.rules; tests/bt3/test_engine_config.py, tests/bt3/test_loader.py, tests/bt3/reproduce_tc01.py, tests/bt3/test_tc01_rule_loading.py; TEST/BT3/task03/, TEST/BT3/TC01/; các mục README của Task 03 và TC01 |
+
+Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
+này được cập nhật khi các task sau có sử dụng AI.
+
 ### Bài 3 — Giai đoạn 1, Task 01: Model và phạm vi
 
 - Tạo `ids/engine/models.py`: Rule/các điều kiện, EngineInput, FlowContext,
