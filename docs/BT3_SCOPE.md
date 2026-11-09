@@ -403,6 +403,55 @@ trả về **bằng đúng** các rule có protocol/port phù hợp: không bỏ
 Kết quả theo thứ tự nạp, không lặp. IP không đưa vào index; `0.0.0.0/0` và IP
 cụ thể đều để header matcher (Task 07) kiểm tra.
 
+## 13. Task 07 — Header matcher và điều phối matcher
+
+```python
+from collections import Counter
+from ids.engine.matching.matcher import match_rule
+
+calls = Counter()                               # tùy chọn: số lần mỗi stage chạy
+result = match_rule(rule, engine_input, calls)  # MatchResult, không in cảnh báo
+result.status   # MATCH / NO_MATCH / SKIPPED
+result.checks   # stage đã qua, ví dụ ("header:reverse",)
+result.stage, result.code, result.failed  # stage quyết định, mã, field sai
+```
+
+**Header stage** (matching/header.py) tự kiểm tra protocol, IP và port; không
+dựa vào repository vì repository bỏ qua IP.
+
+- Protocol: tcp ↔ TCP, udp ↔ UDP; ip và any áp dụng cho cả hai.
+- IP: any, hoặc IP của event nằm trong network của rule (IP đơn = /32). Parser
+  đã xóa host bit nên 10.0.0.5/24 được hiểu là 10.0.0.0/24.
+- Port: any hoặc start ≤ port ≤ end.
+- `->`: phía nguồn của rule so với nguồn của event, phía đích so với đích.
+- `<>`: thử chiều thuận; nếu sai thì thử chiều đảo, **đổi đồng thời IP và port**
+  của hai đầu. Chỉ đảo IP hoặc chỉ đảo port không khớp. Hai chiều cùng khớp thì
+  ghi forward.
+- NO_MATCH có code header_mismatch và failed: field sai đầu tiên, với `<>` là
+  `forward:<field>` và `reverse:<field>`.
+
+**Kết hợp kết quả các stage** (matching/matcher.py). Thứ tự header → flow →
+flags/dsize → content (stage sau thêm ở Task 08–12):
+
+| Tình huống | Kết quả |
+|---|---|
+| Header sai | NO_MATCH ngay, không stage nào khác chạy |
+| Một stage sau sai chắc chắn | NO_MATCH, kể cả khi stage trước bị skip (biết sai thắng chưa biết) |
+| Không stage nào sai, có stage skip | SKIPPED với lý do skip đầu tiên |
+| Tất cả qua | MATCH kèm checks và bằng chứng content |
+
+Bộ đếm `calls` chỉ tăng khi stage thực sự chạy cho rule đó; Evaluation Engine
+(Task 13) dùng lại cho metrics, TC07 dùng để chứng minh content không chạy.
+
+**Tạm thời, gỡ ở Task 12:** rule có điều kiện mà stage tương ứng chưa được viết
+(contents, flow, flags, dsize) trả SKIPPED với code stage_not_implemented, không
+bao giờ MATCH. Khác SKIPPED do thiếu dữ liệu ở mục 5. Task 12 thêm test bảo đảm
+mọi loại điều kiện trong Rule đều có stage.
+
+**Thứ tự test case thay đổi:** TC07 cần content matcher thật để chứng minh header
+sai thì content không được chạy, nên làm sau Task 09 (sau TC09) thay vì ngay sau
+Task 07.
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).

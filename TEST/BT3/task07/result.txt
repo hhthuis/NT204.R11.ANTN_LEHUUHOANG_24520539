@@ -1,0 +1,70 @@
+BT3 Phase 3 Task 07: header matcher and matcher orchestration — 2026-11-09
+Module tests only; formal TC05 evidence is in TEST/BT3/TC05/. TC07 runs after Task 09.
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_header_matcher.py tests/bt3/test_models.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 36 items
+
+tests/bt3/test_header_matcher.py::test_one_way_rule_matches_only_its_direction PASSED [  2%]
+tests/bt3/test_header_matcher.py::test_bidirectional_rule_matches_both_directions_and_records_orientation PASSED [  5%]
+tests/bt3/test_header_matcher.py::test_bidirectional_swaps_ip_and_port_together[event0-failed0] PASSED [  8%]
+tests/bt3/test_header_matcher.py::test_bidirectional_swaps_ip_and_port_together[event1-failed1] PASSED [ 11%]
+tests/bt3/test_header_matcher.py::test_when_both_orientations_fit_forward_is_recorded PASSED [ 13%]
+tests/bt3/test_header_matcher.py::test_protocol PASSED                   [ 16%]
+tests/bt3/test_header_matcher.py::test_cidr_boundaries[10.0.0.0-True] PASSED [ 19%]
+tests/bt3/test_header_matcher.py::test_cidr_boundaries[10.0.0.1-True] PASSED [ 22%]
+tests/bt3/test_header_matcher.py::test_cidr_boundaries[10.0.0.200-True] PASSED [ 25%]
+tests/bt3/test_header_matcher.py::test_cidr_boundaries[10.0.0.255-True] PASSED [ 27%]
+tests/bt3/test_header_matcher.py::test_cidr_boundaries[9.255.255.255-False] PASSED [ 30%]
+tests/bt3/test_header_matcher.py::test_cidr_boundaries[10.0.1.0-False] PASSED [ 33%]
+tests/bt3/test_header_matcher.py::test_host_bits_cleared_by_parser_still_cover_the_network PASSED [ 36%]
+tests/bt3/test_header_matcher.py::test_zero_prefix_full_prefix_and_single_ip[0.0.0.0/0-203.0.113.9-True] PASSED [ 38%]
+tests/bt3/test_header_matcher.py::test_zero_prefix_full_prefix_and_single_ip[10.0.0.5/32-10.0.0.5-True] PASSED [ 41%]
+tests/bt3/test_header_matcher.py::test_zero_prefix_full_prefix_and_single_ip[10.0.0.5/32-10.0.0.6-False] PASSED [ 44%]
+tests/bt3/test_header_matcher.py::test_zero_prefix_full_prefix_and_single_ip[10.0.0.5-10.0.0.5-True] PASSED [ 47%]
+tests/bt3/test_header_matcher.py::test_zero_prefix_full_prefix_and_single_ip[10.0.0.5-10.0.0.4-False] PASSED [ 50%]
+tests/bt3/test_header_matcher.py::test_port_range_boundaries[1023-False] PASSED [ 52%]
+tests/bt3/test_header_matcher.py::test_port_range_boundaries[1024-True] PASSED [ 55%]
+tests/bt3/test_header_matcher.py::test_port_range_boundaries[2048-True] PASSED [ 58%]
+tests/bt3/test_header_matcher.py::test_port_range_boundaries[2049-False] PASSED [ 61%]
+tests/bt3/test_header_matcher.py::test_failing_field_is_named[alert tcp any 80 -> any any-failed0] PASSED [ 63%]
+tests/bt3/test_header_matcher.py::test_failing_field_is_named[alert tcp any any -> 10.9.9.9 any-failed1] PASSED [ 66%]
+tests/bt3/test_header_matcher.py::test_failing_field_is_named[alert tcp any any -> any 443-failed2] PASSED [ 69%]
+tests/bt3/test_header_matcher.py::test_header_only_rule_matches_with_checks PASSED [ 72%]
+tests/bt3/test_header_matcher.py::test_header_failure_stops_immediately_even_with_other_conditions PASSED [ 75%]
+tests/bt3/test_header_matcher.py::test_conditions_without_a_stage_yet_are_skipped_not_matched PASSED [ 77%]
+tests/bt3/test_header_matcher.py::test_definite_failure_beats_unknown_and_skip_beats_match PASSED [ 80%]
+tests/bt3/test_header_matcher.py::test_stage_counter_only_counts_stages_that_apply PASSED [ 83%]
+tests/bt3/test_header_matcher.py::test_match_result_exports_new_fields PASSED [ 86%]
+tests/bt3/test_models.py::test_rule_contract_keeps_conditions_order_binary_and_header_metadata PASSED [ 88%]
+tests/bt3/test_models.py::test_engine_input_reuses_lab2_models_and_detaches_event_context_and_buffers PASSED [ 91%]
+tests/bt3/test_models.py::test_empty_missing_and_independent_default_buffers_are_distinct PASSED [ 94%]
+tests/bt3/test_models.py::test_detection_contract_writes_required_metadata_binary_match_info_and_utc PASSED [ 97%]
+tests/bt3/test_models.py::test_timestamp_export_does_not_guess_timezone PASSED [100%]
+
+============================== 36 passed in 0.31s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+.........................................                                [100%]
+1193 passed in 5.58s
+Exit code: 0

@@ -28,6 +28,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC03 | tests/bt3/reproduce_tc03.py, tests/bt3/test_tc03_unsupported_rules.py, TEST/BT3/TC03/, mục README TC03 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 06 | ids/engine/repository.py, tests/bt3/engine_support.py, tests/bt3/test_repository.py, TEST/BT3/task06/, mục 12 docs/BT3_SCOPE.md, mục README Task 06 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC06 | tests/bt3/reproduce_tc06.py, tests/bt3/test_tc06_indexer.py, TEST/BT3/TC06/, mục README TC06 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 07 | ids/engine/matching/ (__init__.py, stage.py, header.py, matcher.py), field mới của MatchResult trong ids/engine/models.py, tests/bt3/test_header_matcher.py, TEST/BT3/task07/, mục 13 docs/BT3_SCOPE.md, mục README Task 07 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -159,6 +160,18 @@ này được cập nhật khi các task sau có sử dụng AI.
   mỗi event 3–5/10 rule. Toàn bộ suite **1162 passed**.
   [Bằng chứng TC06](TEST/BT3/TC06/README.md). Formal TC bài 3: **5/14**.
 - Bước tiếp theo: Task 07 — Header matcher.
+
+### Bài 3 — Giai đoạn 3, Task 07: Header matcher
+
+- `ids/engine/matching/header.py`: so protocol, IP/CIDR, port; `->` một chiều,
+  `<>` thử chiều đảo với IP và port đổi cùng lúc; NO_MATCH nêu field sai.
+- `ids/engine/matching/matcher.py`: match_rule() chạy các stage theo thứ tự,
+  header sai thì dừng ngay; sai chắc chắn thắng chưa biết; đếm số lần mỗi stage
+  chạy. Điều kiện chưa có stage trả SKIPPED tạm thời, không bao giờ MATCH.
+- Kết quả: **31 passed** (+5 test model); toàn bộ suite **1193 passed**.
+  [Log Task 07](TEST/BT3/task07/README.md), [chi tiết](docs/BT3_SCOPE.md#13-task-07--header-matcher-và-điều-phối-matcher).
+- Thứ tự mới: TC05 ngay sau đây; **TC07 làm sau Task 09** vì cần content matcher
+  thật để chứng minh header sai thì content không chạy.
 
 ## Trạng thái hiện tại
 

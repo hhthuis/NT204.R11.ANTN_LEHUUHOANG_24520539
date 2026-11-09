@@ -183,6 +183,9 @@ class MatchResult(JsonModel):
     contents: tuple[ContentMatch, ...] = ()
     checks: tuple[str, ...] = ()  # Successful header/flow/flags/dsize checks.
     reason: str | None = None
+    stage: str | None = None  # Stage that decided NO_MATCH/SKIPPED.
+    code: str | None = None  # Machine-readable reason, e.g. header_mismatch.
+    failed: tuple[str, ...] = ()  # Failing fields, e.g. ("forward:dst_port", "reverse:src_ip").
 
 
 @dataclass(frozen=True, slots=True)
