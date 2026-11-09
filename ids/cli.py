@@ -1,4 +1,5 @@
 import argparse
+from contextlib import ExitStack
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from itertools import chain
@@ -10,6 +11,8 @@ from scapy.error import Scapy_Exception
 from ids.capture.live import capture_live, capture_live_periodic, validate_interface
 from ids.capture.pcap import read_pcap
 from ids.config import ProcessingConfig, load_config
+from ids.engine.repository import RuleRepository
+from ids.engine.runtime import EngineRuntime, RuntimeSummary
 from ids.models import CaptureSource
 from ids.output.jsonl import JsonlWriter
 from ids.pipeline import parse_packet
@@ -21,6 +24,19 @@ class RunResult:
     packet_count: int
     flow_count: int
     stopped: bool = False
+    detection: RuntimeSummary | None = None  # Only when the Lab 3 engine ran.
+
+
+def _detection_outputs(repository: RuleRepository | None, detections_path) -> list:
+    if (repository is None) != (detections_path is None):
+        raise ValueError("Detection needs both a rule repository and a detections output path")
+    return [] if detections_path is None else [detections_path]
+
+
+def _open_engine(stack: ExitStack, repository: RuleRepository | None, detections_path) -> EngineRuntime | None:
+    if repository is None:
+        return None
+    return EngineRuntime(repository, stack.enter_context(JsonlWriter(detections_path)))
 
 
 def utc_now() -> datetime:
@@ -39,14 +55,18 @@ def validate_output_paths(inputs, outputs) -> None:
                 raise ValueError(f"Output paths must be distinct from inputs and each other: {output}")
 
 
-def run_processed_pcap(input_path, output_path, flows_path, config: ProcessingConfig | None = None) -> RunResult:
-    validate_output_paths([input_path], [output_path, flows_path])
+def run_processed_pcap(input_path, output_path, flows_path, config: ProcessingConfig | None = None,
+                       repository: RuleRepository | None = None, detections_path=None) -> RunResult:
+    """With repository and detections_path the Lab 3 engine runs after tracking."""
+    extra = _detection_outputs(repository, detections_path)
+    validate_output_paths([input_path], [output_path, flows_path, *extra])
     packets = read_pcap(input_path)
-    # Open/validate the PCAP before touching either output, retaining one packet.
+    # Open/validate the PCAP before touching any output, retaining one packet.
     try:
         first = next(packets, None)
-        with JsonlWriter(output_path) as events, JsonlWriter(flows_path) as flows:
-            pipeline = ProcessingPipeline(config or ProcessingConfig(), events, flows)
+        with JsonlWriter(output_path) as events, JsonlWriter(flows_path) as flows, ExitStack() as stack:
+            engine = _open_engine(stack, repository, detections_path)
+            pipeline = ProcessingPipeline(config or ProcessingConfig(), events, flows, engine)
             stopped = False
             try:
                 for packet in chain([first] if first is not None else [], packets):
@@ -57,17 +77,21 @@ def run_processed_pcap(input_path, output_path, flows_path, config: ProcessingCo
                 pipeline.finish("capture_error")
                 raise
             pipeline.finish("capture_stopped" if stopped else "capture_eof")
-            return RunResult(pipeline.packet_count, pipeline.flow_count, stopped)
+            return RunResult(pipeline.packet_count, pipeline.flow_count, stopped,
+                             engine.summary() if engine else None)
     finally:
         packets.close()
 
 
-def run_processed_live(interface, output_path, flows_path, config: ProcessingConfig | None = None) -> RunResult:
+def run_processed_live(interface, output_path, flows_path, config: ProcessingConfig | None = None,
+                       repository: RuleRepository | None = None, detections_path=None) -> RunResult:
+    extra = _detection_outputs(repository, detections_path)
     validate_interface(interface)
-    validate_output_paths([], [output_path, flows_path])
+    validate_output_paths([], [output_path, flows_path, *extra])
     config = config or ProcessingConfig()
-    with JsonlWriter(output_path) as events, JsonlWriter(flows_path) as flows:
-        pipeline = ProcessingPipeline(config, events, flows)
+    with JsonlWriter(output_path) as events, JsonlWriter(flows_path) as flows, ExitStack() as stack:
+        engine = _open_engine(stack, repository, detections_path)
+        pipeline = ProcessingPipeline(config, events, flows, engine)
         stopped = False
         try:
             capture_live_periodic(
@@ -82,7 +106,7 @@ def run_processed_live(interface, output_path, flows_path, config: ProcessingCon
             pipeline.finish("capture_error", utc_now())
             raise
         pipeline.finish("capture_stopped", utc_now())
-        return RunResult(pipeline.packet_count, pipeline.flow_count, stopped)
+        return RunResult(pipeline.packet_count, pipeline.flow_count, stopped, engine.summary() if engine else None)
 
 
 def process_packet(

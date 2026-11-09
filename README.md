@@ -45,6 +45,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 14 | ids/engine/detection.py, field match_summary trong ids/engine/models.py, tests/bt3/test_detection.py, TEST/BT3/task14/, mục 20 docs/BT3_SCOPE.md, mục README Task 14 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC13 | tests/bt3/reproduce_tc13.py, tests/bt3/test_tc13_multiple_matches.py, TEST/BT3/TC13/, dòng `!TEST/BT3/**/*.jsonl` trong .gitignore, mục README TC13 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC14 | tests/bt3/generate_tc14_pcap.py, tests/bt3/reproduce_tc14.py, tests/bt3/test_tc14_detection_event.py, TEST/BT3/TC14/ (gồm input.pcap), mục README TC14 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 15 | ids/engine/runtime.py, tham số engine trong ids/processing_pipeline.py, repository/detections_path trong ids/cli.py, tests/bt3/test_engine_runtime.py, TEST/BT3/task15/, mục 21 docs/BT3_SCOPE.md, mục README Task 15 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -340,6 +341,18 @@ này được cập nhật khi các task sau có sử dụng AI.
   Event đọc lại từ detections.jsonl khớp từng field. Toàn bộ suite **1348 passed**.
   [Bằng chứng TC14](TEST/BT3/TC14/README.md). Formal TC bài 3: **14/14**.
 - Bước tiếp theo: Task 15 — nối engine vào pipeline.
+
+### Bài 3 — Giai đoạn 5, Task 15: Nối engine vào pipeline
+
+- `ids/engine/runtime.py`: EngineRuntime chạy adapter → evaluator → detection cho
+  mỗi event ngay sau tracker, ghi detections.jsonl bằng writer riêng, đếm event bị
+  adapter từ chối và issue.
+- `ProcessingPipeline` nhận engine tùy chọn; `run_processed_pcap/live` nhận
+  repository + detections_path. Không có engine, output bài 2 không đổi; có engine,
+  events/flows vẫn giống từng byte.
+- Kết quả: **9 passed** (+24 test CLI bài 2); toàn bộ suite **1357 passed**.
+  [Log Task 15](TEST/BT3/task15/README.md), [chi tiết](docs/BT3_SCOPE.md#21-task-15--nối-engine-vào-pipeline).
+- Bước tiếp theo: Task 16 — CLI và cấu hình.
 
 ## Trạng thái hiện tại
 

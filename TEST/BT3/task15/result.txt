@@ -1,0 +1,68 @@
+BT3 Phase 5 Task 15: engine integrated into the processing pipeline — 2026-11-10
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_engine_runtime.py tests/lab02/test_processed_cli.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 33 items
+
+tests/bt3/test_engine_runtime.py::test_engine_does_not_change_lab2_outputs PASSED [  3%]
+tests/bt3/test_engine_runtime.py::test_each_packet_is_judged_with_its_own_snapshot_including_the_closing_one PASSED [  6%]
+tests/bt3/test_engine_runtime.py::test_engine_must_run_before_the_next_packet_is_tracked PASSED [  9%]
+tests/bt3/test_engine_runtime.py::test_detections_carry_the_lab2_flow_id_of_the_packet PASSED [ 12%]
+tests/bt3/test_engine_runtime.py::test_unsafe_events_are_counted_not_evaluated PASSED [ 15%]
+tests/bt3/test_engine_runtime.py::test_empty_repository_writes_an_empty_detections_file PASSED [ 18%]
+tests/bt3/test_engine_runtime.py::test_detection_needs_both_repository_and_output_path PASSED [ 21%]
+tests/bt3/test_engine_runtime.py::test_detections_path_cannot_alias_another_output PASSED [ 24%]
+tests/bt3/test_engine_runtime.py::test_live_capture_runs_the_engine_too PASSED [ 27%]
+tests/lab02/test_processed_cli.py::test_processed_pcap_writes_nested_events_and_one_final_dns_summary PASSED [ 30%]
+tests/lab02/test_processed_cli.py::test_main_processed_config_controls_decoder_capacity_and_outputs PASSED [ 33%]
+tests/lab02/test_processed_cli.py::test_processed_pcap_idle_expiry_outputs_old_and_new_lifetimes_once PASSED [ 36%]
+tests/lab02/test_processed_cli.py::test_empty_pcap_creates_empty_outputs PASSED [ 39%]
+tests/lab02/test_processed_cli.py::test_bad_or_missing_pcap_does_not_truncate_outputs[False] PASSED [ 42%]
+tests/lab02/test_processed_cli.py::test_bad_or_missing_pcap_does_not_truncate_outputs[True] PASSED [ 45%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[same] PASSED [ 48%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[symlink] PASSED [ 51%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[hardlink] PASSED [ 54%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[outputs] PASSED [ 57%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[config] PASSED [ 60%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[directory] PASSED [ 63%]
+tests/lab02/test_processed_cli.py::test_bad_config_is_reported_before_opening_outputs PASSED [ 66%]
+tests/lab02/test_processed_cli.py::test_parser_mode_refuses_processed_only_flags[--config] PASSED [ 69%]
+tests/lab02/test_processed_cli.py::test_parser_mode_refuses_processed_only_flags[--flows-output] PASSED [ 72%]
+tests/lab02/test_processed_cli.py::test_default_parser_mode_preserves_flat_packet_schema PASSED [ 75%]
+tests/lab02/test_processed_cli.py::test_cli_preprocessor_config_changes_invalid_uri_tracking_policy[mark-track] PASSED [ 78%]
+tests/lab02/test_processed_cli.py::test_cli_preprocessor_config_changes_invalid_uri_tracking_policy[skip-skip_tracking] PASSED [ 81%]
+tests/lab02/test_processed_cli.py::test_pcap_eof_preserves_established_state_without_inventing_fin PASSED [ 84%]
+tests/lab02/test_processed_cli.py::test_pcap_interrupt_finalizes_flows_and_closes_reader PASSED [ 87%]
+tests/lab02/test_processed_cli.py::test_main_reports_capture_permission_error_with_failure_exit PASSED [ 90%]
+tests/lab02/test_processed_cli.py::test_processed_live_idle_tick_and_ctrl_c_flush_new_lifetime PASSED [ 93%]
+tests/lab02/test_processed_cli.py::test_processed_live_capture_error_is_reported_and_existing_flow_is_finalized PASSED [ 96%]
+tests/lab02/test_processed_cli.py::test_live_invalid_interface_does_not_touch_outputs PASSED [100%]
+
+============================== 33 passed in 0.84s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 74%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+.............................................................            [100%]
+1357 passed in 7.51s
+Exit code: 0

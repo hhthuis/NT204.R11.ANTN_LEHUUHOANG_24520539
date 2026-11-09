@@ -641,6 +641,33 @@ for detection in detections_for(engine_input, evaluation):  # một DetectionEve
 - match_summary viết pattern theo kiểu content của Snort: ASCII in được giữ nguyên,
   byte khác và các ký tự `" ; \ |` viết dạng `|hex|`, để không bị hiểu nhầm.
 
+## 21. Task 15 — Nối engine vào pipeline
+
+```text
+packet → parser → decoder → preprocessor → tracker.track()
+                                              │
+                                              ├─► EngineRuntime.handle(event, tracker)
+                                              │      adapt_event → Evaluator → detections_for
+                                              │      → detections.jsonl (writer riêng)
+                                              └─► events.jsonl, flows.jsonl (bài 2, không đổi)
+```
+
+- `ProcessingPipeline(config, events, flows, engine=None)`: engine được gọi trong
+  process() **ngay sau track() của gói đó**, trước khi gói tiếp theo được track —
+  đúng hợp đồng của adapter (Task 02). Gọi muộn hơn thì snapshot thuộc trạng thái
+  sau, adapter từ chối context (đã có test).
+- Không truyền engine → bài 2 chạy y như cũ. Có engine → events.jsonl/flows.jsonl
+  vẫn giống từng byte; adapter không sửa event của bài 2.
+- `run_processed_pcap(...)` / `run_processed_live(...)` nhận thêm `repository` và
+  `detections_path` (phải có cả hai). detections_path được kiểm tra không trùng
+  input/output khác trước khi mở bất kỳ file nào. RunResult.detection chứa
+  RuntimeSummary.
+- RuntimeSummary: events_received (mọi event đưa vào engine), events_rejected
+  (adapter thấy metadata không an toàn → không đánh giá), detections_written,
+  adapter_issues (theo mã, gồm cả issue không làm mất event như thiếu payload/flow)
+  và thống kê của Evaluator (mục 19).
+- Lỗi ghi detection không bị nuốt: ngoại lệ lan ra, phiên chạy không báo thành công.
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).

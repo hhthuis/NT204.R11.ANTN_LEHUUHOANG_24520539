@@ -1,9 +1,15 @@
-"""Shared single-thread streaming pipeline for processed PCAP/live capture."""
+"""Shared single-thread streaming pipeline for processed PCAP/live capture.
+
+Optional Lab 3 engine: runs right after tracking each packet, so detections
+use that packet's flow snapshot. Without an engine the Lab 2 behaviour and
+outputs are unchanged.
+"""
 
 from datetime import datetime
 
 from ids.config import ProcessingConfig
 from ids.decoders.decoder import decode_event
+from ids.engine.runtime import EngineRuntime
 from ids.flows.tracker import FlowTracker
 from ids.models import CaptureSource
 from ids.output.jsonl import JsonlWriter
@@ -13,8 +19,9 @@ from ids.processing_models import ProcessingAction, ProcessedEvent
 
 
 class ProcessingPipeline:
-    def __init__(self, config: ProcessingConfig, events: JsonlWriter, flows: JsonlWriter):
-        self.config, self.events, self.flows = config, events, flows
+    def __init__(self, config: ProcessingConfig, events: JsonlWriter, flows: JsonlWriter,
+                 engine: EngineRuntime | None = None):
+        self.config, self.events, self.flows, self.engine = config, events, flows, engine
         self.tracker = FlowTracker(config.tracker)
         self.packet_count = self.flow_count = 0
 
@@ -42,6 +49,10 @@ class ProcessingPipeline:
                 and saved.errors[-1].code == "tracker_summary_capacity"):
             self.expire(datetime.fromisoformat(event.normalized["timestamp"]))
             saved = self.tracker.track(event)
+        if self.engine is not None:
+            # Adapter contract: right after this packet's track(), before the next one,
+            # so the flow snapshot belongs to this packet and never to a later state.
+            self.engine.handle(saved, self.tracker)
         self.events.write(saved)
         self.packet_count += 1
         self.write_pending()
