@@ -1,0 +1,168 @@
+[
+  {
+    "status": "unsupported",
+    "text": "alert tcp any any -> any 80 (msg:\"TC03 pcre\"; content:\"login\"; pcre:\"/user=[a-z]+/i\"; sid:1003101; rev:1;)",
+    "source_file": "TEST/BT3/TC03/input.rules",
+    "source_line": 2,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "unsupported",
+        "code": "keyword_unsupported",
+        "message": "Keyword 'pcre' is outside the supported subset",
+        "keyword": "pcre"
+      }
+    ],
+    "sid": 1003101,
+    "rev": 1
+  },
+  {
+    "status": "unsupported",
+    "text": "alert tcp any any -> any 80 (msg:\"TC03 byte_test\"; content:\"|00 01|\"; byte_test:2,>,1000,0,relative; sid:1003102; rev:1;)",
+    "source_file": "TEST/BT3/TC03/input.rules",
+    "source_line": 3,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "unsupported",
+        "code": "keyword_unsupported",
+        "message": "Keyword 'byte_test' is outside the supported subset",
+        "keyword": "byte_test"
+      }
+    ],
+    "sid": 1003102,
+    "rev": 1
+  },
+  {
+    "status": "unsupported",
+    "text": "alert tcp any any -> any 80 (msg:\"TC03 flowbits\"; flowbits:set,logged_in; sid:1003103; rev:1;)",
+    "source_file": "TEST/BT3/TC03/input.rules",
+    "source_line": 4,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "unsupported",
+        "code": "keyword_unsupported",
+        "message": "Keyword 'flowbits' is outside the supported subset",
+        "keyword": "flowbits"
+      }
+    ],
+    "sid": 1003103,
+    "rev": 1
+  },
+  {
+    "status": "unsupported",
+    "text": "alert tcp any any -> any 80 (msg:\"TC03 negated content\"; content:!\"Mozilla\"; sid:1003104; rev:1;)",
+    "source_file": "TEST/BT3/TC03/input.rules",
+    "source_line": 5,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "unsupported",
+        "code": "negated_content",
+        "message": "Negated content (content:!) is not supported",
+        "keyword": "content"
+      }
+    ],
+    "sid": 1003104,
+    "rev": 1
+  },
+  {
+    "status": "unsupported",
+    "text": "alert tcp any any -> any 80 (msg:\"TC03 sticky buffer\"; http_uri; content:\"/admin\"; sid:1003105; rev:1;)",
+    "source_file": "TEST/BT3/TC03/input.rules",
+    "source_line": 6,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "unsupported",
+        "code": "keyword_unsupported",
+        "message": "Keyword 'http_uri' is outside the supported subset",
+        "keyword": "http_uri"
+      }
+    ],
+    "sid": 1003105,
+    "rev": 1
+  },
+  {
+    "status": "unsupported",
+    "text": "alert tcp any any -> any 80 (msg:\"TC03 stateless flow\"; flow:stateless; sid:1003106; rev:1;)",
+    "source_file": "TEST/BT3/TC03/input.rules",
+    "source_line": 7,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "unsupported",
+        "code": "flow_unsupported",
+        "message": "flow: 'stateless' is not supported",
+        "keyword": "flow"
+      }
+    ],
+    "sid": 1003106,
+    "rev": 1
+  },
+  {
+    "status": "unsupported",
+    "text": "alert tcp any any -> any 80 (msg:\"TC03 negative offset\"; content:\"A\",offset -1; sid:1003107; rev:1;)",
+    "source_file": "TEST/BT3/TC03/input.rules",
+    "source_line": 8,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "unsupported",
+        "code": "negative_offset",
+        "message": "content #1: negative offset is not supported",
+        "keyword": "offset"
+      }
+    ],
+    "sid": 1003107,
+    "rev": 1
+  },
+  {
+    "status": "valid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC03 valid after unsupported\"; content:\"admin\"; nocase; sid:1003001; rev:1;)",
+    "source_file": "TEST/BT3/TC03/input.rules",
+    "source_line": 9,
+    "rule": {
+      "header": {
+        "protocol": "tcp",
+        "src_ip": "any",
+        "src_port": null,
+        "direction": "->",
+        "dst_ip": "any",
+        "dst_port": {
+          "start": 80,
+          "end": 80
+        },
+        "action": "alert"
+      },
+      "sid": 1003001,
+      "rev": 1,
+      "msg": "TC03 valid after unsupported",
+      "contents": [
+        {
+          "pattern": {
+            "base64": "YWRtaW4=",
+            "length": 5
+          },
+          "nocase": true,
+          "offset": null,
+          "depth": null,
+          "distance": null,
+          "within": null,
+          "buffer": "payload"
+        }
+      ],
+      "flow": null,
+      "flags": null,
+      "dsize": null,
+      "classtype": null,
+      "priority": null,
+      "source_file": "TEST/BT3/TC03/input.rules",
+      "source_line": 9
+    },
+    "reasons": [],
+    "sid": 1003001,
+    "rev": 1
+  }
+]

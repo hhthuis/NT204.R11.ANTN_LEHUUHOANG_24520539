@@ -25,6 +25,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC04 | tests/bt3/reproduce_tc04.py, tests/bt3/test_tc04_header_parsing.py, TEST/BT3/TC04/, mục README TC04 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 05 | ids/engine/parser.py (phần options), ids/engine/validator.py, RuleParseResult trong ids/engine/models.py, max_content_bytes trong ids/engine/config.py và config/engine.toml, tests/bt3/test_parser_options.py, TEST/BT3/task05/, mục 8 và 11 docs/BT3_SCOPE.md, mục README Task 05 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC02 | tests/bt3/rule_case_support.py, tests/bt3/reproduce_tc02.py, tests/bt3/test_tc02_invalid_rules.py, TEST/BT3/TC02/, mục README TC02 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC03 | tests/bt3/reproduce_tc03.py, tests/bt3/test_tc03_unsupported_rules.py, TEST/BT3/TC03/, mục README TC03 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -126,6 +127,14 @@ này được cập nhật khi các task sau có sử dụng AI.
   giữa 2 rule đúng. Mỗi rule sai là invalid kèm file:dòng và mã lỗi; rule đúng
   cuối file vẫn được parse. Toàn bộ suite **1145 passed**.
   [Bằng chứng TC02](TEST/BT3/TC02/README.md). Formal TC bài 3: **3/14**.
+
+### Bài 3 — TC03 Keyword ngoài phạm vi
+
+- 7 rule dùng pcre, byte_test, flowbits, content:!, http_uri, flow:stateless,
+  offset âm đều là unsupported, nêu keyword và không tạo Rule một phần; rule hợp
+  lệ phía sau vẫn parse. Toàn bộ suite **1146 passed**.
+  [Bằng chứng TC03](TEST/BT3/TC03/README.md). Formal TC bài 3: **4/14**.
+- Bước tiếp theo: Task 06 — Repository/Indexer.
 
 ## Trạng thái hiện tại
 

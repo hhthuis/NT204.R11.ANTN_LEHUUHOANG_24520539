@@ -1,0 +1,9 @@
+# TC03 - keywords outside the supported subset: unsupported, no crash, never partially evaluated.
+alert tcp any any -> any 80 (msg:"TC03 pcre"; content:"login"; pcre:"/user=[a-z]+/i"; sid:1003101; rev:1;)
+alert tcp any any -> any 80 (msg:"TC03 byte_test"; content:"|00 01|"; byte_test:2,>,1000,0,relative; sid:1003102; rev:1;)
+alert tcp any any -> any 80 (msg:"TC03 flowbits"; flowbits:set,logged_in; sid:1003103; rev:1;)
+alert tcp any any -> any 80 (msg:"TC03 negated content"; content:!"Mozilla"; sid:1003104; rev:1;)
+alert tcp any any -> any 80 (msg:"TC03 sticky buffer"; http_uri; content:"/admin"; sid:1003105; rev:1;)
+alert tcp any any -> any 80 (msg:"TC03 stateless flow"; flow:stateless; sid:1003106; rev:1;)
+alert tcp any any -> any 80 (msg:"TC03 negative offset"; content:"A",offset -1; sid:1003107; rev:1;)
+alert tcp any any -> any 80 (msg:"TC03 valid after unsupported"; content:"admin"; nocase; sid:1003001; rev:1;)

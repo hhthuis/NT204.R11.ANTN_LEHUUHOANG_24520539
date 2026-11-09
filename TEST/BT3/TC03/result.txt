@@ -1,0 +1,53 @@
+BT3 TC03 — keywords outside the scope: unsupported, no crash — 2026-11-09
+
+$ ./venv/bin/python -m tests.bt3.reproduce_tc03
+TEST/BT3/TC03/input.rules:2  unsupported sid=1003101
+   -> unsupported keyword_unsupported [pcre]: Keyword 'pcre' is outside the supported subset
+TEST/BT3/TC03/input.rules:3  unsupported sid=1003102
+   -> unsupported keyword_unsupported [byte_test]: Keyword 'byte_test' is outside the supported subset
+TEST/BT3/TC03/input.rules:4  unsupported sid=1003103
+   -> unsupported keyword_unsupported [flowbits]: Keyword 'flowbits' is outside the supported subset
+TEST/BT3/TC03/input.rules:5  unsupported sid=1003104
+   -> unsupported negated_content [content]: Negated content (content:!) is not supported
+TEST/BT3/TC03/input.rules:6  unsupported sid=1003105
+   -> unsupported keyword_unsupported [http_uri]: Keyword 'http_uri' is outside the supported subset
+TEST/BT3/TC03/input.rules:7  unsupported sid=1003106
+   -> unsupported flow_unsupported [flow]: flow: 'stateless' is not supported
+TEST/BT3/TC03/input.rules:8  unsupported sid=1003107
+   -> unsupported negative_offset [offset]: content #1: negative offset is not supported
+TEST/BT3/TC03/input.rules:9  valid       sid=1003001
+Parsed 8 rules without stopping: {'valid': 1, 'invalid': 0, 'unsupported': 7}
+TC03 PASS: 8 rules match expected.json
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt3/test_tc03_unsupported_rules.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 1 item
+
+tests/bt3/test_tc03_unsupported_rules.py::test_tc03_unsupported_keywords_never_yield_a_partial_rule PASSED [100%]
+
+============================== 1 passed in 0.04s ===============================
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 25%]
+........................................................................ [ 31%]
+........................................................................ [ 37%]
+........................................................................ [ 43%]
+........................................................................ [ 50%]
+........................................................................ [ 56%]
+........................................................................ [ 62%]
+........................................................................ [ 69%]
+........................................................................ [ 75%]
+........................................................................ [ 81%]
+........................................................................ [ 87%]
+........................................................................ [ 94%]
+..................................................................       [100%]
+1146 passed in 5.36s
+exit_code=0

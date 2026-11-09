@@ -1,0 +1,34 @@
+[
+  {
+    "source_line": 2, "status": "unsupported", "sid": 1003101,
+    "reasons": [{"status": "unsupported", "code": "keyword_unsupported", "keyword": "pcre"}], "rule": null
+  },
+  {
+    "source_line": 3, "status": "unsupported", "sid": 1003102,
+    "reasons": [{"status": "unsupported", "code": "keyword_unsupported", "keyword": "byte_test"}], "rule": null
+  },
+  {
+    "source_line": 4, "status": "unsupported", "sid": 1003103,
+    "reasons": [{"status": "unsupported", "code": "keyword_unsupported", "keyword": "flowbits"}], "rule": null
+  },
+  {
+    "source_line": 5, "status": "unsupported", "sid": 1003104,
+    "reasons": [{"status": "unsupported", "code": "negated_content", "keyword": "content"}], "rule": null
+  },
+  {
+    "source_line": 6, "status": "unsupported", "sid": 1003105,
+    "reasons": [{"status": "unsupported", "code": "keyword_unsupported", "keyword": "http_uri"}], "rule": null
+  },
+  {
+    "source_line": 7, "status": "unsupported", "sid": 1003106,
+    "reasons": [{"status": "unsupported", "code": "flow_unsupported", "keyword": "flow"}], "rule": null
+  },
+  {
+    "source_line": 8, "status": "unsupported", "sid": 1003107,
+    "reasons": [{"status": "unsupported", "code": "negative_offset", "keyword": "offset"}], "rule": null
+  },
+  {
+    "source_line": 9, "status": "valid", "sid": 1003001, "reasons": [],
+    "rule": {"sid": 1003001, "rev": 1, "msg": "TC03 valid after unsupported", "contents": ["61 64 6d 69 6e"], "flow": null}
+  }
+]
