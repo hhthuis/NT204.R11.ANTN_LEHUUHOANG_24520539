@@ -40,6 +40,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 11 | ids/engine/matching/content.py (vùng tương đối, quay lui, giới hạn), tests/bt3/test_distance_within.py, chỉnh một test trong tests/bt3/test_content_matcher.py, TEST/BT3/task11/, mục 17 docs/BT3_SCOPE.md, mục README Task 11 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC11 | tests/bt3/reproduce_tc11.py, tests/bt3/test_tc11_distance_within.py, TEST/BT3/TC11/, mục README TC11 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 12 | ids/engine/matching/packet.py, ids/engine/matching/matcher.py (stage packet, gỡ cơ chế tạm thời), tests/bt3/test_packet_matcher.py, chỉnh test trong tests/bt3/test_header_matcher.py và tests/bt3/test_flow_matcher.py, TEST/BT3/task12/, mục 18 docs/BT3_SCOPE.md, mục README Task 12 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC12 | tests/bt3/reproduce_tc12.py, tests/bt3/test_tc12_flags_dsize.py, TEST/BT3/TC12/, mục README TC12 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -287,6 +288,15 @@ này được cập nhật khi các task sau có sử dụng AI.
 - Kết quả: **48 passed**; toàn bộ suite **1326 passed**.
   [Log Task 12](TEST/BT3/task12/README.md), [chi tiết](docs/BT3_SCOPE.md#18-task-12--flagsdsize).
 - Bước tiếp theo: TC12, sau đó Task 13 — Evaluation Engine.
+
+### Bài 3 — TC12 flags và dsize
+
+- 8 rule × 13 gói thật (PCAP TC08 và DNS T10): đúng tập cờ, `+`, `!`, mask bỏ
+  qua PSH; dsize 0, > 30, khoảng không tính biên; rule cần cả flags và dsize.
+  Gói DNS 30 byte nằm đúng biên. 104/104 kết quả đúng bảng tính tay.
+  Toàn bộ suite **1327 passed**.
+  [Bằng chứng TC12](TEST/BT3/TC12/README.md). Formal TC bài 3: **12/14**.
+- Bước tiếp theo: Task 13 — Evaluation Engine.
 
 ## Trạng thái hiện tại
 

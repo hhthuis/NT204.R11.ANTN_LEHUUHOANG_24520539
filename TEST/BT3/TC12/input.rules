@@ -1,0 +1,9 @@
+# TC12 - TCP flags and dsize decided by each packet's own flags and payload size.
+alert ip any any <> any any (msg:"TC12 only SYN"; flags:S; sid:1012001; rev:1;)
+alert ip any any <> any any (msg:"TC12 exactly SYN+ACK"; flags:SA; sid:1012002; rev:1;)
+alert ip any any <> any any (msg:"TC12 FIN set, others allowed"; flags:+F; sid:1012003; rev:1;)
+alert ip any any <> any any (msg:"TC12 ACK not set"; flags:!A; sid:1012004; rev:1;)
+alert ip any any <> any any (msg:"TC12 empty payload"; dsize:0; sid:1012005; rev:1;)
+alert ip any any <> any any (msg:"TC12 payload over 30 bytes"; dsize:>30; sid:1012006; rev:1;)
+alert ip any any <> any any (msg:"TC12 PSH+ACK data of 31-49 bytes"; flags:PA; dsize:30<>50; sid:1012007; rev:1;)
+alert ip any any <> any any (msg:"TC12 exactly ACK, PSH ignored"; flags:A,P; sid:1012008; rev:1;)

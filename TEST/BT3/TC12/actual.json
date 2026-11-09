@@ -1,0 +1,1679 @@
+[
+ {
+  "packet": 1,
+  "protocol": "TCP",
+  "flags": [
+   "SYN"
+  ],
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:SYN"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags SYN",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags SYN",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:!ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:0"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags SYN; payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags SYN",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 2,
+  "protocol": "TCP",
+  "flags": [
+   "SYN",
+   "ACK"
+  ],
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags SYN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:SYN,ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags SYN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags SYN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:0"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags SYN,ACK; payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags SYN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 3,
+  "protocol": "TCP",
+  "flags": [
+   "ACK"
+  ],
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:0"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK; payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 4,
+  "protocol": "TCP",
+  "flags": [
+   "PSH",
+   "ACK"
+  ],
+  "payload_length": 39,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 39",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:39"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:PSH,ACK dsize:39"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 5,
+  "protocol": "TCP",
+  "flags": [
+   "PSH",
+   "ACK"
+  ],
+  "payload_length": 40,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 40",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:40"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:PSH,ACK dsize:40"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 6,
+  "protocol": "TCP",
+  "flags": [
+   "FIN",
+   "ACK"
+  ],
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:+FIN"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:0"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK; payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 7,
+  "protocol": "TCP",
+  "flags": [
+   "ACK"
+  ],
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:0"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK; payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 8,
+  "protocol": "TCP",
+  "flags": [
+   "FIN",
+   "ACK"
+  ],
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:+FIN"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:0"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK; payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags FIN,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 9,
+  "protocol": "TCP",
+  "flags": [
+   "ACK"
+  ],
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:0"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK; payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 10,
+  "protocol": "TCP",
+  "flags": [
+   "PSH",
+   "ACK"
+  ],
+  "payload_length": 39,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 39",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:39"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:PSH,ACK dsize:39"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 11,
+  "protocol": "TCP",
+  "flags": [
+   "ACK"
+  ],
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "dsize:0"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags ACK; payload size 0",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 12,
+  "protocol": "TCP",
+  "flags": [
+   "PSH",
+   "ACK"
+  ],
+  "payload_length": 7,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "packet flags PSH,ACK",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 7",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 7",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 7",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward",
+     "flags:ACK"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 13,
+  "protocol": "UDP",
+  "flags": null,
+  "payload_length": 30,
+  "results": [
+   {
+    "sid": 1012001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "flags needs TCP, packet is UDP",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "flags needs TCP, packet is UDP",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "flags needs TCP, packet is UDP",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "flags needs TCP, packet is UDP",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 30",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "payload size 30",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "flags needs TCP, packet is UDP; payload size 30",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "flags needs TCP, packet is UDP",
+    "stage": "packet",
+    "code": "packet_mismatch",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,776 @@
+[
+ {
+  "packet": 1,
+  "summary": "TCP SYN",
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012005,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 2,
+  "summary": "TCP SYN,ACK",
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 3,
+  "summary": "TCP ACK",
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "MATCH",
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 4,
+  "summary": "TCP PSH,ACK (HTTP request)",
+  "payload_length": 39,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012007,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012008,
+    "status": "MATCH",
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 5,
+  "summary": "TCP PSH,ACK (HTTP response)",
+  "payload_length": 40,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012007,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012008,
+    "status": "MATCH",
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 6,
+  "summary": "TCP FIN,ACK",
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 7,
+  "summary": "TCP ACK",
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "MATCH",
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 8,
+  "summary": "TCP FIN,ACK",
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 9,
+  "summary": "TCP ACK",
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "MATCH",
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 10,
+  "summary": "TCP PSH,ACK (HTTP request)",
+  "payload_length": 39,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012007,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012008,
+    "status": "MATCH",
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 11,
+  "summary": "TCP ACK",
+  "payload_length": 0,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "MATCH",
+    "failed": []
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "MATCH",
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 12,
+  "summary": "TCP PSH,ACK (non-HTTP)",
+  "payload_length": 7,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "MATCH",
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 13,
+  "summary": "UDP DNS query (T10)",
+  "payload_length": 30,
+  "results": [
+   {
+    "sid": 1012001,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012002,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012003,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012004,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   },
+   {
+    "sid": 1012005,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012006,
+    "status": "NO_MATCH",
+    "failed": [
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012007,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags",
+     "dsize"
+    ]
+   },
+   {
+    "sid": 1012008,
+    "status": "NO_MATCH",
+    "failed": [
+     "flags"
+    ]
+   }
+  ]
+ }
+]
