@@ -1,0 +1,115 @@
+BT3 TC08 — flow:to_server,established follows the Flow Tracker — 2026-11-09
+
+$ ./venv/bin/python -m tests.bt3.generate_tc08_pcap
+Created TEST/BT3/TC08/input.pcap with 12 packets
+exit_code=0
+input.pcap sha256: 99054da812a7d27fb8a797679bffbb02143ea652ba2867ff83a08d4c6276de06
+
+$ ./venv/bin/python -m tests.bt3.reproduce_tc08
+#1  10.0.0.5:52133 -> 192.168.1.20:80 SYN
+    context: state=HANDSHAKE established=False client=10.0.0.5:52133 (tcp_syn)
+    1008001 NO_MATCH flow: established
+    1008002 NO_MATCH header: src_port
+    1008003 MATCH    
+    1008004 MATCH    
+#2  192.168.1.20:80 -> 10.0.0.5:52133 SYN,ACK
+    context: state=HANDSHAKE established=False client=10.0.0.5:52133 (tcp_syn)
+    1008001 NO_MATCH header: dst_port
+    1008002 NO_MATCH flow: established
+    1008003 MATCH    
+    1008004 NO_MATCH flow: direction
+#3  10.0.0.5:52133 -> 192.168.1.20:80 ACK
+    context: state=ESTABLISHED established=True client=10.0.0.5:52133 (tcp_syn)
+    1008001 MATCH    
+    1008002 NO_MATCH header: src_port
+    1008003 NO_MATCH flow: established
+    1008004 MATCH    
+#4  10.0.0.5:52133 -> 192.168.1.20:80 PSH,ACK HTTP request
+    context: state=ESTABLISHED established=True client=10.0.0.5:52133 (tcp_syn)
+    1008001 MATCH    
+    1008002 NO_MATCH header: src_port
+    1008003 NO_MATCH flow: established
+    1008004 MATCH    
+#5  192.168.1.20:80 -> 10.0.0.5:52133 PSH,ACK HTTP response
+    context: state=ESTABLISHED established=True client=10.0.0.5:52133 (tcp_syn)
+    1008001 NO_MATCH header: dst_port
+    1008002 MATCH    
+    1008003 NO_MATCH flow: established
+    1008004 NO_MATCH flow: direction
+#6  10.0.0.5:52133 -> 192.168.1.20:80 FIN,ACK
+    context: state=CLOSING established=True client=10.0.0.5:52133 (tcp_syn)
+    1008001 MATCH    
+    1008002 NO_MATCH header: src_port
+    1008003 NO_MATCH flow: established
+    1008004 MATCH    
+#7  192.168.1.20:80 -> 10.0.0.5:52133 ACK
+    context: state=CLOSING established=True client=10.0.0.5:52133 (tcp_syn)
+    1008001 NO_MATCH header: dst_port
+    1008002 MATCH    
+    1008003 NO_MATCH flow: established
+    1008004 NO_MATCH flow: direction
+#8  192.168.1.20:80 -> 10.0.0.5:52133 FIN,ACK
+    context: state=CLOSING established=True client=10.0.0.5:52133 (tcp_syn)
+    1008001 NO_MATCH header: dst_port
+    1008002 MATCH    
+    1008003 NO_MATCH flow: established
+    1008004 NO_MATCH flow: direction
+#9  10.0.0.5:52133 -> 192.168.1.20:80 ACK
+    context: state=CLOSED established=False client=10.0.0.5:52133 (tcp_syn)
+    1008001 NO_MATCH flow: established
+    1008002 NO_MATCH header: src_port
+    1008003 MATCH    
+    1008004 MATCH    
+#10 10.0.0.6:40000 -> 192.168.1.20:80 PSH,ACK HTTP request
+    context: state=NEW established=None client=10.0.0.6:40000 (http_request)
+    1008001 SKIPPED  flow: established
+    1008002 NO_MATCH header: src_port
+    1008003 SKIPPED  flow: established
+    1008004 MATCH    
+#11 192.168.1.20:80 -> 10.0.0.6:40000 ACK
+    context: state=NEW established=None client=10.0.0.6:40000 (http_request)
+    1008001 NO_MATCH header: dst_port
+    1008002 SKIPPED  flow: established
+    1008003 SKIPPED  flow: established
+    1008004 NO_MATCH flow: direction
+#12 10.0.0.7:41000 -> 192.168.1.30:9000 PSH,ACK
+    context: state=NEW established=None client=None (None)
+    1008001 NO_MATCH header: dst_port
+    1008002 NO_MATCH header: src_port
+    1008003 NO_MATCH header: forward:dst_port, reverse:dst_port
+    1008004 SKIPPED  flow: direction
+TC08 PASS: 12 packets x 4 rules match expected.json {'MATCH': 15, 'NO_MATCH': 28, 'SKIPPED': 5}
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt3/test_tc08_flow.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 1 item
+
+tests/bt3/test_tc08_flow.py::test_tc08_flow_to_server_established_follows_the_flow_tracker PASSED [100%]
+
+============================== 1 passed in 0.25s ===============================
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+...............................................................          [100%]
+1215 passed in 7.45s
+exit_code=0

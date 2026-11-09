@@ -1,0 +1,5 @@
+# TC08 - flow:to_server,established and related flow conditions, judged by the Flow Tracker snapshot of each packet.
+alert tcp any any -> any 80 (msg:"TC08 to_server established"; flow:to_server,established; sid:1008001; rev:1;)
+alert tcp any 80 -> any any (msg:"TC08 to_client established"; flow:to_client,established; sid:1008002; rev:1;)
+alert tcp any any <> any 80 (msg:"TC08 not_established"; flow:not_established; sid:1008003; rev:1;)
+alert tcp any any <> any any (msg:"TC08 to_server only"; flow:to_server; sid:1008004; rev:1;)

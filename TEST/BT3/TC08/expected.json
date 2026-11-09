@@ -1,0 +1,513 @@
+[
+ {
+  "packet": 1,
+  "packet_summary": "10.0.0.5:52133 -> 192.168.1.20:80 SYN",
+  "state": "HANDSHAKE",
+  "established": false,
+  "client": "10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008002,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_port"
+    ]
+   },
+   {
+    "sid": 1008003,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1008004,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 2,
+  "packet_summary": "192.168.1.20:80 -> 10.0.0.5:52133 SYN,ACK",
+  "state": "HANDSHAKE",
+  "established": false,
+  "client": "10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "dst_port"
+    ]
+   },
+   {
+    "sid": 1008002,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008003,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1008004,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "direction"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 3,
+  "packet_summary": "10.0.0.5:52133 -> 192.168.1.20:80 ACK",
+  "state": "ESTABLISHED",
+  "established": true,
+  "client": "10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1008002,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_port"
+    ]
+   },
+   {
+    "sid": 1008003,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008004,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 4,
+  "packet_summary": "10.0.0.5:52133 -> 192.168.1.20:80 PSH,ACK HTTP request",
+  "state": "ESTABLISHED",
+  "established": true,
+  "client": "10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1008002,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_port"
+    ]
+   },
+   {
+    "sid": 1008003,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008004,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 5,
+  "packet_summary": "192.168.1.20:80 -> 10.0.0.5:52133 PSH,ACK HTTP response",
+  "state": "ESTABLISHED",
+  "established": true,
+  "client": "10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "dst_port"
+    ]
+   },
+   {
+    "sid": 1008002,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1008003,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008004,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "direction"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 6,
+  "packet_summary": "10.0.0.5:52133 -> 192.168.1.20:80 FIN,ACK",
+  "state": "CLOSING",
+  "established": true,
+  "client": "10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1008002,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_port"
+    ]
+   },
+   {
+    "sid": 1008003,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008004,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 7,
+  "packet_summary": "192.168.1.20:80 -> 10.0.0.5:52133 ACK",
+  "state": "CLOSING",
+  "established": true,
+  "client": "10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "dst_port"
+    ]
+   },
+   {
+    "sid": 1008002,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1008003,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008004,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "direction"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 8,
+  "packet_summary": "192.168.1.20:80 -> 10.0.0.5:52133 FIN,ACK",
+  "state": "CLOSING",
+  "established": true,
+  "client": "10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "dst_port"
+    ]
+   },
+   {
+    "sid": 1008002,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1008003,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008004,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "direction"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 9,
+  "packet_summary": "10.0.0.5:52133 -> 192.168.1.20:80 ACK",
+  "state": "CLOSED",
+  "established": false,
+  "client": "10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008002,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_port"
+    ]
+   },
+   {
+    "sid": 1008003,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1008004,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 10,
+  "packet_summary": "10.0.0.6:40000 -> 192.168.1.20:80 PSH,ACK HTTP request",
+  "state": "NEW",
+  "established": null,
+  "client": "10.0.0.6:40000",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "SKIPPED",
+    "stage": "flow",
+    "code": "flow_unknown",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008002,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_port"
+    ]
+   },
+   {
+    "sid": 1008003,
+    "status": "SKIPPED",
+    "stage": "flow",
+    "code": "flow_unknown",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008004,
+    "status": "MATCH",
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "packet": 11,
+  "packet_summary": "192.168.1.20:80 -> 10.0.0.6:40000 ACK",
+  "state": "NEW",
+  "established": null,
+  "client": "10.0.0.6:40000",
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "dst_port"
+    ]
+   },
+   {
+    "sid": 1008002,
+    "status": "SKIPPED",
+    "stage": "flow",
+    "code": "flow_unknown",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008003,
+    "status": "SKIPPED",
+    "stage": "flow",
+    "code": "flow_unknown",
+    "failed": [
+     "established"
+    ]
+   },
+   {
+    "sid": 1008004,
+    "status": "NO_MATCH",
+    "stage": "flow",
+    "code": "flow_mismatch",
+    "failed": [
+     "direction"
+    ]
+   }
+  ]
+ },
+ {
+  "packet": 12,
+  "packet_summary": "10.0.0.7:41000 -> 192.168.1.30:9000 PSH,ACK",
+  "state": "NEW",
+  "established": null,
+  "client": null,
+  "results": [
+   {
+    "sid": 1008001,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "dst_port"
+    ]
+   },
+   {
+    "sid": 1008002,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_port"
+    ]
+   },
+   {
+    "sid": 1008003,
+    "status": "NO_MATCH",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:dst_port",
+     "reverse:dst_port"
+    ]
+   },
+   {
+    "sid": 1008004,
+    "status": "SKIPPED",
+    "stage": "flow",
+    "code": "flow_unknown",
+    "failed": [
+     "direction"
+    ]
+   }
+  ]
+ }
+]

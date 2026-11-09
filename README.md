@@ -31,6 +31,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 07 | ids/engine/matching/ (__init__.py, stage.py, header.py, matcher.py), field mới của MatchResult trong ids/engine/models.py, tests/bt3/test_header_matcher.py, TEST/BT3/task07/, mục 13 docs/BT3_SCOPE.md, mục README Task 07 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC05 | tests/bt3/reproduce_tc05.py, tests/bt3/test_tc05_direction.py, TEST/BT3/TC05/, mục README TC05 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 08 | ids/engine/matching/flow.py, đăng ký stage trong ids/engine/matching/matcher.py, tracker/http trong tests/bt3/engine_support.py, tests/bt3/test_flow_matcher.py, TEST/BT3/task08/, mục 14 docs/BT3_SCOPE.md, mục README Task 08 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC08 | tests/bt3/generate_tc08_pcap.py, tests/bt3/reproduce_tc08.py, tests/bt3/test_tc08_flow.py, TEST/BT3/TC08/ (gồm input.pcap), mục README TC08 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -192,6 +193,16 @@ này được cập nhật khi các task sau có sử dụng AI.
 - Kết quả: **20 passed**; toàn bộ suite **1214 passed**.
   [Log Task 08](TEST/BT3/task08/README.md), [chi tiết](docs/BT3_SCOPE.md#14-task-08--flow-matcher).
 - Bước tiếp theo: TC08, sau đó Task 09 — Content và nocase.
+
+### Bài 3 — TC08 flow:to_server,established
+
+- PCAP mới 12 gói: phiên TCP đầy đủ có HTTP, một luồng bắt giữa kết nối có HTTP
+  request, một luồng không rõ role. 4 rule flow × 12 gói qua tracker → adapter →
+  match_rule; rule `flow:to_server,established` chỉ khớp gói client gửi khi đã
+  established; giữa kết nối thì SKIPPED, không đoán. 48/48 khớp bảng tính tay.
+  Toàn bộ suite **1215 passed**.
+  [Bằng chứng TC08](TEST/BT3/TC08/README.md). Formal TC bài 3: **7/14**.
+- Bước tiếp theo: Task 09 — Content và nocase.
 
 ## Trạng thái hiện tại
 
