@@ -1,0 +1,93 @@
+BT3 Phase 3 Task 11: distance and within — 2026-11-09
+Module tests only; formal TC11 evidence is in TEST/BT3/TC11/.
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_distance_within.py tests/bt3/test_content_matcher.py tests/bt3/test_offset_depth.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 58 items
+
+tests/bt3/test_distance_within.py::test_distance_1_within_3_counts_within_from_the_distance_point[ABCxEFG-expected0] PASSED [  1%]
+tests/bt3/test_distance_within.py::test_distance_1_within_3_counts_within_from_the_distance_point[ABCEFG-expected1] PASSED [  3%]
+tests/bt3/test_distance_within.py::test_distance_1_within_3_counts_within_from_the_distance_point[ABCxxEFG-expected2] PASSED [  5%]
+tests/bt3/test_distance_within.py::test_within_10[ABC1234567EFG-expected0] PASSED [  6%]
+tests/bt3/test_distance_within.py::test_within_10[ABC12345678EFG-expected1] PASSED [  8%]
+tests/bt3/test_distance_within.py::test_within_10[EFGABC-expected2] PASSED [ 10%]
+tests/bt3/test_distance_within.py::test_distance_alone_sets_only_the_start PASSED [ 12%]
+tests/bt3/test_distance_within.py::test_distance_0_starts_after_the_previous_match_and_never_reuses_it PASSED [ 13%]
+tests/bt3/test_distance_within.py::test_relative_after_absolute_content PASSED [ 15%]
+tests/bt3/test_distance_within.py::test_relative_first_content_counts_from_position_0 PASSED [ 17%]
+tests/bt3/test_distance_within.py::test_negative_distance_can_overlap_the_previous_match PASSED [ 18%]
+tests/bt3/test_distance_within.py::test_window_partly_before_byte_0_is_clamped PASSED [ 20%]
+tests/bt3/test_distance_within.py::test_window_entirely_before_byte_0_matches_nothing PASSED [ 22%]
+tests/bt3/test_distance_within.py::test_later_occurrence_of_the_anchor_is_used_when_the_first_cannot_chain PASSED [ 24%]
+tests/bt3/test_distance_within.py::test_later_occurrence_of_a_middle_content_is_used PASSED [ 25%]
+tests/bt3/test_distance_within.py::test_absolute_next_content_does_not_need_retries PASSED [ 27%]
+tests/bt3/test_distance_within.py::test_failed_chain_names_the_deepest_unreachable_content PASSED [ 29%]
+tests/bt3/test_distance_within.py::test_pathological_payload_stays_fast_thanks_to_memoization PASSED [ 31%]
+tests/bt3/test_distance_within.py::test_search_limit_gives_skipped_not_a_guess PASSED [ 32%]
+tests/bt3/test_distance_within.py::test_definite_miss_beats_search_limit PASSED [ 34%]
+tests/bt3/test_distance_within.py::test_nocase_with_relative_window PASSED [ 36%]
+tests/bt3/test_content_matcher.py::test_content_with_and_without_nocase[GET /admin HTTP/1.1-pass-pass] PASSED [ 37%]
+tests/bt3/test_content_matcher.py::test_content_with_and_without_nocase[GET /ADMIN HTTP/1.1-fail-pass] PASSED [ 39%]
+tests/bt3/test_content_matcher.py::test_content_with_and_without_nocase[GET /AdMiN HTTP/1.1-fail-pass] PASSED [ 41%]
+tests/bt3/test_content_matcher.py::test_content_with_and_without_nocase[GET /adm1n HTTP/1.1-fail-fail] PASSED [ 43%]
+tests/bt3/test_content_matcher.py::test_uppercase_pattern_with_nocase_matches_lowercase_payload PASSED [ 44%]
+tests/bt3/test_content_matcher.py::test_nocase_folds_ascii_letters_only PASSED [ 46%]
+tests/bt3/test_content_matcher.py::test_span_is_byte_offsets_of_first_occurrence PASSED [ 48%]
+tests/bt3/test_content_matcher.py::test_binary_patterns_and_buffer_boundaries PASSED [ 50%]
+tests/bt3/test_content_matcher.py::test_empty_payload_is_no_match_but_missing_buffer_is_unknown PASSED [ 51%]
+tests/bt3/test_content_matcher.py::test_preview_text_is_never_searched PASSED [ 53%]
+tests/bt3/test_content_matcher.py::test_all_contents_must_be_found_each_from_the_buffer_start PASSED [ 55%]
+tests/bt3/test_content_matcher.py::test_failing_content_is_named PASSED  [ 56%]
+tests/bt3/test_content_matcher.py::test_relative_modifiers_are_evaluated_not_ignored PASSED [ 58%]
+tests/bt3/test_content_matcher.py::test_matcher_returns_content_evidence PASSED [ 60%]
+tests/bt3/test_content_matcher.py::test_content_runs_only_after_header_passes PASSED [ 62%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 5;-expected0] PASSED [ 63%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 6;-fail] PASSED [ 65%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 0;-expected2] PASSED [ 67%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"1.1",offset 16;-expected3] PASSED [ 68%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"1.1",offset 17;-fail] PASSED [ 70%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"G",offset 19;-fail] PASSED [ 72%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"G",offset 500;-fail] PASSED [ 74%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"GET",depth 3;-expected7] PASSED [ 75%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",depth 10;-expected8] PASSED [ 77%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",depth 9;-fail] PASSED [ 79%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"HTTP",depth 1000;-expected10] PASSED [ 81%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 5,depth 5;-expected11] PASSED [ 82%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",depth 5,offset 5;-expected12] PASSED [ 84%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 4,depth 5;-fail] PASSED [ 86%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 4,depth 6;-expected14] PASSED [ 87%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 6,depth 10;-fail] PASSED [ 89%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin"; offset:5; depth:5;-expected16] PASSED [ 91%]
+tests/bt3/test_offset_depth.py::test_later_occurrence_inside_the_window_is_found PASSED [ 93%]
+tests/bt3/test_offset_depth.py::test_snort_documentation_example PASSED  [ 94%]
+tests/bt3/test_offset_depth.py::test_nocase_uses_the_same_window PASSED  [ 96%]
+tests/bt3/test_offset_depth.py::test_each_content_has_its_own_window PASSED [ 98%]
+tests/bt3/test_offset_depth.py::test_empty_payload_with_window PASSED    [100%]
+
+============================== 58 passed in 0.53s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+........................................................................ [ 28%]
+........................................................................ [ 33%]
+........................................................................ [ 39%]
+........................................................................ [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 56%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+....................................................                     [100%]
+1276 passed in 6.75s
+Exit code: 0

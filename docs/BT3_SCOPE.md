@@ -511,6 +511,41 @@ match hợp lệ khi start ≤ vị trí đầu và vị trí đầu + len(patte
 - nocase dùng cùng vùng trên buffer đã hạ chữ (độ dài không đổi).
 - Parser đã bảo đảm 0 ≤ offset ≤ 65535, depth ≥ độ dài pattern; offset âm là unsupported.
 - **Tạm thời (Task 11):** distance/within vẫn trả skip stage_not_implemented.
+  (Đã xử lý ở Task 11, mục 17.)
+
+## 17. Task 11 — distance/within
+
+Content có distance hoặc within là **tương đối** với content đứng ngay trước nó
+trong rule (kể cả content tuyệt đối):
+
+```text
+prev_end = vị trí kết thúc match của content trước (content đầu tiên: 0)
+start    = prev_end + distance            (không có distance → 0)
+end      = start + within                 (không có within → cuối buffer)
+tính chưa kẹp, sau đó kẹp start và end vào [0, độ dài buffer]
+```
+
+**within tính từ điểm distance, không từ cuối match trước.** Căn cứ: (1) tài liệu
+Snort mô tả distance giống offset và within giống depth, chỉ khác là tương đối;
+(2) với cách hiểu ngược lại, ví dụ của chính tài liệu
+`content:"ABC"; content:"EFG",distance 1,within 3;` không bao giờ khớp được (EFG 3
+byte phải bắt đầu ≥ prev_end+1 và kết thúc ≤ prev_end+3); (3) tài liệu yêu cầu
+within ≥ độ dài pattern, không phải ≥ độ dài pattern + distance.
+
+- distance 0 bắt đầu ngay sau match trước: `ABC` hai lần trên `ABCABC` → [0,3) [3,6).
+- distance âm (lựa chọn của dự án): vùng được kẹp về byte 0; vùng nằm hoàn toàn
+  trước byte 0 không khớp gì.
+- **Quay lui:** nếu content i+1 tương đối, các lần xuất hiện sau của content i
+  được thử khi chuỗi không hoàn thành. Content i+1 tuyệt đối không phụ thuộc vị trí
+  của i nên không cần thử lại. Bằng chứng ContentMatch là vị trí của **chuỗi khớp
+  thành công**, có thể là lần xuất hiện sau.
+- **Chi phí:** trạng thái thất bại (content, prev_end) được ghi nhớ, nên số lần tìm
+  khoảng k·n thay vì nᵏ. Trước khi tìm, kiểm tra sơ bộ: content tuyệt đối phải có
+  trong vùng, content tương đối phải có ở đâu đó trong buffer, nếu không → NO_MATCH
+  ngay. Giới hạn MAX_SEARCH_STEPS = 10000 lần tìm cho một lần đánh giá rule; vượt
+  thì SKIPPED search_limit_exceeded (mục 5). Hằng số này sẽ được đưa vào config khi
+  làm CLI/cấu hình (Task 16).
+- Hết cơ chế tạm thời cho content; mọi modifier đều được đánh giá.
 
 ## Nguồn đối chiếu
 

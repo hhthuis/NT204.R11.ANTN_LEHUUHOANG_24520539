@@ -37,6 +37,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC07 | tests/bt3/reproduce_tc07.py, tests/bt3/test_tc07_header_mismatch.py, TEST/BT3/TC07/, mục README TC07 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 10 | offset/depth trong ids/engine/matching/content.py, tests/bt3/test_offset_depth.py, chỉnh một test trong tests/bt3/test_content_matcher.py, TEST/BT3/task10/, mục 16 docs/BT3_SCOPE.md, mục README Task 10 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC10 | tests/bt3/reproduce_tc10.py, tests/bt3/test_tc10_offset_depth.py, TEST/BT3/TC10/, mục README TC10 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 11 | ids/engine/matching/content.py (vùng tương đối, quay lui, giới hạn), tests/bt3/test_distance_within.py, chỉnh một test trong tests/bt3/test_content_matcher.py, TEST/BT3/task11/, mục 17 docs/BT3_SCOPE.md, mục README Task 11 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -254,6 +255,17 @@ này được cập nhật khi các task sau có sử dụng AI.
   xuất hiện trước offset bị bỏ qua; ví dụ |FE|SMB của tài liệu Snort.
   45/45 kết quả và vị trí khớp đúng bảng tính tay. Toàn bộ suite **1255 passed**.
   [Bằng chứng TC10](TEST/BT3/TC10/README.md). Formal TC bài 3: **10/14**.
+
+### Bài 3 — Giai đoạn 3, Task 11: distance/within
+
+- Content tương đối tìm trong [prev_end+distance, prev_end+distance+within);
+  within tính từ điểm distance (căn cứ ví dụ tài liệu Snort). Quay lui qua các lần
+  xuất hiện của content trước khi lần đầu không tạo được chuỗi.
+- Ghi nhớ trạng thái thất bại và kiểm tra sơ bộ giữ chi phí thấp; vượt giới hạn
+  bước → SKIPPED, nhưng content chắc chắn thiếu vẫn NO_MATCH.
+- Kết quả: **21 passed**; toàn bộ suite **1276 passed**.
+  [Log Task 11](TEST/BT3/task11/README.md), [chi tiết](docs/BT3_SCOPE.md#17-task-11--distancewithin).
+- Bước tiếp theo: TC11, sau đó Task 12 — flags/dsize.
 
 ## Trạng thái hiện tại
 
