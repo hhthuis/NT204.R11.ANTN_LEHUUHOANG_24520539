@@ -126,7 +126,10 @@ def test_files_keep_order_and_failures_do_not_stop_other_files(tmp_path):
     assert report.files_loaded == (str(first.path), str(last.path))
     assert report.files_disabled == (str(off.path),)
     assert report.files_failed == (str(missing.path), str(tmp_path))
-    assert [issue.code for issue in report.issues] == ["file_unreadable", "file_unreadable"]
+    assert [(issue.code, issue.message) for issue in report.issues] == [
+        ("file_unreadable", "Cannot read rule file: file not found"),
+        ("file_unreadable", "Cannot read rule file: not a regular file"),
+    ]
 
 
 def test_duplicate_enabled_entries_load_once_but_disabled_entry_does_not_block(tmp_path):

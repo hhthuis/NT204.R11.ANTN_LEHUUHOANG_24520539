@@ -52,6 +52,8 @@ class _RuleLimitReached(Exception):
 
 def _read(path: Path, limit: int) -> bytes:
     """Bound the read itself, not only a stat that may change before reading."""
+    if not path.exists():
+        raise FileNotFoundError("file not found")
     if not path.is_file():
         raise OSError("not a regular file")
     with path.open("rb") as source:
