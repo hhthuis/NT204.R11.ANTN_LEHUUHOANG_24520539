@@ -1,0 +1,96 @@
+[
+ {
+  "timestamp": "2026-10-27T11:20:00.000000Z",
+  "sid": 1014003,
+  "rev": 1,
+  "msg": "TC14 bare SYN, no priority or classtype",
+  "priority": null,
+  "classtype": null,
+  "src": {
+   "ip": "10.0.0.5",
+   "port": 52133
+  },
+  "dst": {
+   "ip": "192.168.1.20",
+   "port": 80
+  },
+  "protocol": "TCP",
+  "application_protocol": "unknown",
+  "flow_id": "flow-25cc37dfa2a9f108f240fba29198f92a5b0c6c8e6ce76ec13ec2b8a128af5bce",
+  "packet_id": 1,
+  "match_summary": [
+   "header:forward",
+   "flags:SYN dsize:0"
+  ],
+  "schema_version": "1.0",
+  "match_status": "MATCH",
+  "match_spans": []
+ },
+ {
+  "timestamp": "2026-10-27T11:20:03.000000Z",
+  "sid": 100001,
+  "rev": 1,
+  "msg": "Directory traversal detected",
+  "priority": 1,
+  "classtype": "web-application-attack",
+  "src": {
+   "ip": "10.0.0.5",
+   "port": 52133
+  },
+  "dst": {
+   "ip": "192.168.1.20",
+   "port": 80
+  },
+  "protocol": "TCP",
+  "application_protocol": "HTTP",
+  "flow_id": "flow-25cc37dfa2a9f108f240fba29198f92a5b0c6c8e6ce76ec13ec2b8a128af5bce",
+  "packet_id": 4,
+  "match_summary": [
+   "content:\"../\" payload[12:15]",
+   "header:forward",
+   "flow:to_server,established"
+  ],
+  "schema_version": "1.0",
+  "match_status": "MATCH",
+  "match_spans": [
+   [
+    "payload",
+    12,
+    15
+   ]
+  ]
+ },
+ {
+  "timestamp": "2026-10-09T00:00:00.000000Z",
+  "sid": 1014002,
+  "rev": 2,
+  "msg": "TC14 DNS query for example.test",
+  "priority": null,
+  "classtype": "policy-violation",
+  "src": {
+   "ip": "10.0.0.2",
+   "port": 53000
+  },
+  "dst": {
+   "ip": "10.0.0.1",
+   "port": 53
+  },
+  "protocol": "UDP",
+  "application_protocol": "DNS",
+  "flow_id": "flow-b9c4049d557c4aef63cdf8b3c0ba566852aa046982c9b92773f21373c6c45efa",
+  "packet_id": 1,
+  "match_summary": [
+   "content:\"|07|example|04|test\" payload[12:25]",
+   "header:forward"
+  ],
+  "schema_version": "1.0",
+  "match_status": "MATCH",
+  "match_spans": [
+   [
+    "payload",
+    12,
+    25
+   ]
+  ]
+ }
+]

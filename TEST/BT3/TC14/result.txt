@@ -1,0 +1,57 @@
+BT3 TC14 — Detection Event fields — 2026-11-09
+
+$ ./venv/bin/python -m tests.bt3.generate_tc14_pcap
+Created TEST/BT3/TC14/input.pcap with 4 packets
+exit_code=0
+input.pcap sha256: d327d5d8d53fcb9f214bc2f8366f80db688200d875b407e75add41fed51ea79c
+
+$ ./venv/bin/python -m tests.bt3.reproduce_tc14
+sid 1014003/1 "TC14 bare SYN, no priority or classtype" priority=None classtype=None
+   2026-10-27T11:20:00.000000Z  TCP 10.0.0.5:52133 -> 192.168.1.20:80  app=unknown packet=1
+   flow_id=flow-25cc37dfa2a9f108f240fba29198f92a5b0c6c8e6ce76ec13ec2b8a128af5bce
+   match: header:forward; flags:SYN dsize:0
+sid 100001/1 "Directory traversal detected" priority=1 classtype=web-application-attack
+   2026-10-27T11:20:03.000000Z  TCP 10.0.0.5:52133 -> 192.168.1.20:80  app=HTTP packet=4
+   flow_id=flow-25cc37dfa2a9f108f240fba29198f92a5b0c6c8e6ce76ec13ec2b8a128af5bce
+   match: content:"../" payload[12:15]; header:forward; flow:to_server,established
+sid 1014002/2 "TC14 DNS query for example.test" priority=None classtype=policy-violation
+   2026-10-09T00:00:00.000000Z  UDP 10.0.0.2:53000 -> 10.0.0.1:53  app=DNS packet=1
+   flow_id=flow-b9c4049d557c4aef63cdf8b3c0ba566852aa046982c9b92773f21373c6c45efa
+   match: content:"|07|example|04|test" payload[12:25]; header:forward
+TC14 PASS: 3 Detection Events have every required field with the expected values
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt3/test_tc14_detection_event.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 1 item
+
+tests/bt3/test_tc14_detection_event.py::test_tc14_detection_events_have_every_required_field PASSED [100%]
+
+============================== 1 passed in 0.30s ===============================
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+....................................................                     [100%]
+1348 passed in 6.36s
+exit_code=0

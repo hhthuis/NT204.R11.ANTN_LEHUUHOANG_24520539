@@ -1,0 +1,4 @@
+# TC14 - Detection Event fields. Rule 100001 is the example from the lab PDF.
+alert tcp any any -> any 80 (msg:"Directory traversal detected"; flow:to_server,established; content:"../"; classtype:web-application-attack; priority:1; sid:100001; rev:1;)
+alert udp any any <> any 53 (msg:"TC14 DNS query for example.test"; content:"|07|example|04|test"; nocase; classtype:policy-violation; sid:1014002; rev:2;)
+alert tcp any any -> any any (msg:"TC14 bare SYN, no priority or classtype"; flags:S; dsize:0; sid:1014003; rev:1;)

@@ -44,6 +44,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 13 | ids/engine/evaluator.py, tests/bt3/test_evaluator.py, TEST/BT3/task13/, mục 19 docs/BT3_SCOPE.md, mục README Task 13 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 14 | ids/engine/detection.py, field match_summary trong ids/engine/models.py, tests/bt3/test_detection.py, TEST/BT3/task14/, mục 20 docs/BT3_SCOPE.md, mục README Task 14 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC13 | tests/bt3/reproduce_tc13.py, tests/bt3/test_tc13_multiple_matches.py, TEST/BT3/TC13/, dòng `!TEST/BT3/**/*.jsonl` trong .gitignore, mục README TC13 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC14 | tests/bt3/generate_tc14_pcap.py, tests/bt3/reproduce_tc14.py, tests/bt3/test_tc14_detection_event.py, TEST/BT3/TC14/ (gồm input.pcap), mục README TC14 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -329,6 +330,16 @@ này được cập nhật khi các task sau có sử dụng AI.
   response 2, gói request giữa kết nối 3; 41 candidate, 9 match, detections.jsonl
   9 dòng — khớp expected. Toàn bộ suite **1347 passed**.
   [Bằng chứng TC13](TEST/BT3/TC13/README.md). Formal TC bài 3: **13/14**.
+
+### Bài 3 — TC14 Detection Event
+
+- Đúng ví dụ của PDF trên PCAP mới (handshake + `GET /static/../../etc/passwd`):
+  sid 100001, "Directory traversal detected", priority 1,
+  10.0.0.5:52133 → 192.168.1.20:80, TCP, HTTP, flow_id, `content:"../" payload[12:15]`.
+  Thêm detection DNS (UDP) và rule không có priority/classtype (null). 3 Detection
+  Event đọc lại từ detections.jsonl khớp từng field. Toàn bộ suite **1348 passed**.
+  [Bằng chứng TC14](TEST/BT3/TC14/README.md). Formal TC bài 3: **14/14**.
+- Bước tiếp theo: Task 15 — nối engine vào pipeline.
 
 ## Trạng thái hiện tại
 
