@@ -1,0 +1,47 @@
+BT3 TC01 — rule file with valid rules, comments and blank lines — 2026-11-09
+
+$ ./venv/bin/python -m tests.bt3.reproduce_tc01
+Rules passed to the parser:
+  TEST/BT3/TC01/input/main.rules:4  alert tcp any any -> 192.168.1.20 80 (msg:"Directory traversal"; content:"../"; sid:1000001; rev:1;)
+  TEST/BT3/TC01/input/main.rules:8  alert udp any any -> any 53 (msg:"DNS query example"; content:"example"; nocase; sid:1000002; rev:1;)
+  TEST/BT3/TC01/input/main.rules:9  alert tcp any any -> any 80 ( msg:"Rule split over three lines"; content:"/admin"; sid:1000003; rev:1;)
+  TEST/BT3/TC01/input/main.rules:13  alert tcp any any -> any 25 (msg:"Hash inside content"; content:"#cmd"; sid:1000004; rev:1;)
+  TEST/BT3/TC01/input/main.rules:15  alert tcp any any -> any 443 (msg:"Rule after commented backslash"; sid:1000005; rev:1;)
+  TEST/BT3/TC01/input/extra.rules:1  alert tcp any any <> 10.0.0.0/24 21 (msg:"Second file, BOM and CRLF"; sid:1000006; rev:1;)
+  TEST/BT3/TC01/input/extra.rules:4  alert tcp any any -> any 8080 (msg:"After the bad line"; sid:1000008; rev:1;)
+Issues:
+  line_decode_error  TEST/BT3/TC01/input/extra.rules:2  Line is not valid UTF-8 and was skipped
+  file_unreadable  TEST/BT3/TC01/input/missing.rules:None  Cannot read rule file: file not found
+Files loaded=['TEST/BT3/TC01/input/main.rules', 'TEST/BT3/TC01/input/extra.rules'] disabled=['TEST/BT3/TC01/input/disabled.rules'] failed=['TEST/BT3/TC01/input/missing.rules']
+Dropped: 5 comment lines, 4 blank lines; truncated=False
+TC01 PASS: 7 rules, 2 issues match expected.json
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt3/test_tc01_rule_loading.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 1 item
+
+tests/bt3/test_tc01_rule_loading.py::test_tc01_only_rule_lines_from_enabled_files_reach_the_parser PASSED [100%]
+
+============================== 1 passed in 0.04s ===============================
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 30%]
+........................................................................ [ 38%]
+........................................................................ [ 46%]
+........................................................................ [ 53%]
+........................................................................ [ 61%]
+........................................................................ [ 69%]
+........................................................................ [ 76%]
+........................................................................ [ 84%]
+........................................................................ [ 92%]
+........................................................................ [100%]
+936 passed in 4.79s
+exit_code=0

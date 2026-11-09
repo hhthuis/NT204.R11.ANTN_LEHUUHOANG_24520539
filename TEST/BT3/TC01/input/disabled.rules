@@ -1,0 +1,2 @@
+# Whole file disabled in engine.toml
+alert tcp any any -> any 22 (msg:"Disabled file rule"; sid:1000009; rev:1;)

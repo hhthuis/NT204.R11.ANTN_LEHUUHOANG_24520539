@@ -61,6 +61,15 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
   [Log Task 03](TEST/BT3/task03/README.md), [chi tiết](docs/BT3_SCOPE.md#9-task-03--engine-config-và-rule-loader).
 - Bước tiếp theo: TC01, sau đó Task 04 — Parse header.
 
+### Bài 3 — TC01 Rule loading
+
+- Hai file rule thật cùng một file bị tắt và một file không tồn tại. Có comment,
+  dòng trống, rule nối dòng, `#` trong content, BOM/CRLF và dòng lỗi UTF-8.
+- 7 rule đi sang parser đúng thứ tự, có file/dòng nguồn; actual.json khớp toàn
+  bộ expected.json. Toàn bộ suite **936 passed**.
+  [Bằng chứng TC01](TEST/BT3/TC01/README.md). Formal TC bài 3: **1/14**.
+- Bước tiếp theo: Task 04 — Parse header.
+
 ## Trạng thái hiện tại
 
 Đã triển khai:

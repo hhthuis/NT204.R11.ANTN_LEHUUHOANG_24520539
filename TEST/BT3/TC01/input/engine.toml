@@ -1,0 +1,14 @@
+# TC01 input: relative paths resolve against this directory.
+[[rules.files]]
+path = "main.rules"
+
+[[rules.files]]
+path = "extra.rules"
+
+[[rules.files]]
+path = "disabled.rules"
+enabled = false
+
+# Intentionally absent: must be reported without stopping other files.
+[[rules.files]]
+path = "missing.rules"

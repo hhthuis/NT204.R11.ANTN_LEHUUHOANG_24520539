@@ -1,0 +1,4 @@
+ï»¿alert tcp any any <> 10.0.0.0/24 21 (msg:"Second file, BOM and CRLF"; sid:1000006; rev:1;)
+alert tcp any any -> any 80 (msg:"Bad ÿ byte"; sid:1000007; rev:1;)
+
+alert tcp any any -> any 8080 (msg:"After the bad line"; sid:1000008; rev:1;)

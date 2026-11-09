@@ -1,0 +1,66 @@
+{
+  "rules": [
+    {
+      "text": "alert tcp any any -> 192.168.1.20 80 (msg:\"Directory traversal\"; content:\"../\"; sid:1000001; rev:1;)",
+      "source_file": "TEST/BT3/TC01/input/main.rules",
+      "source_line": 4
+    },
+    {
+      "text": "alert udp any any -> any 53 (msg:\"DNS query example\"; content:\"example\"; nocase; sid:1000002; rev:1;)",
+      "source_file": "TEST/BT3/TC01/input/main.rules",
+      "source_line": 8
+    },
+    {
+      "text": "alert tcp any any -> any 80 ( msg:\"Rule split over three lines\"; content:\"/admin\"; sid:1000003; rev:1;)",
+      "source_file": "TEST/BT3/TC01/input/main.rules",
+      "source_line": 9
+    },
+    {
+      "text": "alert tcp any any -> any 25 (msg:\"Hash inside content\"; content:\"#cmd\"; sid:1000004; rev:1;)",
+      "source_file": "TEST/BT3/TC01/input/main.rules",
+      "source_line": 13
+    },
+    {
+      "text": "alert tcp any any -> any 443 (msg:\"Rule after commented backslash\"; sid:1000005; rev:1;)",
+      "source_file": "TEST/BT3/TC01/input/main.rules",
+      "source_line": 15
+    },
+    {
+      "text": "alert tcp any any <> 10.0.0.0/24 21 (msg:\"Second file, BOM and CRLF\"; sid:1000006; rev:1;)",
+      "source_file": "TEST/BT3/TC01/input/extra.rules",
+      "source_line": 1
+    },
+    {
+      "text": "alert tcp any any -> any 8080 (msg:\"After the bad line\"; sid:1000008; rev:1;)",
+      "source_file": "TEST/BT3/TC01/input/extra.rules",
+      "source_line": 4
+    }
+  ],
+  "issues": [
+    {
+      "code": "line_decode_error",
+      "message": "Line is not valid UTF-8 and was skipped",
+      "source_file": "TEST/BT3/TC01/input/extra.rules",
+      "source_line": 2
+    },
+    {
+      "code": "file_unreadable",
+      "message": "Cannot read rule file: file not found",
+      "source_file": "TEST/BT3/TC01/input/missing.rules",
+      "source_line": null
+    }
+  ],
+  "files_loaded": [
+    "TEST/BT3/TC01/input/main.rules",
+    "TEST/BT3/TC01/input/extra.rules"
+  ],
+  "files_disabled": [
+    "TEST/BT3/TC01/input/disabled.rules"
+  ],
+  "files_failed": [
+    "TEST/BT3/TC01/input/missing.rules"
+  ],
+  "comment_lines": 5,
+  "blank_lines": 4,
+  "truncated": false
+}
