@@ -217,6 +217,20 @@ Evidence/log: [TEST/BT3/task02/](../TEST/BT3/task02/README.md). Kiểm thử b�
 và 7 PCAP có sẵn đi qua pipeline bài 2. Chưa có Flow Matcher nên chưa tính TC08
 hoàn thành. Chưa nối Adapter vào CLI/pipeline runtime; đây là bước tích hợp sau.
 
+## 8. Quyết định chốt trước Task 03
+
+| Câu hỏi | Quyết định | Task thực hiện |
+|---|---|---|
+| Cấu hình engine | File riêng config/engine.toml, nạp bằng ids/engine/config.py; config bài 1–2 giữ nguyên | 03 |
+| Path rule trong config | Path tương đối tính theo thư mục chứa file config; file rule do CLI truyền vào tính theo CWD | 03, 16 |
+| Kết quả validate | Model RuleParseResult: status, rule (chỉ khi valid), reasons, file/dòng nguồn | 05 |
+| Hình dạng lỗi | Load issue và parse/validate reason cùng dạng: code, message, source_file, source_line (+ keyword nếu có) | 03, 05 |
+| Rule nhiều dòng | Dòng kết thúc bằng `\` nối với dòng sau; giữ số dòng bắt đầu của rule | 03 |
+| Disable rule | Cấp file: loader bỏ qua file enabled=false. Cấp rule: disabled_sids trong config, rule vẫn được parse/báo cáo nhưng repository không kích hoạt | 03, 06 |
+| application_protocol chưa nhận diện | Ghi "unknown", không để null | 14 |
+| distance âm | Hỗ trợ như Snort: vị trí bắt đầu tìm có thể lùi trước cuối match trước nhưng không nhỏ hơn 0 | 05, 11 |
+| Không có file rule nào được bật | Loader trả report rỗng; CLI detection báo lỗi vận hành | 03, 16 |
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).
