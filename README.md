@@ -39,6 +39,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC10 | tests/bt3/reproduce_tc10.py, tests/bt3/test_tc10_offset_depth.py, TEST/BT3/TC10/, mục README TC10 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 11 | ids/engine/matching/content.py (vùng tương đối, quay lui, giới hạn), tests/bt3/test_distance_within.py, chỉnh một test trong tests/bt3/test_content_matcher.py, TEST/BT3/task11/, mục 17 docs/BT3_SCOPE.md, mục README Task 11 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC11 | tests/bt3/reproduce_tc11.py, tests/bt3/test_tc11_distance_within.py, TEST/BT3/TC11/, mục README TC11 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 12 | ids/engine/matching/packet.py, ids/engine/matching/matcher.py (stage packet, gỡ cơ chế tạm thời), tests/bt3/test_packet_matcher.py, chỉnh test trong tests/bt3/test_header_matcher.py và tests/bt3/test_flow_matcher.py, TEST/BT3/task12/, mục 18 docs/BT3_SCOPE.md, mục README Task 12 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -275,6 +276,17 @@ này được cập nhật khi các task sau có sử dụng AI.
   content giữa nối được chuỗi), HTTP thật từ PCAP. 66/66 kết quả và vị trí khớp
   đúng bảng tính tay. Toàn bộ suite **1277 passed**.
   [Bằng chứng TC11](TEST/BT3/TC11/README.md). Formal TC bài 3: **11/14**.
+
+### Bài 3 — Giai đoạn 3, Task 12: flags/dsize
+
+- `ids/engine/matching/packet.py`: flags theo mã nguồn Snort 3 (đúng tập cờ, `+`
+  đủ, `*` một trong, `!` không cờ nào, mask bỏ qua, NS không tính); dsize so với
+  độ dài payload, `<>` không tính biên, `<=>` tính biên. Chưa biết → SKIPPED.
+- Stage packet chạy trước content. Gỡ cơ chế tạm thời; test bảo đảm mọi điều
+  kiện của Rule đều có stage. Rule Matching Engine đủ các nhóm của PDF.
+- Kết quả: **48 passed**; toàn bộ suite **1326 passed**.
+  [Log Task 12](TEST/BT3/task12/README.md), [chi tiết](docs/BT3_SCOPE.md#18-task-12--flagsdsize).
+- Bước tiếp theo: TC12, sau đó Task 13 — Evaluation Engine.
 
 ## Trạng thái hiện tại
 

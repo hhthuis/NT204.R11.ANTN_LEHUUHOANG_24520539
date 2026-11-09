@@ -121,7 +121,12 @@ def test_matcher_runs_flow_after_header_and_combines_results():
     assert (header_fail.status, header_fail.stage) == (MatchStatus.NO_MATCH, "header")
 
 
-def test_flow_skip_does_not_hide_pending_stage_as_match():
+def test_flow_then_packet_stage_both_record_checks():
     result = match_rule(flow_rule("to_server,established", extra="dsize:0; "), HANDSHAKE_AND_DATA[3])
-    assert (result.status, result.code) == (MatchStatus.SKIPPED, "stage_not_implemented")
-    assert result.checks == ("header:forward", "flow:to_server,established")
+    assert result.status is MatchStatus.MATCH
+    assert result.checks == ("header:forward", "flow:to_server,established", "dsize:0")
+
+
+def test_unknown_flow_does_not_hide_a_packet_mismatch():
+    result = match_rule(flow_rule("established", extra="dsize:>0; "), MIDSTREAM[1])
+    assert (result.status, result.stage, result.code) == (MatchStatus.NO_MATCH, "packet", "packet_mismatch")

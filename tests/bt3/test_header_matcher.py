@@ -1,4 +1,5 @@
 from collections import Counter
+from dataclasses import fields
 
 import pytest
 
@@ -7,7 +8,7 @@ from ids.engine.matching import matcher
 from ids.engine.matching.header import match_header
 from ids.engine.matching.matcher import match_rule
 from ids.engine.matching.stage import StageResult
-from ids.engine.models import MatchStatus
+from ids.engine.models import MatchStatus, Rule
 from ids.engine.parser import parse_rule
 from tests.bt3.engine_support import make_input
 
@@ -127,11 +128,18 @@ def test_header_failure_stops_immediately_even_with_other_conditions():
     assert calls == Counter({"header": 1})
 
 
-def test_conditions_without_a_stage_yet_are_skipped_not_matched():
-    result = match_rule(rule("alert tcp any any -> any 80", "dsize:0; "), CLIENT)
-    assert (result.status, result.stage, result.code, result.failed) == (
-        MatchStatus.SKIPPED, "pending", "stage_not_implemented", ("dsize",))
-    assert result.checks == ("header:forward",)
+def test_every_rule_condition_has_a_matching_stage():
+    """Guards against a new Rule condition being silently ignored by the matcher."""
+    metadata = {"header", "sid", "rev", "msg", "classtype", "priority", "source_file", "source_line"}
+    examples = {"contents": 'content:"x"; ', "flow": "flow:established; ", "flags": "flags:S; ", "dsize": "dsize:0; "}
+    conditions = {item.name for item in fields(Rule)} - metadata
+    assert conditions == set(examples)
+    for condition, option in examples.items():
+        with_condition = rule("alert tcp any any -> any 80", option)
+        applying = [name for name, applies, _ in matcher.STAGES if name != "header" and applies(with_condition)]
+        assert applying, condition
+        assert not any(applies(rule("alert tcp any any -> any 80")) for name, applies, _ in matcher.STAGES
+                       if name != "header")
 
 
 def test_definite_failure_beats_unknown_and_skip_beats_match(monkeypatch):

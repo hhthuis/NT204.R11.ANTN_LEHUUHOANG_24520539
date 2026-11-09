@@ -547,6 +547,41 @@ within ≥ độ dài pattern, không phải ≥ độ dài pattern + distance.
   làm CLI/cấu hình (Task 16).
 - Hết cơ chế tạm thời cho content; mọi modifier đều được đánh giá.
 
+## 18. Task 12 — flags/dsize
+
+Stage "packet" (matching/packet.py) chạy sau flow, **trước content** (rẻ hơn).
+Thứ tự stage cuối cùng: header → flow → packet → content.
+
+**flags** — theo mã nguồn Snort 3 (`src/ips_options/ips_flags.cc`, TcpFlagOption::eval):
+
+```text
+cờ_gói = cờ của gói − cờ trong mask (phần sau dấu phẩy)
+(không)  cờ_gói == cờ_rule          chỉ đúng các cờ này
++        cờ_rule ⊆ cờ_gói           đủ các cờ này, cờ khác tùy ý
+*        cờ_rule ∩ cờ_gói ≠ ∅       ít nhất một
+!        cờ_rule ∩ cờ_gói = ∅       không cờ nào
+flags:0  cờ_gói == ∅
+```
+
+- Câu chữ của trang tài liệu về `+` ("any of the specified bits, plus any others")
+  dễ hiểu nhầm thành `*`; mã nguồn xác nhận `+` là "all set".
+- Chỉ 8 cờ FIN SYN RST PSH ACK URG ECE CWR được xét; cờ NS mà bài 2 có thể ghi
+  nhận nằm ngoài byte cờ của Snort nên bị bỏ qua.
+- Gói không phải TCP → NO_MATCH (Snort: không có TCP header thì không khớp).
+  Cờ chưa biết (adapter đặt flags=None khi raw thiếu) → SKIPPED, không coi là flags:0.
+
+**dsize** so với `payload_length` mà adapter đã xác minh (độ dài payload buffer),
+không dùng captured_length. `=` `!` `<` `<=` `>` `>=` như thông thường; `a<>b` là
+a < size < b (không tính biên), `a<=>b` là a ≤ size ≤ b. Áp dụng cho TCP và UDP;
+kích thước chưa biết → SKIPPED.
+
+Cả hai cùng có trong rule: field sai → fail packet_mismatch (nêu field), field chưa
+biết → skip packet_unknown. Check khi qua, ví dụ `flags:PSH,ACK dsize:5`.
+
+Cơ chế tạm thời stage_not_implemented (mục 13) đã được gỡ. Một test bảo đảm mọi
+field điều kiện của Rule đều có stage áp dụng, để điều kiện mới không thể bị bỏ qua
+âm thầm.
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).
@@ -554,7 +589,8 @@ within ≥ độ dài pattern, không phải ≥ độ dài pattern + distance.
   [positional modifiers](https://docs.snort.org/rules/options/payload/oddw).
 - [Snort flow](https://docs.snort.org/rules/options/non_payload/flow),
   [flags](https://docs.snort.org/rules/options/non_payload/flags),
-  [dsize](https://docs.snort.org/rules/options/payload/dsize).
+  [dsize](https://docs.snort.org/rules/options/payload/dsize);
+  mã nguồn flags: [snort3 src/ips_options/ips_flags.cc](https://github.com/snort3/snort3/blob/master/src/ips_options/ips_flags.cc).
 - [Snort protocol header](https://docs.snort.org/rules/headers/protocols):
   căn cứ để tách alias protocol any của dự án khỏi cú pháp Snort chuẩn.
 - [Snort actions](https://docs.snort.org/rules/headers/actions),
