@@ -258,6 +258,45 @@ report = load_rules(config.rules.files, config.limits)
 - Loader không kiểm tra cú pháp: include, var hoặc rule sai vẫn chuyển cho parser
   để được báo unsupported/invalid kèm vị trí.
 
+## 10. Task 04 — Parse header
+
+```python
+from ids.engine.parser import RuleError, parse_header, split_rule
+
+header_text, options_text = split_rule(rule_text.text)
+header = parse_header(header_text)  # RuleHeader, hoặc RuleError(reasons)
+```
+
+- split_rule: phần trước `(` đầu tiên là header; rule phải kết thúc bằng `)`.
+  Chữ sau `)` (kể cả `# note`) là invalid rule_format — đã chốt mục còn treo
+  của Task 05.
+- Header đúng 7 field: action protocol src_ip src_port direction dst_ip dst_port.
+- Mỗi field được kiểm tra; giữ **tất cả** RuleReason(status, code, message,
+  keyword=tên field). Có lý do invalid thì rule invalid, chỉ unsupported thì
+  unsupported. File/dòng nguồn gắn ở kết quả parse (Task 05), không ở từng lý do.
+- Số (port, prefix CIDR) phải là chữ số ASCII có giới hạn độ dài trước khi đổi
+  sang int, vì int() tự chấp nhận ` 80`, `8_0`, `+80` hoặc `²`.
+- Parser chỉ ghi nhận `<>`; việc đảo IP và port cùng lúc thuộc matcher (Task 07).
+
+| Field | Hợp lệ | Unsupported | Invalid |
+|---|---|---|---|
+| action | alert | block, drop, log, pass, react, reject, rewrite, sdrop | từ khác |
+| protocol | tcp, udp, ip, any | icmp, tên service (http, dns, smtp...) | từ khác |
+| IP | any, IPv4, IPv4/0–32 | `$VAR`, `!`, `[...]`, IPv6 | sai IPv4/prefix |
+| port | any, 0–65535, a:b, :b, a: | `$VAR`, `!`, `[...]` | ngoài range, start > end, ký tự lạ |
+| direction | ->, <> | — | `<-` và mọi ký hiệu khác |
+| Dạng ngắn | — | `alert http (...)`, `alert file (...)` | — |
+
+Đối chiếu tài liệu Snort: danh sách action, protocol ip/icmp/tcp/udp, service
+đặt ở vị trí protocol, hai direction `->`/`<>`, các dạng IP và port.
+
+**Lựa chọn của dự án** (tài liệu Snort không quy định):
+- Action/protocol phân biệt hoa thường; `ALERT`, `TCP` là invalid.
+- CIDR có host bit được chuẩn hóa về network: `10.0.0.5/24` → `10.0.0.0/24`, nên
+  vẫn khớp 10.0.0.200 ở matcher.
+- Protocol ip/any chỉ nhận port any; port cụ thể là unsupported (không khẳng định
+  là sai cú pháp Snort).
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).
@@ -268,3 +307,7 @@ report = load_rules(config.rules.files, config.limits)
   [dsize](https://docs.snort.org/rules/options/payload/dsize).
 - [Snort protocol header](https://docs.snort.org/rules/headers/protocols):
   căn cứ để tách alias protocol any của dự án khỏi cú pháp Snort chuẩn.
+- [Snort actions](https://docs.snort.org/rules/headers/actions),
+  [IP](https://docs.snort.org/rules/headers/ips),
+  [ports](https://docs.snort.org/rules/headers/ports),
+  [direction](https://docs.snort.org/rules/headers/directions).

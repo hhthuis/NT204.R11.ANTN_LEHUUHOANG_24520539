@@ -21,6 +21,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Công cụ | Mục đích | Phần liên quan |
 |---|---|---|
 | Claude Code (Claude Opus 5.5) | Rà soát thiết kế, viết mã nguồn, viết kiểm thử, tạo bằng chứng kiểm thử và tài liệu | Mục 8–9 trong docs/BT3_SCOPE.md; ids/engine/config.py, ids/engine/loader.py, config/engine.toml, rules/local.rules; tests/bt3/test_engine_config.py, tests/bt3/test_loader.py, tests/bt3/reproduce_tc01.py, tests/bt3/test_tc01_rule_loading.py; TEST/BT3/task03/, TEST/BT3/TC01/; các mục README của Task 03 và TC01 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 04 | ids/engine/parser.py, RuleReason trong ids/engine/models.py, tests/bt3/test_parser_header.py, TEST/BT3/task04/, mục 10 docs/BT3_SCOPE.md, mục README Task 04 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -78,6 +79,17 @@ này được cập nhật khi các task sau có sử dụng AI.
   bộ expected.json. Toàn bộ suite **936 passed**.
   [Bằng chứng TC01](TEST/BT3/TC01/README.md). Formal TC bài 3: **1/14**.
 - Bước tiếp theo: Task 04 — Parse header.
+
+### Bài 3 — Giai đoạn 2, Task 04: Parse header
+
+- `ids/engine/parser.py`: split_rule() tách header và options; parse_header()
+  tạo RuleHeader từ 7 field. Hỗ trợ alert; tcp/udp/ip/any; IP any/IPv4/CIDR;
+  port any/đơn/range; `->` và `<>`.
+- Lỗi được báo bằng RuleReason (status, code, message, field) và giữ tất cả lý
+  do; cú pháp Snort ngoài phạm vi là unsupported, sai cú pháp là invalid.
+- Kết quả: **71 passed**; toàn bộ suite **1008 passed**.
+  [Log Task 04](TEST/BT3/task04/README.md), [chi tiết](docs/BT3_SCOPE.md#10-task-04--parse-header).
+- Bước tiếp theo: TC04, sau đó Task 05 — Parse options và validate.
 
 ## Trạng thái hiện tại
 

@@ -56,6 +56,15 @@ class MatchStatus(StrEnum):
 
 
 @dataclass(frozen=True, slots=True)
+class RuleReason(JsonModel):
+    """Why a rule is invalid or unsupported; source location lives on the result."""
+    status: RuleStatus  # INVALID or UNSUPPORTED.
+    code: str
+    message: str
+    keyword: str | None = None  # Option keyword or header field name.
+
+
+@dataclass(frozen=True, slots=True)
 class PortRange(JsonModel):
     start: int
     end: int  # Inclusive; equal bounds represent one port.
