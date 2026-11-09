@@ -23,6 +23,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Rà soát thiết kế, viết mã nguồn, viết kiểm thử, tạo bằng chứng kiểm thử và tài liệu | Mục 8–9 trong docs/BT3_SCOPE.md; ids/engine/config.py, ids/engine/loader.py, config/engine.toml, rules/local.rules; tests/bt3/test_engine_config.py, tests/bt3/test_loader.py, tests/bt3/reproduce_tc01.py, tests/bt3/test_tc01_rule_loading.py; TEST/BT3/task03/, TEST/BT3/TC01/; các mục README của Task 03 và TC01 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 04 | ids/engine/parser.py, RuleReason trong ids/engine/models.py, tests/bt3/test_parser_header.py, TEST/BT3/task04/, mục 10 docs/BT3_SCOPE.md, mục README Task 04 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC04 | tests/bt3/reproduce_tc04.py, tests/bt3/test_tc04_header_parsing.py, TEST/BT3/TC04/, mục README TC04 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 05 | ids/engine/parser.py (phần options), ids/engine/validator.py, RuleParseResult trong ids/engine/models.py, max_content_bytes trong ids/engine/config.py và config/engine.toml, tests/bt3/test_parser_options.py, TEST/BT3/task05/, mục 8 và 11 docs/BT3_SCOPE.md, mục README Task 05 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -100,6 +101,22 @@ này được cập nhật khi các task sau có sử dụng AI.
 - RuleHeader và lý do lỗi khớp expected.json. Toàn bộ suite **1009 passed**.
   [Bằng chứng TC04](TEST/BT3/TC04/README.md). Formal TC bài 3: **2/14**.
 - Bước tiếp theo: Task 05 — Parse options và validate.
+
+### Bài 3 — Giai đoạn 2, Task 05: Parse options và validate
+
+- `ids/engine/parser.py`: parse_rule() nhận rule từ loader, tách option theo `;`
+  ngoài dấu nháy, giải mã msg/sid/rev, content (ASCII, escape, hex, inline
+  modifier), flow, flags, dsize, classtype, priority. Không bao giờ ném lỗi ra ngoài.
+- `ids/engine/validator.py`: kiểm tra option bắt buộc/trùng, modifier thuộc
+  content nào, depth/within ≥ pattern, không trộn offset/depth với distance/within,
+  nhóm flow; chỉ tạo Rule khi không có lý do lỗi.
+- RuleParseResult: status valid/invalid/unsupported, Rule (khi valid), lý do,
+  file/dòng, sid. Keyword ngoài phạm vi làm cả rule unsupported.
+- Thêm max_content_bytes vào config. distance/within ở content đầu được hỗ trợ
+  (tính từ vị trí 0) thay vì invalid như dự kiến cũ.
+- Kết quả: **135 passed**; toàn bộ suite **1144 passed**.
+  [Log Task 05](TEST/BT3/task05/README.md), [chi tiết](docs/BT3_SCOPE.md#11-task-05--parse-options-và-validate).
+- Bước tiếp theo: TC02 và TC03, sau đó Task 06 — Repository/Indexer.
 
 ## Trạng thái hiện tại
 

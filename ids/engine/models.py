@@ -128,6 +128,19 @@ class Rule(JsonModel):
     source_line: int | None = None
 
 
+@dataclass(frozen=True, slots=True)
+class RuleParseResult(JsonModel):
+    """Parser & Validator output for one rule text; rule is set only when valid."""
+    status: RuleStatus
+    text: str
+    source_file: str | None = None
+    source_line: int | None = None
+    rule: Rule | None = None
+    reasons: tuple[RuleReason, ...] = ()
+    sid: int | None = None  # Kept when readable, even if not valid, for reports and duplicates.
+    rev: int | None = None
+
+
 @dataclass(slots=True)
 class FlowContext(JsonModel):
     record: FlowRecord

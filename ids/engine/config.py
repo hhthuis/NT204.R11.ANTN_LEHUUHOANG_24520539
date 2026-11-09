@@ -50,10 +50,11 @@ class RulesConfig:
 
 @dataclass(frozen=True, slots=True)
 class LimitsConfig:
-    """Loader limits; oversized input is skipped and reported, never truncated."""
+    """Loader/parser limits; oversized input is skipped and reported, never truncated."""
     max_file_bytes: int = 1_048_576
     max_rules: int = 10_000
     max_rule_bytes: int = 8_192  # One logical rule after joining continuation lines.
+    max_content_bytes: int = 1_024  # One decoded content pattern.
 
     def __post_init__(self) -> None:
         for item in fields(self):

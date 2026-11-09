@@ -17,3 +17,5 @@ max_file_bytes = 1048576
 max_rules = 10000
 # One logical rule after joining lines that end with a backslash.
 max_rule_bytes = 8192
+# One decoded content pattern; a longer pattern makes the rule unsupported.
+max_content_bytes = 1024

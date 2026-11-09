@@ -228,7 +228,8 @@ hoàn thành. Chưa nối Adapter vào CLI/pipeline runtime; đây là bước t
 | Rule nhiều dòng | Dòng kết thúc bằng `\` nối với dòng sau; giữ số dòng bắt đầu của rule | 03 |
 | Disable rule | Cấp file: loader bỏ qua file enabled=false. Cấp rule: disabled_sids trong config, rule vẫn được parse/báo cáo nhưng repository không kích hoạt | 03, 06 |
 | application_protocol chưa nhận diện | Ghi "unknown", không để null | 14 |
-| distance âm | Hỗ trợ như Snort: vị trí bắt đầu tìm có thể lùi trước cuối match trước nhưng không nhỏ hơn 0 | 05, 11 |
+| distance âm | Snort cho phép -65535..65535 nên được hỗ trợ. Khi vị trí bắt đầu tìm lùi về trước đầu buffer thì kẹp về 0 — lựa chọn của dự án, tài liệu Snort không nói | 05, 11 |
+| distance/within ở content đầu tiên | Hỗ trợ, tính tương đối từ vị trí 0 của buffer — lựa chọn của dự án (tài liệu Snort không nói); thay cho dự kiến cũ là invalid | 05, 11 |
 | Không có file rule nào được bật | Loader trả report rỗng; CLI detection báo lỗi vận hành | 03, 16 |
 
 ## 9. Task 03 — Engine config và Rule Loader
@@ -297,6 +298,67 @@ header = parse_header(header_text)  # RuleHeader, hoặc RuleError(reasons)
 - Protocol ip/any chỉ nhận port any; port cụ thể là unsupported (không khẳng định
   là sai cú pháp Snort).
 
+## 11. Task 05 — Parse options và validate
+
+```python
+from ids.engine.parser import parse_rule
+
+result = parse_rule(rule_text, config.limits)  # RuleText từ loader; không ném lỗi
+result.status   # valid / invalid / unsupported
+result.rule     # Rule đầy đủ, chỉ khi valid
+result.reasons  # RuleReason theo thứ tự header rồi option; file/dòng ở result
+result.sid      # giữ khi đọc được, kể cả rule không valid (repository/báo cáo)
+```
+
+Hai lớp:
+
+- **parser.py — cú pháp.** split_options tách `kw:value;` theo `;` nằm ngoài
+  dấu nháy; trong nháy `\` escape ký tự kế tiếp. Lỗi tách (nháy không đóng, thiếu
+  `;`, option rỗng, keyword không hợp lệ) chỉ báo **một** lý do vì phần sau không
+  còn tách tin cậy được. Sau đó từng option được giải mã: chuỗi, hex, số, flags,
+  dsize. Content inline (`content:"x",nocase,depth 5`) được tách thành các option
+  modifier riêng, giống hệt dạng Snort 2 (`content:"x"; nocase; depth:5;`).
+- **validator.py — ngữ nghĩa.** Option bắt buộc/trùng, modifier gắn vào content
+  đứng trước gần nhất, range và độ dài pattern, xung đột modifier, nhóm flow,
+  flags với udp. Chỉ dựng Rule khi không có lý do nào.
+
+| Keyword | Hỗ trợ | Invalid | Unsupported |
+|---|---|---|---|
+| msg | Chuỗi trong nháy, escape `\"` `\\` `\;` | Không nháy, rỗng, `;`/`"` chưa escape, escape khác | — |
+| sid, rev | Số nguyên 1..4294967295; `sid: 1;` có khoảng trắng | Không phải số, 0, âm, thiếu, lặp | — |
+| content | ASCII/UTF-8, escape, hex `\|03 04\|` / `\|0304\|`, trộn | Rỗng, hex lẻ/không đóng/rỗng, `;` chưa escape | `content:!`, dài hơn max_content_bytes |
+| nocase | Không có giá trị | Có giá trị, không có content trước, lặp | — |
+| offset | 0..65535 | > 65535, trộn với distance/within | Âm (Snort cho phép) |
+| depth, within | 1..65535 và ≥ độ dài pattern | Ngược lại; trộn nhóm | — |
+| distance | -65535..65535 | Ngoài range; trộn nhóm | — |
+| content modifier khác | — | Modifier lạ, `depth:5` trong dạng inline | fast_pattern, width, endian |
+| flow | to_server, to_client, from_client, from_server, established, not_established | Từ lạ, hai từ cùng nhóm | stateless, no_stream, only_stream, no_frag, only_frag |
+| flags | `[+*!]` + chữ FSRPAUCE hoặc `0`, mask sau `,` | Chữ lạ/lặp/thường, `+0`, cờ vừa kiểm vừa bỏ qua, rule udp | — |
+| dsize | `[<\|>\|=\|!\|<=\|>=]n`, `a<>b`, `a<=>b`, 0..65535 | Ngoài range, min ≥ max, sai dạng | — |
+| classtype | Tên chữ/số/`-`/`_` | Có ký tự khác | — |
+| priority | 1..2147483647 | Ngoài range | — |
+| Keyword khác | — | — | pcre, byte_test, flowbits, sticky buffer, metadata, reference... |
+
+Theo tài liệu Snort: escape `"` `;` `\`; dạng hex; modifier inline bằng dấu phẩy;
+range offset/distance; depth/within ≥ độ dài pattern; offset+within là ví dụ sai;
+nhóm flow; chữ cái flags; toán tử dsize; range priority.
+
+**Chính sách/lựa chọn của dự án** (không phải quy định Snort):
+- msg/sid/rev bắt buộc (mục 5); Snort mặc định rev=1 và chỉ khuyến nghị có sid.
+- Mọi option phải kết thúc bằng `;`; keyword phải chữ thường; escape ngoài
+  `\"` `\\` `\;` là invalid; `|` dùng `|7C|`.
+- from_client/from_server được hiểu là to_server/to_client (tài liệu mô tả giống nhau).
+- Priority **không** suy ra từ classtype vì chưa có bảng classification:
+  DetectionEvent.priority là null nếu rule không có priority.
+- Content dài hơn max_content_bytes là unsupported: không sai cú pháp, chỉ vượt
+  giới hạn cấu hình.
+- flags trên rule udp là invalid vì điều kiện không bao giờ thỏa; flow:established
+  trên udp vẫn valid, matcher sẽ trả SKIPPED khi không xác định được.
+- Keyword ngoài phạm vi (kể cả metadata/reference chỉ mang thông tin) làm cả rule
+  unsupported; không bỏ keyword rồi đánh giá phần còn lại.
+- Ngữ nghĩa flags `+`/`!` và việc bỏ qua cờ NS sẽ kiểm tra lại trước Task 12;
+  Task 05 chỉ lưu mode.
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).
@@ -311,3 +373,8 @@ header = parse_header(header_text)  # RuleHeader, hoặc RuleError(reasons)
   [IP](https://docs.snort.org/rules/headers/ips),
   [ports](https://docs.snort.org/rules/headers/ports),
   [direction](https://docs.snort.org/rules/headers/directions).
+- [msg](https://docs.snort.org/rules/options/general/msg),
+  [sid](https://docs.snort.org/rules/options/general/sid),
+  [rev](https://docs.snort.org/rules/options/general/rev),
+  [classtype](https://docs.snort.org/rules/options/general/classtype),
+  [priority](https://docs.snort.org/rules/options/general/priority).
