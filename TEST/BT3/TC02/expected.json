@@ -1,0 +1,47 @@
+[
+  {
+    "source_line": 2, "status": "valid", "sid": 1002001, "reasons": [],
+    "rule": {"sid": 1002001, "rev": 1, "msg": "TC02 valid before errors", "contents": ["47 45 54"], "flow": null}
+  },
+  {
+    "source_line": 3, "status": "invalid", "sid": null,
+    "reasons": [{"status": "invalid", "code": "unterminated_quote", "keyword": "msg"}], "rule": null
+  },
+  {
+    "source_line": 4, "status": "invalid", "sid": 1002102,
+    "reasons": [{"status": "invalid", "code": "unescaped_character", "keyword": "msg"}], "rule": null
+  },
+  {
+    "source_line": 5, "status": "invalid", "sid": null,
+    "reasons": [{"status": "invalid", "code": "value_syntax", "keyword": "sid"}], "rule": null
+  },
+  {
+    "source_line": 6, "status": "invalid", "sid": 1002104,
+    "reasons": [{"status": "invalid", "code": "modifier_conflict", "keyword": "content"}], "rule": null
+  },
+  {
+    "source_line": 7, "status": "invalid", "sid": 1002105,
+    "reasons": [{"status": "invalid", "code": "modifier_too_small", "keyword": "depth"}], "rule": null
+  },
+  {
+    "source_line": 8, "status": "invalid", "sid": 1002106,
+    "reasons": [{"status": "invalid", "code": "content_hex", "keyword": "content"}], "rule": null
+  },
+  {
+    "source_line": 9, "status": "invalid", "sid": 1002107,
+    "reasons": [{"status": "invalid", "code": "flow_conflict", "keyword": "flow"}], "rule": null
+  },
+  {
+    "source_line": 10, "status": "invalid", "sid": 1002108,
+    "reasons": [{"status": "invalid", "code": "dsize_range", "keyword": "dsize"}], "rule": null
+  },
+  {
+    "source_line": 11, "status": "invalid", "sid": 1002109,
+    "reasons": [{"status": "invalid", "code": "missing_option", "keyword": "rev"}], "rule": null
+  },
+  {
+    "source_line": 12, "status": "valid", "sid": 1002002, "reasons": [],
+    "rule": {"sid": 1002002, "rev": 1, "msg": "TC02 valid after errors", "contents": ["2e 2e 2f"],
+             "flow": {"direction": "to_server", "established": true}}
+  }
+]

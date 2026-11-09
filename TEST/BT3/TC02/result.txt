@@ -1,0 +1,58 @@
+BT3 TC02 — invalid rule syntax: marked invalid with reasons, engine continues — 2026-11-09
+
+$ ./venv/bin/python -m tests.bt3.reproduce_tc02
+TEST/BT3/TC02/input.rules:2  valid       sid=1002001
+TEST/BT3/TC02/input.rules:3  invalid     sid=None
+   -> invalid unterminated_quote [msg]: Option 'msg' has an unterminated quoted string
+TEST/BT3/TC02/input.rules:4  invalid     sid=1002102
+   -> invalid unescaped_character [msg]: msg: ';' must be escaped with '\'
+TEST/BT3/TC02/input.rules:5  invalid     sid=None
+   -> invalid value_syntax [sid]: sid must be an integer, found 'abc'
+TEST/BT3/TC02/input.rules:6  invalid     sid=1002104
+   -> invalid modifier_conflict [content]: content #2: offset/depth cannot be combined with distance/within
+TEST/BT3/TC02/input.rules:7  invalid     sid=1002105
+   -> invalid modifier_too_small [depth]: content #1: depth 3 is shorter than the 6-byte pattern
+TEST/BT3/TC02/input.rules:8  invalid     sid=1002106
+   -> invalid content_hex [content]: content: '1' is not whole hex byte pairs
+TEST/BT3/TC02/input.rules:9  invalid     sid=1002107
+   -> invalid flow_conflict [flow]: flow: 'to_server' and 'to_client' are in the same category
+TEST/BT3/TC02/input.rules:10  invalid     sid=1002108
+   -> invalid dsize_range [dsize]: dsize must be 0..65535
+TEST/BT3/TC02/input.rules:11  invalid     sid=1002109
+   -> invalid missing_option [rev]: Required option 'rev' is missing
+TEST/BT3/TC02/input.rules:12  valid       sid=1002002
+Parsed 11 rules without stopping: {'valid': 2, 'invalid': 9, 'unsupported': 0}
+TC02 PASS: 11 rules match expected.json
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt3/test_tc02_invalid_rules.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 1 item
+
+tests/bt3/test_tc02_invalid_rules.py::test_tc02_invalid_rules_are_reported_and_later_rules_still_parse PASSED [100%]
+
+============================== 1 passed in 0.04s ===============================
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 25%]
+........................................................................ [ 31%]
+........................................................................ [ 37%]
+........................................................................ [ 44%]
+........................................................................ [ 50%]
+........................................................................ [ 56%]
+........................................................................ [ 62%]
+........................................................................ [ 69%]
+........................................................................ [ 75%]
+........................................................................ [ 81%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+.................................................................        [100%]
+1145 passed in 5.48s
+exit_code=0

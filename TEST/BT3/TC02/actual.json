@@ -1,0 +1,252 @@
+[
+  {
+    "status": "valid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 valid before errors\"; content:\"GET\"; sid:1002001; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 2,
+    "rule": {
+      "header": {
+        "protocol": "tcp",
+        "src_ip": "any",
+        "src_port": null,
+        "direction": "->",
+        "dst_ip": "any",
+        "dst_port": {
+          "start": 80,
+          "end": 80
+        },
+        "action": "alert"
+      },
+      "sid": 1002001,
+      "rev": 1,
+      "msg": "TC02 valid before errors",
+      "contents": [
+        {
+          "pattern": {
+            "base64": "R0VU",
+            "length": 3
+          },
+          "nocase": false,
+          "offset": null,
+          "depth": null,
+          "distance": null,
+          "within": null,
+          "buffer": "payload"
+        }
+      ],
+      "flow": null,
+      "flags": null,
+      "dsize": null,
+      "classtype": null,
+      "priority": null,
+      "source_file": "TEST/BT3/TC02/input.rules",
+      "source_line": 2
+    },
+    "reasons": [],
+    "sid": 1002001,
+    "rev": 1
+  },
+  {
+    "status": "invalid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 unterminated quote; sid:1002101; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 3,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "unterminated_quote",
+        "message": "Option 'msg' has an unterminated quoted string",
+        "keyword": "msg"
+      }
+    ],
+    "sid": null,
+    "rev": null
+  },
+  {
+    "status": "invalid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 raw ; in msg\"; sid:1002102; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 4,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "unescaped_character",
+        "message": "msg: ';' must be escaped with '\\'",
+        "keyword": "msg"
+      }
+    ],
+    "sid": 1002102,
+    "rev": 1
+  },
+  {
+    "status": "invalid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 sid is not a number\"; sid:abc; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 5,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "value_syntax",
+        "message": "sid must be an integer, found 'abc'",
+        "keyword": "sid"
+      }
+    ],
+    "sid": null,
+    "rev": 1
+  },
+  {
+    "status": "invalid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 offset mixed with within\"; content:\"DEF\"; content:\"GHI\",offset 6,within 3; sid:1002104; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 6,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "modifier_conflict",
+        "message": "content #2: offset/depth cannot be combined with distance/within",
+        "keyword": "content"
+      }
+    ],
+    "sid": 1002104,
+    "rev": 1
+  },
+  {
+    "status": "invalid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 depth shorter than pattern\"; content:\"ABCDEF\",depth 3; sid:1002105; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 7,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "modifier_too_small",
+        "message": "content #1: depth 3 is shorter than the 6-byte pattern",
+        "keyword": "depth"
+      }
+    ],
+    "sid": 1002105,
+    "rev": 1
+  },
+  {
+    "status": "invalid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 odd hex digits\"; content:\"|0A 1|\"; sid:1002106; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 8,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "content_hex",
+        "message": "content: '1' is not whole hex byte pairs",
+        "keyword": "content"
+      }
+    ],
+    "sid": 1002106,
+    "rev": 1
+  },
+  {
+    "status": "invalid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 two flow directions\"; flow:to_server,to_client; sid:1002107; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 9,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "flow_conflict",
+        "message": "flow: 'to_server' and 'to_client' are in the same category",
+        "keyword": "flow"
+      }
+    ],
+    "sid": 1002107,
+    "rev": 1
+  },
+  {
+    "status": "invalid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 dsize out of range\"; dsize:70000; sid:1002108; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 10,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "dsize_range",
+        "message": "dsize must be 0..65535",
+        "keyword": "dsize"
+      }
+    ],
+    "sid": 1002108,
+    "rev": 1
+  },
+  {
+    "status": "invalid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 missing rev, project policy\"; sid:1002109;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 11,
+    "rule": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "missing_option",
+        "message": "Required option 'rev' is missing",
+        "keyword": "rev"
+      }
+    ],
+    "sid": 1002109,
+    "rev": null
+  },
+  {
+    "status": "valid",
+    "text": "alert tcp any any -> any 80 (msg:\"TC02 valid after errors\"; content:\"|2E 2E 2F|\"; flow:to_server,established; sid:1002002; rev:1;)",
+    "source_file": "TEST/BT3/TC02/input.rules",
+    "source_line": 12,
+    "rule": {
+      "header": {
+        "protocol": "tcp",
+        "src_ip": "any",
+        "src_port": null,
+        "direction": "->",
+        "dst_ip": "any",
+        "dst_port": {
+          "start": 80,
+          "end": 80
+        },
+        "action": "alert"
+      },
+      "sid": 1002002,
+      "rev": 1,
+      "msg": "TC02 valid after errors",
+      "contents": [
+        {
+          "pattern": {
+            "base64": "Li4v",
+            "length": 3
+          },
+          "nocase": false,
+          "offset": null,
+          "depth": null,
+          "distance": null,
+          "within": null,
+          "buffer": "payload"
+        }
+      ],
+      "flow": {
+        "direction": "to_server",
+        "established": true
+      },
+      "flags": null,
+      "dsize": null,
+      "classtype": null,
+      "priority": null,
+      "source_file": "TEST/BT3/TC02/input.rules",
+      "source_line": 12
+    },
+    "reasons": [],
+    "sid": 1002002,
+    "rev": 1
+  }
+]

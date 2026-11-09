@@ -1,0 +1,12 @@
+# TC02 - syntax errors must be reported as invalid while loading continues.
+alert tcp any any -> any 80 (msg:"TC02 valid before errors"; content:"GET"; sid:1002001; rev:1;)
+alert tcp any any -> any 80 (msg:"TC02 unterminated quote; sid:1002101; rev:1;)
+alert tcp any any -> any 80 (msg:"TC02 raw ; in msg"; sid:1002102; rev:1;)
+alert tcp any any -> any 80 (msg:"TC02 sid is not a number"; sid:abc; rev:1;)
+alert tcp any any -> any 80 (msg:"TC02 offset mixed with within"; content:"DEF"; content:"GHI",offset 6,within 3; sid:1002104; rev:1;)
+alert tcp any any -> any 80 (msg:"TC02 depth shorter than pattern"; content:"ABCDEF",depth 3; sid:1002105; rev:1;)
+alert tcp any any -> any 80 (msg:"TC02 odd hex digits"; content:"|0A 1|"; sid:1002106; rev:1;)
+alert tcp any any -> any 80 (msg:"TC02 two flow directions"; flow:to_server,to_client; sid:1002107; rev:1;)
+alert tcp any any -> any 80 (msg:"TC02 dsize out of range"; dsize:70000; sid:1002108; rev:1;)
+alert tcp any any -> any 80 (msg:"TC02 missing rev, project policy"; sid:1002109;)
+alert tcp any any -> any 80 (msg:"TC02 valid after errors"; content:"|2E 2E 2F|"; flow:to_server,established; sid:1002002; rev:1;)

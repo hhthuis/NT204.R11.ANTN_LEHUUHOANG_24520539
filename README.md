@@ -24,6 +24,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 04 | ids/engine/parser.py, RuleReason trong ids/engine/models.py, tests/bt3/test_parser_header.py, TEST/BT3/task04/, mục 10 docs/BT3_SCOPE.md, mục README Task 04 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC04 | tests/bt3/reproduce_tc04.py, tests/bt3/test_tc04_header_parsing.py, TEST/BT3/TC04/, mục README TC04 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 05 | ids/engine/parser.py (phần options), ids/engine/validator.py, RuleParseResult trong ids/engine/models.py, max_content_bytes trong ids/engine/config.py và config/engine.toml, tests/bt3/test_parser_options.py, TEST/BT3/task05/, mục 8 và 11 docs/BT3_SCOPE.md, mục README Task 05 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC02 | tests/bt3/rule_case_support.py, tests/bt3/reproduce_tc02.py, tests/bt3/test_tc02_invalid_rules.py, TEST/BT3/TC02/, mục README TC02 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -117,6 +118,14 @@ này được cập nhật khi các task sau có sử dụng AI.
 - Kết quả: **135 passed**; toàn bộ suite **1144 passed**.
   [Log Task 05](TEST/BT3/task05/README.md), [chi tiết](docs/BT3_SCOPE.md#11-task-05--parse-options-và-validate).
 - Bước tiếp theo: TC02 và TC03, sau đó Task 06 — Repository/Indexer.
+
+### Bài 3 — TC02 Rule sai cú pháp
+
+- 9 rule sai (nháy không đóng, `;` chưa escape, sid không phải số, offset+within,
+  depth ngắn hơn pattern, hex lẻ, hai hướng flow, dsize quá lớn, thiếu rev) nằm
+  giữa 2 rule đúng. Mỗi rule sai là invalid kèm file:dòng và mã lỗi; rule đúng
+  cuối file vẫn được parse. Toàn bộ suite **1145 passed**.
+  [Bằng chứng TC02](TEST/BT3/TC02/README.md). Formal TC bài 3: **3/14**.
 
 ## Trạng thái hiện tại
 
