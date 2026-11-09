@@ -1,0 +1,483 @@
+[
+ {
+  "label": "P1 ABCxEFG",
+  "payload": "ABCxEFG",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   {
+    "sid": 1011002,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P2 ABCEFG (EFG too early for distance 1)",
+  "payload": "ABCEFG",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P3 ABCxxEFG (one byte past within 3)",
+  "payload": "ABCxxEFG",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P4 EFG ends exactly 10 bytes after ABC",
+  "payload": "ABC1234567EFG",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      10,
+      13
+     ]
+    ]
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P5 EFG ends 11 bytes after ABC",
+  "payload": "ABC12345678EFG",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P6 DEFGHI",
+  "payload": "DEFGHI",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P7 DEF-GHI",
+  "payload": "DEF-GHI",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P8 second user is the right anchor",
+  "payload": "user=bob; ............... user=eve&pass=1",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "MATCH",
+    "spans": [
+     [
+      26,
+      30
+     ],
+     [
+      35,
+      39
+     ]
+    ]
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P9 second Y completes the chain",
+  "payload": "X_Y___YZzzzzzZ",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      1
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P10 TC08 pcap packet 4",
+  "payload": "GET /admin HTTP/1.1\\r\\nHost: web.test\\r\\n\\r\\n",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "label": "P11 extra slash pushes admin out",
+  "payload": "GET //admin",
+  "results": [
+   {
+    "sid": 1011001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011005,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1011006,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ }
+]

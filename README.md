@@ -38,6 +38,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 10 | offset/depth trong ids/engine/matching/content.py, tests/bt3/test_offset_depth.py, chỉnh một test trong tests/bt3/test_content_matcher.py, TEST/BT3/task10/, mục 16 docs/BT3_SCOPE.md, mục README Task 10 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC10 | tests/bt3/reproduce_tc10.py, tests/bt3/test_tc10_offset_depth.py, TEST/BT3/TC10/, mục README TC10 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 11 | ids/engine/matching/content.py (vùng tương đối, quay lui, giới hạn), tests/bt3/test_distance_within.py, chỉnh một test trong tests/bt3/test_content_matcher.py, TEST/BT3/task11/, mục 17 docs/BT3_SCOPE.md, mục README Task 11 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC11 | tests/bt3/reproduce_tc11.py, tests/bt3/test_tc11_distance_within.py, TEST/BT3/TC11/, mục README TC11 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -266,6 +267,14 @@ này được cập nhật khi các task sau có sử dụng AI.
 - Kết quả: **21 passed**; toàn bộ suite **1276 passed**.
   [Log Task 11](TEST/BT3/task11/README.md), [chi tiết](docs/BT3_SCOPE.md#17-task-11--distancewithin).
 - Bước tiếp theo: TC11, sau đó Task 12 — flags/dsize.
+
+### Bài 3 — TC11 distance/within
+
+- 6 rule × 11 payload: 3 ví dụ của tài liệu Snort (khớp và không khớp), đúng biên
+  và vượt 1 byte, hai trường hợp quay lui (lần xuất hiện sau của content mốc và
+  content giữa nối được chuỗi), HTTP thật từ PCAP. 66/66 kết quả và vị trí khớp
+  đúng bảng tính tay. Toàn bộ suite **1277 passed**.
+  [Bằng chứng TC11](TEST/BT3/TC11/README.md). Formal TC bài 3: **11/14**.
 
 ## Trạng thái hiện tại
 

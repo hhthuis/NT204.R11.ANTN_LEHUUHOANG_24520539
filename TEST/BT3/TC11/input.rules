@@ -1,0 +1,7 @@
+# TC11 - two (or more) contents with distance/within: relative matching against the previous content's match.
+alert tcp any any -> any any (msg:"TC11 Snort doc: EFG within 10 of ABC"; content:"ABC"; content:"EFG",within 10; sid:1011001; rev:1;)
+alert tcp any any -> any any (msg:"TC11 Snort doc: EFG distance 1 within 3"; content:"ABC"; content:"EFG",distance 1,within 3; sid:1011002; rev:1;)
+alert tcp any any -> any any (msg:"TC11 Snort doc: GHI within 3 of DEF"; content:"DEF"; content:"GHI",within 3; sid:1011003; rev:1;)
+alert tcp any any -> any any (msg:"TC11 backtrack: pass within 12 of some user"; content:"user"; content:"pass",within 12; sid:1011004; rev:1;)
+alert tcp any any -> any any (msg:"TC11 backtrack: middle content of a chain"; content:"X"; content:"Y",within 8; content:"Z",within 2; sid:1011005; rev:1;)
+alert tcp any any -> any any (msg:"TC11 HTTP: admin right after GET"; content:"GET",depth 3; content:"admin",distance 1,within 6; sid:1011006; rev:1;)
