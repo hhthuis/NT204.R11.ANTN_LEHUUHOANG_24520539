@@ -582,6 +582,36 @@ Cơ chế tạm thời stage_not_implemented (mục 13) đã được gỡ. Mộ
 field điều kiện của Rule đều có stage áp dụng, để điều kiện mới không thể bị bỏ qua
 âm thầm.
 
+## 19. Task 13 — Rule Evaluation Engine
+
+```python
+from ids.engine.evaluator import Evaluator
+
+evaluator = Evaluator(repository)
+result = evaluator.evaluate(engine_input)   # một event
+result.matches     # tuple[RuleMatch(rule, result)] — mọi rule MATCH, theo thứ tự nạp
+result.skipped     # MatchResult SKIPPED (để chẩn đoán)
+evaluator.stats    # EvaluationStats cộng dồn qua mọi event
+```
+
+- Luồng mỗi event: repository.candidates_for() → match_rule() cho **từng**
+  candidate → giữ **tất cả** MATCH. Không dừng ở match đầu tiên (PDF 4.5); không có
+  cấu hình dừng sớm. Rule không phải candidate không bao giờ được matcher chạy.
+- Evaluator không in và không ghi gì; Detection Event do detection.py tạo (Task 14).
+
+**Định nghĩa bộ đếm** (dùng thống nhất cho kiểm thử và hiệu năng):
+
+| Bộ đếm | Ý nghĩa |
+|---|---|
+| events_evaluated | Số EngineInput đưa vào evaluate(); event bị adapter từ chối không tính ở đây (pipeline đếm riêng ở Task 15) |
+| events_without_candidates | Event không có rule nào phù hợp protocol/port |
+| events_matched | Event có ít nhất một MATCH |
+| candidates | Tổng số rule được kiểm tra, mỗi rule tính một lần cho mỗi event |
+| matches | Tổng MATCH = số Detection Event sẽ sinh; một event khớp hai rule đóng góp 2 |
+| no_matches, skipped | Kết quả còn lại; matches + no_matches + skipped = candidates |
+| stage_runs | Số lần mỗi stage của matcher thực sự chạy (header = candidates) |
+| skip_reasons | Số SKIPPED theo mã (flow_unknown, packet_unknown, buffer_unavailable, search_limit_exceeded) |
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).

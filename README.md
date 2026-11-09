@@ -41,6 +41,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC11 | tests/bt3/reproduce_tc11.py, tests/bt3/test_tc11_distance_within.py, TEST/BT3/TC11/, mục README TC11 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 12 | ids/engine/matching/packet.py, ids/engine/matching/matcher.py (stage packet, gỡ cơ chế tạm thời), tests/bt3/test_packet_matcher.py, chỉnh test trong tests/bt3/test_header_matcher.py và tests/bt3/test_flow_matcher.py, TEST/BT3/task12/, mục 18 docs/BT3_SCOPE.md, mục README Task 12 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC12 | tests/bt3/reproduce_tc12.py, tests/bt3/test_tc12_flags_dsize.py, TEST/BT3/TC12/, mục README TC12 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 13 | ids/engine/evaluator.py, tests/bt3/test_evaluator.py, TEST/BT3/task13/, mục 19 docs/BT3_SCOPE.md, mục README Task 13 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -297,6 +298,16 @@ này được cập nhật khi các task sau có sử dụng AI.
   Toàn bộ suite **1327 passed**.
   [Bằng chứng TC12](TEST/BT3/TC12/README.md). Formal TC bài 3: **12/14**.
 - Bước tiếp theo: Task 13 — Evaluation Engine.
+
+### Bài 3 — Giai đoạn 4, Task 13: Rule Evaluation Engine
+
+- `ids/engine/evaluator.py`: Evaluator.evaluate() lấy candidate từ repository,
+  chạy matcher cho từng rule và giữ **tất cả** rule khớp. EvaluationStats đếm
+  event, candidate, match/no_match/skipped, số lần chạy từng stage và lý do skip;
+  định nghĩa các bộ đếm ghi ở docs.
+- Kết quả: **6 passed**; toàn bộ suite **1333 passed**.
+  [Log Task 13](TEST/BT3/task13/README.md), [chi tiết](docs/BT3_SCOPE.md#19-task-13--rule-evaluation-engine).
+- Bước tiếp theo: Task 14 — Detection Event Generator, sau đó TC13 và TC14.
 
 ## Trạng thái hiện tại
 
