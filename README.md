@@ -32,6 +32,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC05 | tests/bt3/reproduce_tc05.py, tests/bt3/test_tc05_direction.py, TEST/BT3/TC05/, mục README TC05 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 08 | ids/engine/matching/flow.py, đăng ký stage trong ids/engine/matching/matcher.py, tracker/http trong tests/bt3/engine_support.py, tests/bt3/test_flow_matcher.py, TEST/BT3/task08/, mục 14 docs/BT3_SCOPE.md, mục README Task 08 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC08 | tests/bt3/generate_tc08_pcap.py, tests/bt3/reproduce_tc08.py, tests/bt3/test_tc08_flow.py, TEST/BT3/TC08/ (gồm input.pcap), mục README TC08 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 09 | ids/engine/matching/content.py, đăng ký stage trong ids/engine/matching/matcher.py, tests/bt3/test_content_matcher.py, chỉnh hai test trong tests/bt3/test_header_matcher.py và tests/bt3/test_flow_matcher.py, TEST/BT3/task09/, mục 15 docs/BT3_SCOPE.md, mục README Task 09 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -203,6 +204,17 @@ này được cập nhật khi các task sau có sử dụng AI.
   Toàn bộ suite **1215 passed**.
   [Bằng chứng TC08](TEST/BT3/TC08/README.md). Formal TC bài 3: **7/14**.
 - Bước tiếp theo: Task 09 — Content và nocase.
+
+### Bài 3 — Giai đoạn 3, Task 09: Content và nocase
+
+- `ids/engine/matching/content.py`: tìm từng content trên full payload bytes,
+  nocase chỉ gộp chữ ASCII, ghi vị trí byte [start, end); nhiều content đều phải
+  có. Không có payload buffer → SKIPPED; payload rỗng → NO_MATCH.
+- Stage content chạy sau header/flow; header sai thì content không chạy.
+  offset/depth/distance/within tạm trả SKIPPED đến Task 10–11.
+- Kết quả: **15 passed**; toàn bộ suite **1230 passed**.
+  [Log Task 09](TEST/BT3/task09/README.md), [chi tiết](docs/BT3_SCOPE.md#15-task-09--content-và-nocase).
+- Bước tiếp theo: TC09, rồi TC07.
 
 ## Trạng thái hiện tại
 

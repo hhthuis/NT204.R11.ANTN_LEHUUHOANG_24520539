@@ -128,9 +128,9 @@ def test_header_failure_stops_immediately_even_with_other_conditions():
 
 
 def test_conditions_without_a_stage_yet_are_skipped_not_matched():
-    result = match_rule(rule("alert tcp any any -> any 80", 'content:"GET"; '), CLIENT)
+    result = match_rule(rule("alert tcp any any -> any 80", "dsize:0; "), CLIENT)
     assert (result.status, result.stage, result.code, result.failed) == (
-        MatchStatus.SKIPPED, "pending", "stage_not_implemented", ("contents",))
+        MatchStatus.SKIPPED, "pending", "stage_not_implemented", ("dsize",))
     assert result.checks == ("header:forward",)
 
 

@@ -474,6 +474,25 @@ FlowContext của adapter: snapshot Flow Tracker **tại chính gói đó**.
   sai chắc chắn ở stage sau vẫn làm rule NO_MATCH dù flow bị skip.
 - Check khi qua: `flow:to_server,established`.
 
+## 15. Task 09 — Content và nocase
+
+Stage "content" (matching/content.py) chạy sau flow khi rule có content.
+
+- Buffer: `engine_input.buffers["payload"]`, full payload bytes do adapter khôi
+  phục; không tìm trong preview. Không có buffer → skip (buffer_unavailable);
+  payload rỗng → content không tìm thấy → NO_MATCH.
+- Content không có modifier vị trí được tìm **từ đầu buffer** (theo tài liệu
+  Snort), lấy lần xuất hiện đầu. Nhiều content: tất cả phải có, xét theo thứ tự
+  khai báo; content đầu tiên không thấy → fail content_not_found, `failed` nêu
+  `content #n`.
+- nocase: so sánh sau khi hạ chữ hoa ASCII A–Z (bytes.lower()); byte khác,
+  kể cả UTF-8 như É/é, giữ nguyên. Vị trí là byte offset.
+- Bằng chứng: ContentMatch(content_index, buffer, start, end, pattern) với end
+  không tính; check `content:<số content>`.
+- **Tạm thời (Task 10–11):** content có offset/depth/distance/within trả skip
+  stage_not_implemented, không bỏ qua modifier để báo MATCH; content khác chắc
+  chắn không thấy vẫn làm NO_MATCH.
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).

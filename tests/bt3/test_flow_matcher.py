@@ -122,6 +122,6 @@ def test_matcher_runs_flow_after_header_and_combines_results():
 
 
 def test_flow_skip_does_not_hide_pending_stage_as_match():
-    result = match_rule(flow_rule("to_server,established", extra='content:"GET"; '), HANDSHAKE_AND_DATA[3])
+    result = match_rule(flow_rule("to_server,established", extra="dsize:0; "), HANDSHAKE_AND_DATA[3])
     assert (result.status, result.code) == (MatchStatus.SKIPPED, "stage_not_implemented")
     assert result.checks == ("header:forward", "flow:to_server,established")
