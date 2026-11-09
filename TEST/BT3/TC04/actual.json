@@ -1,0 +1,195 @@
+[
+  {
+    "source_line": 3,
+    "text": "alert tcp any any -> any any (msg:\"TC04 all any\"; sid:1004001; rev:1;)",
+    "status": "valid",
+    "header": {
+      "protocol": "tcp",
+      "src_ip": "any",
+      "src_port": null,
+      "direction": "->",
+      "dst_ip": "any",
+      "dst_port": null,
+      "action": "alert"
+    },
+    "reasons": []
+  },
+  {
+    "source_line": 4,
+    "text": "alert tcp 10.0.0.5 52133 -> 192.168.1.20 80 (msg:\"TC04 single IP and port\"; sid:1004002; rev:1;)",
+    "status": "valid",
+    "header": {
+      "protocol": "tcp",
+      "src_ip": "10.0.0.5",
+      "src_port": {
+        "start": 52133,
+        "end": 52133
+      },
+      "direction": "->",
+      "dst_ip": "192.168.1.20",
+      "dst_port": {
+        "start": 80,
+        "end": 80
+      },
+      "action": "alert"
+    },
+    "reasons": []
+  },
+  {
+    "source_line": 5,
+    "text": "alert tcp 10.0.0.0/24 any -> 192.168.1.0/24 1024:65535 (msg:\"TC04 CIDR and range\"; sid:1004003; rev:1;)",
+    "status": "valid",
+    "header": {
+      "protocol": "tcp",
+      "src_ip": "10.0.0.0/24",
+      "src_port": null,
+      "direction": "->",
+      "dst_ip": "192.168.1.0/24",
+      "dst_port": {
+        "start": 1024,
+        "end": 65535
+      },
+      "action": "alert"
+    },
+    "reasons": []
+  },
+  {
+    "source_line": 6,
+    "text": "alert tcp any :1023 -> any 8000: (msg:\"TC04 open ranges\"; sid:1004004; rev:1;)",
+    "status": "valid",
+    "header": {
+      "protocol": "tcp",
+      "src_ip": "any",
+      "src_port": {
+        "start": 0,
+        "end": 1023
+      },
+      "direction": "->",
+      "dst_ip": "any",
+      "dst_port": {
+        "start": 8000,
+        "end": 65535
+      },
+      "action": "alert"
+    },
+    "reasons": []
+  },
+  {
+    "source_line": 7,
+    "text": "alert tcp 192.168.1.77/16 any <> 0.0.0.0/0 21 (msg:\"TC04 host bits and bidirectional\"; sid:1004005; rev:1;)",
+    "status": "valid",
+    "header": {
+      "protocol": "tcp",
+      "src_ip": "192.168.0.0/16",
+      "src_port": null,
+      "direction": "<>",
+      "dst_ip": "0.0.0.0/0",
+      "dst_port": {
+        "start": 21,
+        "end": 21
+      },
+      "action": "alert"
+    },
+    "reasons": []
+  },
+  {
+    "source_line": 8,
+    "text": "alert udp 10.10.10.10/32 any -> 8.8.8.8 53 (msg:\"TC04 UDP and /32\"; sid:1004006; rev:1;)",
+    "status": "valid",
+    "header": {
+      "protocol": "udp",
+      "src_ip": "10.10.10.10/32",
+      "src_port": null,
+      "direction": "->",
+      "dst_ip": "8.8.8.8",
+      "dst_port": {
+        "start": 53,
+        "end": 53
+      },
+      "action": "alert"
+    },
+    "reasons": []
+  },
+  {
+    "source_line": 10,
+    "text": "alert tcp 10.0.0.256 any -> any 80 (msg:\"TC04 bad IP\"; sid:1004101; rev:1;)",
+    "status": "invalid",
+    "header": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "address_invalid",
+        "message": "src_ip: '10.0.0.256' is not any, IPv4 or IPv4 CIDR",
+        "keyword": "src_ip"
+      }
+    ]
+  },
+  {
+    "source_line": 11,
+    "text": "alert tcp any 2000:1000 -> any 80 (msg:\"TC04 reversed range\"; sid:1004102; rev:1;)",
+    "status": "invalid",
+    "header": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "port_invalid",
+        "message": "src_port: '2000:1000' is not any, a port 0-65535 or a range low:high",
+        "keyword": "src_port"
+      }
+    ]
+  },
+  {
+    "source_line": 12,
+    "text": "alert tcp any any -> 10.0.0.0/33 70000 (msg:\"TC04 bad CIDR and port\"; sid:1004103; rev:1;)",
+    "status": "invalid",
+    "header": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "address_invalid",
+        "message": "dst_ip: '10.0.0.0/33' is not any, IPv4 or IPv4 CIDR",
+        "keyword": "dst_ip"
+      },
+      {
+        "status": "invalid",
+        "code": "port_invalid",
+        "message": "dst_port: '70000' is not any, a port 0-65535 or a range low:high",
+        "keyword": "dst_port"
+      }
+    ]
+  },
+  {
+    "source_line": 13,
+    "text": "alert tcp any any <- any 80 (msg:\"TC04 bad direction\"; sid:1004104; rev:1;)",
+    "status": "invalid",
+    "header": null,
+    "reasons": [
+      {
+        "status": "invalid",
+        "code": "direction_invalid",
+        "message": "Direction must be -> or <>, found '<-'",
+        "keyword": "direction"
+      }
+    ]
+  },
+  {
+    "source_line": 14,
+    "text": "alert tcp $HOME_NET any -> any [80,443] (msg:\"TC04 variable and list\"; sid:1004105; rev:1;)",
+    "status": "unsupported",
+    "header": null,
+    "reasons": [
+      {
+        "status": "unsupported",
+        "code": "address_unsupported",
+        "message": "src_ip: negation, variables and lists are not supported",
+        "keyword": "src_ip"
+      },
+      {
+        "status": "unsupported",
+        "code": "port_unsupported",
+        "message": "dst_port: negation, variables and lists are not supported",
+        "keyword": "dst_port"
+      }
+    ]
+  }
+]

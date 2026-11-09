@@ -1,0 +1,60 @@
+BT3 TC04 — parse header TCP + any/single IP/CIDR + port/range — 2026-11-09
+
+$ ./venv/bin/python -m tests.bt3.reproduce_tc04
+line  3 valid       alert tcp any any -> any any
+   -> protocol=tcp src=any:any -> dst=any:any
+line  4 valid       alert tcp 10.0.0.5 52133 -> 192.168.1.20 80
+   -> protocol=tcp src=10.0.0.5:52133 -> dst=192.168.1.20:80
+line  5 valid       alert tcp 10.0.0.0/24 any -> 192.168.1.0/24 1024:65535
+   -> protocol=tcp src=10.0.0.0/24:any -> dst=192.168.1.0/24:[1024..65535]
+line  6 valid       alert tcp any :1023 -> any 8000:
+   -> protocol=tcp src=any:[0..1023] -> dst=any:[8000..65535]
+line  7 valid       alert tcp 192.168.1.77/16 any <> 0.0.0.0/0 21
+   -> protocol=tcp src=192.168.0.0/16:any <> dst=0.0.0.0/0:21
+line  8 valid       alert udp 10.10.10.10/32 any -> 8.8.8.8 53
+   -> protocol=udp src=10.10.10.10/32:any -> dst=8.8.8.8:53
+line 10 invalid     alert tcp 10.0.0.256 any -> any 80
+   -> invalid address_invalid [src_ip]: src_ip: '10.0.0.256' is not any, IPv4 or IPv4 CIDR
+line 11 invalid     alert tcp any 2000:1000 -> any 80
+   -> invalid port_invalid [src_port]: src_port: '2000:1000' is not any, a port 0-65535 or a range low:high
+line 12 invalid     alert tcp any any -> 10.0.0.0/33 70000
+   -> invalid address_invalid [dst_ip]: dst_ip: '10.0.0.0/33' is not any, IPv4 or IPv4 CIDR
+   -> invalid port_invalid [dst_port]: dst_port: '70000' is not any, a port 0-65535 or a range low:high
+line 13 invalid     alert tcp any any <- any 80
+   -> invalid direction_invalid [direction]: Direction must be -> or <>, found '<-'
+line 14 unsupported alert tcp $HOME_NET any -> any [80,443]
+   -> unsupported address_unsupported [src_ip]: src_ip: negation, variables and lists are not supported
+   -> unsupported port_unsupported [dst_port]: dst_port: negation, variables and lists are not supported
+TC04 PASS: 11 rules match expected.json {'valid': 6, 'invalid': 4, 'unsupported': 1}
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt3/test_tc04_header_parsing.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 1 item
+
+tests/bt3/test_tc04_header_parsing.py::test_tc04_headers_from_a_rule_file_build_the_expected_internal_object PASSED [100%]
+
+============================== 1 passed in 0.03s ===============================
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+........................................................................ [ 42%]
+........................................................................ [ 49%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 92%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+1009 passed in 5.10s
+exit_code=0

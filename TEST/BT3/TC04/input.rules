@@ -1,0 +1,14 @@
+# TC04 - header parsing. Options are parsed in Task 05; only the header is checked here.
+# Valid headers
+alert tcp any any -> any any (msg:"TC04 all any"; sid:1004001; rev:1;)
+alert tcp 10.0.0.5 52133 -> 192.168.1.20 80 (msg:"TC04 single IP and port"; sid:1004002; rev:1;)
+alert tcp 10.0.0.0/24 any -> 192.168.1.0/24 1024:65535 (msg:"TC04 CIDR and range"; sid:1004003; rev:1;)
+alert tcp any :1023 -> any 8000: (msg:"TC04 open ranges"; sid:1004004; rev:1;)
+alert tcp 192.168.1.77/16 any <> 0.0.0.0/0 21 (msg:"TC04 host bits and bidirectional"; sid:1004005; rev:1;)
+alert udp 10.10.10.10/32 any -> 8.8.8.8 53 (msg:"TC04 UDP and /32"; sid:1004006; rev:1;)
+# Negative headers
+alert tcp 10.0.0.256 any -> any 80 (msg:"TC04 bad IP"; sid:1004101; rev:1;)
+alert tcp any 2000:1000 -> any 80 (msg:"TC04 reversed range"; sid:1004102; rev:1;)
+alert tcp any any -> 10.0.0.0/33 70000 (msg:"TC04 bad CIDR and port"; sid:1004103; rev:1;)
+alert tcp any any <- any 80 (msg:"TC04 bad direction"; sid:1004104; rev:1;)
+alert tcp $HOME_NET any -> any [80,443] (msg:"TC04 variable and list"; sid:1004105; rev:1;)
