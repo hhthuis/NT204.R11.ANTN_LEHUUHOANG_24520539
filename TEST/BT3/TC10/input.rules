@@ -1,0 +1,6 @@
+# TC10 - offset/depth: a content only matches inside [offset, offset + depth) counted from the buffer start.
+alert tcp any any -> any any (msg:"TC10 admin from offset 5"; content:"admin",offset 5; sid:1010001; rev:1;)
+alert tcp any any -> any any (msg:"TC10 GET in first 3 bytes"; content:"GET",depth 3; sid:1010002; rev:1;)
+alert tcp any any -> any any (msg:"TC10 SMB2 marker at bytes 4-7 (Snort doc example)"; content:"|FE|SMB",depth 4,offset 4; sid:1010003; rev:1;)
+alert tcp any any -> any any (msg:"TC10 admin exactly in bytes 5-9"; content:"admin"; offset:5; depth:5; sid:1010004; rev:1;)
+alert tcp any any -> any any (msg:"TC10 ADMIN nocase in bytes 5-9"; content:"ADMIN",nocase,offset 5,depth 5; sid:1010005; rev:1;)

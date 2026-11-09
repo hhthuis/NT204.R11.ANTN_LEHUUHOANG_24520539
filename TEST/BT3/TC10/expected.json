@@ -1,0 +1,361 @@
+[
+ {
+  "label": "P1 normal request",
+  "payload": "GET /admin HTTP/1.1",
+  "results": [
+   {
+    "sid": 1010001,
+    "status": "MATCH",
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1010002,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   {
+    "sid": 1010003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010004,
+    "status": "MATCH",
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1010005,
+    "status": "MATCH",
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "label": "P2 leading space shifts by 1",
+  "payload": " GET /admin",
+  "results": [
+   {
+    "sid": 1010001,
+    "status": "MATCH",
+    "spans": [
+     [
+      6,
+      11
+     ]
+    ]
+   },
+   {
+    "sid": 1010002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010005,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P3 extra slash shifts admin by 1",
+  "payload": "GET //admin",
+  "results": [
+   {
+    "sid": 1010001,
+    "status": "MATCH",
+    "spans": [
+     [
+      6,
+      11
+     ]
+    ]
+   },
+   {
+    "sid": 1010002,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   {
+    "sid": 1010003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010005,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P4 admin starts before offset",
+  "payload": "GET/admin",
+  "results": [
+   {
+    "sid": 1010001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010002,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   {
+    "sid": 1010003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010005,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P5 first admin before offset, second after",
+  "payload": "admin /admin",
+  "results": [
+   {
+    "sid": 1010001,
+    "status": "MATCH",
+    "spans": [
+     [
+      7,
+      12
+     ]
+    ]
+   },
+   {
+    "sid": 1010002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010005,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P6 FE SMB at byte 4",
+  "payload": "\\x00\\x00\\x00\\x00\\xfeSMBrest",
+  "results": [
+   {
+    "sid": 1010001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010003,
+    "status": "MATCH",
+    "spans": [
+     [
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "sid": 1010004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010005,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P7 FE SMB at byte 5",
+  "payload": "\\x00\\x00\\x00\\x00\\x00\\xfeSMB",
+  "results": [
+   {
+    "sid": 1010001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010002,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010005,
+    "status": "NO_MATCH",
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "P8 mixed case",
+  "payload": "GET /AdMiN",
+  "results": [
+   {
+    "sid": 1010001,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010002,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   {
+    "sid": 1010003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010004,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010005,
+    "status": "MATCH",
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "label": "P9 TC08 pcap packet 4",
+  "payload": "GET /admin HTTP/1.1\\r\\nHost: web.test\\r\\n\\r\\n",
+  "results": [
+   {
+    "sid": 1010001,
+    "status": "MATCH",
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1010002,
+    "status": "MATCH",
+    "spans": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   {
+    "sid": 1010003,
+    "status": "NO_MATCH",
+    "spans": []
+   },
+   {
+    "sid": 1010004,
+    "status": "MATCH",
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1010005,
+    "status": "MATCH",
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   }
+  ]
+ }
+]

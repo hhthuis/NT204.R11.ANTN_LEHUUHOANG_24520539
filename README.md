@@ -36,6 +36,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC09 | tests/bt3/reproduce_tc09.py, tests/bt3/test_tc09_nocase.py, TEST/BT3/TC09/, mục README TC09 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC07 | tests/bt3/reproduce_tc07.py, tests/bt3/test_tc07_header_mismatch.py, TEST/BT3/TC07/, mục README TC07 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 10 | offset/depth trong ids/engine/matching/content.py, tests/bt3/test_offset_depth.py, chỉnh một test trong tests/bt3/test_content_matcher.py, TEST/BT3/task10/, mục 16 docs/BT3_SCOPE.md, mục README Task 10 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC10 | tests/bt3/reproduce_tc10.py, tests/bt3/test_tc10_offset_depth.py, TEST/BT3/TC10/, mục README TC10 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -245,6 +246,14 @@ này được cập nhật khi các task sau có sử dụng AI.
 - Kết quả: **22 passed**; toàn bộ suite **1254 passed**.
   [Log Task 10](TEST/BT3/task10/README.md), [chi tiết](docs/BT3_SCOPE.md#16-task-10--offsetdepth).
 - Bước tiếp theo: TC10, sau đó Task 11 — distance/within.
+
+### Bài 3 — TC10 offset/depth
+
+- 5 rule × 9 payload (8 tổng hợp, 1 gói HTTP từ PCAP): content chỉ khớp khi nằm
+  trọn trong [offset, offset+depth); khớp đúng biên, lệch 1 byte thì không; lần
+  xuất hiện trước offset bị bỏ qua; ví dụ |FE|SMB của tài liệu Snort.
+  45/45 kết quả và vị trí khớp đúng bảng tính tay. Toàn bộ suite **1255 passed**.
+  [Bằng chứng TC10](TEST/BT3/TC10/README.md). Formal TC bài 3: **10/14**.
 
 ## Trạng thái hiện tại
 
