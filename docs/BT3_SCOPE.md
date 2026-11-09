@@ -491,7 +491,26 @@ Stage "content" (matching/content.py) chạy sau flow khi rule có content.
   không tính; check `content:<số content>`.
 - **Tạm thời (Task 10–11):** content có offset/depth/distance/within trả skip
   stage_not_implemented, không bỏ qua modifier để báo MATCH; content khác chắc
-  chắn không thấy vẫn làm NO_MATCH.
+  chắn không thấy vẫn làm NO_MATCH. (offset/depth đã xử lý ở Task 10, mục 16.)
+
+## 16. Task 10 — offset/depth
+
+Content tuyệt đối (không distance/within) được tìm trong vùng byte:
+
+```text
+start = offset            (không có offset → 0)
+end   = start + depth     (không có depth → cuối buffer; luôn kẹp ≤ cuối buffer)
+match hợp lệ khi start ≤ vị trí đầu và vị trí đầu + len(pattern) ≤ end
+```
+
+- depth tính **từ offset**, không từ đầu buffer, theo ví dụ tài liệu Snort
+  `content:"|FE|SMB",depth 4,offset 4` (chỉ xét byte 4..7).
+- Toàn bộ pattern phải nằm trong vùng: kết thúc đúng tại end thì khớp, vượt 1 byte
+  thì không. offset bằng hoặc lớn hơn độ dài buffer → không khớp.
+- Trong vùng lấy lần xuất hiện đầu; lần xuất hiện nằm trước offset bị bỏ qua.
+- nocase dùng cùng vùng trên buffer đã hạ chữ (độ dài không đổi).
+- Parser đã bảo đảm 0 ≤ offset ≤ 65535, depth ≥ độ dài pattern; offset âm là unsupported.
+- **Tạm thời (Task 11):** distance/within vẫn trả skip stage_not_implemented.
 
 ## Nguồn đối chiếu
 

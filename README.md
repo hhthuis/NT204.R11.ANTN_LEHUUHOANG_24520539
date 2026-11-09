@@ -35,6 +35,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 09 | ids/engine/matching/content.py, đăng ký stage trong ids/engine/matching/matcher.py, tests/bt3/test_content_matcher.py, chỉnh hai test trong tests/bt3/test_header_matcher.py và tests/bt3/test_flow_matcher.py, TEST/BT3/task09/, mục 15 docs/BT3_SCOPE.md, mục README Task 09 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC09 | tests/bt3/reproduce_tc09.py, tests/bt3/test_tc09_nocase.py, TEST/BT3/TC09/, mục README TC09 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC07 | tests/bt3/reproduce_tc07.py, tests/bt3/test_tc07_header_mismatch.py, TEST/BT3/TC07/, mục README TC07 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 10 | offset/depth trong ids/engine/matching/content.py, tests/bt3/test_offset_depth.py, chỉnh một test trong tests/bt3/test_content_matcher.py, TEST/BT3/task10/, mục 16 docs/BT3_SCOPE.md, mục README Task 10 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -234,6 +235,16 @@ này được cập nhật khi các task sau có sử dụng AI.
   chạy. Tổng: header 12 lần, content 3 lần. Toàn bộ suite **1232 passed**.
   [Bằng chứng TC07](TEST/BT3/TC07/README.md). Formal TC bài 3: **9/14**.
 - Bước tiếp theo: Task 10 — offset/depth.
+
+### Bài 3 — Giai đoạn 3, Task 10: offset/depth
+
+- Content tìm trong vùng [offset, offset+depth) tính từ đầu buffer; depth tính
+  từ offset như ví dụ tài liệu Snort; cả pattern phải nằm trong vùng.
+- Kiểm thử sát biên: khớp đúng tại biên, vượt 1 byte, offset bằng/vượt độ dài buffer,
+  lần xuất hiện đầu nằm trước offset. distance/within vẫn tạm SKIPPED đến Task 11.
+- Kết quả: **22 passed**; toàn bộ suite **1254 passed**.
+  [Log Task 10](TEST/BT3/task10/README.md), [chi tiết](docs/BT3_SCOPE.md#16-task-10--offsetdepth).
+- Bước tiếp theo: TC10, sau đó Task 11 — distance/within.
 
 ## Trạng thái hiện tại
 

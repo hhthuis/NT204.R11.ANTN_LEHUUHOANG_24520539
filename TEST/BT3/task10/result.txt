@@ -1,0 +1,72 @@
+BT3 Phase 3 Task 10: offset and depth — 2026-11-09
+Module tests only; formal TC10 evidence is in TEST/BT3/TC10/.
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_offset_depth.py tests/bt3/test_content_matcher.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 37 items
+
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 5;-expected0] PASSED [  2%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 6;-fail] PASSED [  5%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 0;-expected2] PASSED [  8%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"1.1",offset 16;-expected3] PASSED [ 10%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"1.1",offset 17;-fail] PASSED [ 13%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"G",offset 19;-fail] PASSED [ 16%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"G",offset 500;-fail] PASSED [ 18%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"GET",depth 3;-expected7] PASSED [ 21%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",depth 10;-expected8] PASSED [ 24%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",depth 9;-fail] PASSED [ 27%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"HTTP",depth 1000;-expected10] PASSED [ 29%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 5,depth 5;-expected11] PASSED [ 32%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",depth 5,offset 5;-expected12] PASSED [ 35%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 4,depth 5;-fail] PASSED [ 37%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 4,depth 6;-expected14] PASSED [ 40%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin",offset 6,depth 10;-fail] PASSED [ 43%]
+tests/bt3/test_offset_depth.py::test_window_boundaries[content:"admin"; offset:5; depth:5;-expected16] PASSED [ 45%]
+tests/bt3/test_offset_depth.py::test_later_occurrence_inside_the_window_is_found PASSED [ 48%]
+tests/bt3/test_offset_depth.py::test_snort_documentation_example PASSED  [ 51%]
+tests/bt3/test_offset_depth.py::test_nocase_uses_the_same_window PASSED  [ 54%]
+tests/bt3/test_offset_depth.py::test_each_content_has_its_own_window PASSED [ 56%]
+tests/bt3/test_offset_depth.py::test_empty_payload_with_window PASSED    [ 59%]
+tests/bt3/test_content_matcher.py::test_content_with_and_without_nocase[GET /admin HTTP/1.1-pass-pass] PASSED [ 62%]
+tests/bt3/test_content_matcher.py::test_content_with_and_without_nocase[GET /ADMIN HTTP/1.1-fail-pass] PASSED [ 64%]
+tests/bt3/test_content_matcher.py::test_content_with_and_without_nocase[GET /AdMiN HTTP/1.1-fail-pass] PASSED [ 67%]
+tests/bt3/test_content_matcher.py::test_content_with_and_without_nocase[GET /adm1n HTTP/1.1-fail-fail] PASSED [ 70%]
+tests/bt3/test_content_matcher.py::test_uppercase_pattern_with_nocase_matches_lowercase_payload PASSED [ 72%]
+tests/bt3/test_content_matcher.py::test_nocase_folds_ascii_letters_only PASSED [ 75%]
+tests/bt3/test_content_matcher.py::test_span_is_byte_offsets_of_first_occurrence PASSED [ 78%]
+tests/bt3/test_content_matcher.py::test_binary_patterns_and_buffer_boundaries PASSED [ 81%]
+tests/bt3/test_content_matcher.py::test_empty_payload_is_no_match_but_missing_buffer_is_unknown PASSED [ 83%]
+tests/bt3/test_content_matcher.py::test_preview_text_is_never_searched PASSED [ 86%]
+tests/bt3/test_content_matcher.py::test_all_contents_must_be_found_each_from_the_buffer_start PASSED [ 89%]
+tests/bt3/test_content_matcher.py::test_failing_content_is_named PASSED  [ 91%]
+tests/bt3/test_content_matcher.py::test_relative_modifiers_are_not_ignored_before_task_11 PASSED [ 94%]
+tests/bt3/test_content_matcher.py::test_matcher_returns_content_evidence PASSED [ 97%]
+tests/bt3/test_content_matcher.py::test_content_runs_only_after_header_passes PASSED [100%]
+
+============================== 37 passed in 0.31s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 28%]
+........................................................................ [ 34%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 51%]
+........................................................................ [ 57%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+..............................                                           [100%]
+1254 passed in 11.71s
+Exit code: 0

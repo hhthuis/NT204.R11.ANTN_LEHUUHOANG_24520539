@@ -92,11 +92,10 @@ def test_failing_content_is_named():
     assert result.failed == ("content #2",)
 
 
-def test_positional_modifiers_are_not_ignored_before_tasks_10_and_11():
-    outcome = spans('content:"GET",depth 3;', b"GET /admin")
-    assert outcome == ("skip", [], "stage_not_implemented")
+def test_relative_modifiers_are_not_ignored_before_task_11():
+    assert spans('content:"GET"; content:"admin",distance 1;', b"GET /admin") == ("skip", [], "stage_not_implemented")
     # A definite miss in another content still decides NO_MATCH.
-    assert spans('content:"GET",depth 3; content:"zzz";', b"GET /admin")[0] == "fail"
+    assert spans('content:"admin",distance 1; content:"zzz";', b"GET /admin")[0] == "fail"
 
 
 # ---- through the matcher ------------------------------------------------------------------
