@@ -52,6 +52,15 @@ max_rules = 5
         config.limits.max_rules = 0
 
 
+def test_relative_config_path_gives_absolute_rule_paths_that_survive_chdir(tmp_path, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    config = load_engine_config(Path("config") / "engine.toml")
+    monkeypatch.chdir(tmp_path)
+
+    assert config.rules.files[0].path == ROOT / "rules" / "local.rules"
+    assert config.rules.files[0].path.is_file()
+
+
 def test_empty_config_uses_defaults_and_no_files_is_allowed(tmp_path):
     assert load_engine_config(write_config(tmp_path, "")) == EngineConfig()
     assert EngineConfig().rules.files == ()

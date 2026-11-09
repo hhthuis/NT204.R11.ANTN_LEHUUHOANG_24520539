@@ -112,7 +112,8 @@ def load_engine_config(path: str | Path | None = None) -> EngineConfig:
     limits = _table(data.get("limits", {}), "limits", {item.name for item in fields(LimitsConfig)})
     return EngineConfig(
         rules=RulesConfig(
-            files=_rule_files(rules.get("files", []), config_path.parent),
+            # Absolute base: a relative --config path must not leave rule paths CWD-relative.
+            files=_rule_files(rules.get("files", []), config_path.resolve().parent),
             disabled_sids=rules.get("disabled_sids", frozenset()),
         ),
         limits=LimitsConfig(**limits),
