@@ -1,0 +1,594 @@
+[
+ {
+  "label": "synthetic lowercase",
+  "payload": "GET /admin HTTP/1.1",
+  "results": [
+   {
+    "sid": 1009001,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "YWRtaW4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:1"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1009002,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "YWRtaW4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:1"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1009003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (19 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009004,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 0,
+      "end": 3,
+      "pattern": {
+       "base64": "R0VU",
+       "length": 3
+      }
+     },
+     {
+      "content_index": 1,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "YWRtaW4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:2"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "label": "synthetic uppercase",
+  "payload": "GET /ADMIN HTTP/1.1",
+  "results": [
+   {
+    "sid": 1009001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (19 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009002,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "YWRtaW4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:1"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1009003,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "QURNSU4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:1"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1009004,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 0,
+      "end": 3,
+      "pattern": {
+       "base64": "R0VU",
+       "length": 3
+      }
+     },
+     {
+      "content_index": 1,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "YWRtaW4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:2"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "label": "synthetic mixed case, lowercase method",
+  "payload": "get /AdMiN HTTP/1.1",
+  "results": [
+   {
+    "sid": 1009001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (19 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009002,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "YWRtaW4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:1"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1009003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (19 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (19 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "synthetic no admin",
+  "payload": "GET /index.html HTTP/1.1",
+  "results": [
+   {
+    "sid": 1009001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (24 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (24 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (24 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #2 not found in payload (24 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #2"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "synthetic empty payload",
+  "payload": "",
+  "results": [
+   {
+    "sid": 1009001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (0 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (0 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (0 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (0 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "TC08 pcap packet 4",
+  "payload": "GET /admin HTTP/1.1\r\nHost: web.test\r\n\r\n",
+  "results": [
+   {
+    "sid": 1009001,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "YWRtaW4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:1"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1009002,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "YWRtaW4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:1"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1009003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (39 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009004,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [
+     {
+      "content_index": 0,
+      "buffer": "payload",
+      "start": 0,
+      "end": 3,
+      "pattern": {
+       "base64": "R0VU",
+       "length": 3
+      }
+     },
+     {
+      "content_index": 1,
+      "buffer": "payload",
+      "start": 5,
+      "end": 10,
+      "pattern": {
+       "base64": "YWRtaW4=",
+       "length": 5
+      }
+     }
+    ],
+    "checks": [
+     "header:forward",
+     "content:2"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "label": "TC08 pcap packet 10",
+  "payload": "GET /login HTTP/1.1\r\nHost: web.test\r\n\r\n",
+  "results": [
+   {
+    "sid": 1009001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (39 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (39 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #1 not found in payload (39 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #1"
+    ]
+   },
+   {
+    "sid": 1009004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": "content #2 not found in payload (39 bytes)",
+    "stage": "content",
+    "code": "content_not_found",
+    "failed": [
+     "content #2"
+    ]
+   }
+  ]
+ }
+]

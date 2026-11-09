@@ -1,0 +1,310 @@
+[
+ {
+  "label": "synthetic lowercase",
+  "payload": "GET /admin HTTP/1.1",
+  "results": [
+   {
+    "sid": 1009001,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1009002,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1009003,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009004,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "label": "synthetic uppercase",
+  "payload": "GET /ADMIN HTTP/1.1",
+  "results": [
+   {
+    "sid": 1009001,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009002,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1009003,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1009004,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "label": "synthetic mixed case, lowercase method",
+  "payload": "get /AdMiN HTTP/1.1",
+  "results": [
+   {
+    "sid": 1009001,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009002,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1009003,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009004,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "synthetic no admin",
+  "payload": "GET /index.html HTTP/1.1",
+  "results": [
+   {
+    "sid": 1009001,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009002,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009003,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009004,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #2"
+    ],
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "synthetic empty payload",
+  "payload": "",
+  "results": [
+   {
+    "sid": 1009001,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009002,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009003,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009004,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   }
+  ]
+ },
+ {
+  "label": "TC08 pcap packet 4",
+  "payload": "GET /admin HTTP/1.1\r\nHost: web.test\r\n\r\n",
+  "results": [
+   {
+    "sid": 1009001,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1009002,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "sid": 1009003,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009004,
+    "status": "MATCH",
+    "failed": [],
+    "spans": [
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "label": "TC08 pcap packet 10",
+  "payload": "GET /login HTTP/1.1\r\nHost: web.test\r\n\r\n",
+  "results": [
+   {
+    "sid": 1009001,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009002,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009003,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #1"
+    ],
+    "spans": []
+   },
+   {
+    "sid": 1009004,
+    "status": "NO_MATCH",
+    "failed": [
+     "content #2"
+    ],
+    "spans": []
+   }
+  ]
+ }
+]

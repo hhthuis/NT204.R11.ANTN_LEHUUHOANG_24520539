@@ -1,0 +1,74 @@
+BT3 TC09 — content with and without nocase — 2026-11-09
+
+$ ./venv/bin/python -m tests.bt3.reproduce_tc09
+synthetic lowercase: 'GET /admin HTTP/1.1'
+   1009001 MATCH    [5,10)
+   1009002 MATCH    [5,10)
+   1009003 NO_MATCH content #1
+   1009004 MATCH    [0,3) [5,10)
+synthetic uppercase: 'GET /ADMIN HTTP/1.1'
+   1009001 NO_MATCH content #1
+   1009002 MATCH    [5,10)
+   1009003 MATCH    [5,10)
+   1009004 MATCH    [0,3) [5,10)
+synthetic mixed case, lowercase method: 'get /AdMiN HTTP/1.1'
+   1009001 NO_MATCH content #1
+   1009002 MATCH    [5,10)
+   1009003 NO_MATCH content #1
+   1009004 NO_MATCH content #1
+synthetic no admin: 'GET /index.html HTTP/1.1'
+   1009001 NO_MATCH content #1
+   1009002 NO_MATCH content #1
+   1009003 NO_MATCH content #1
+   1009004 NO_MATCH content #2
+synthetic empty payload: '(empty)'
+   1009001 NO_MATCH content #1
+   1009002 NO_MATCH content #1
+   1009003 NO_MATCH content #1
+   1009004 NO_MATCH content #1
+TC08 pcap packet 4: 'GET /admin HTTP/1.1'
+   1009001 MATCH    [5,10)
+   1009002 MATCH    [5,10)
+   1009003 NO_MATCH content #1
+   1009004 MATCH    [0,3) [5,10)
+TC08 pcap packet 10: 'GET /login HTTP/1.1'
+   1009001 NO_MATCH content #1
+   1009002 NO_MATCH content #1
+   1009003 NO_MATCH content #1
+   1009004 NO_MATCH content #2
+TC09 PASS: 28 results match expected.json (10 MATCH)
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt3/test_tc09_nocase.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 1 item
+
+tests/bt3/test_tc09_nocase.py::test_tc09_content_with_and_without_nocase PASSED [100%]
+
+============================== 1 passed in 0.28s ===============================
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+........................................................................ [ 46%]
+........................................................................ [ 52%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 87%]
+........................................................................ [ 93%]
+........................................................................ [ 99%]
+.......                                                                  [100%]
+1231 passed in 6.49s
+exit_code=0

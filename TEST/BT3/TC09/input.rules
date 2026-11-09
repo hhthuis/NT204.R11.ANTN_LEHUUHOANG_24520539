@@ -1,0 +1,5 @@
+# TC09 - content with and without nocase: case-sensitive by default, ASCII case-insensitive with nocase.
+alert tcp any any <> any any (msg:"TC09 admin, case-sensitive"; content:"admin"; sid:1009001; rev:1;)
+alert tcp any any <> any any (msg:"TC09 admin, nocase"; content:"admin"; nocase; sid:1009002; rev:1;)
+alert tcp any any <> any any (msg:"TC09 ADMIN, case-sensitive"; content:"ADMIN"; sid:1009003; rev:1;)
+alert tcp any any <> any any (msg:"TC09 GET exact plus admin nocase"; content:"GET"; content:"admin",nocase; sid:1009004; rev:1;)
