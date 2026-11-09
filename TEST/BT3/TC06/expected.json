@@ -1,0 +1,33 @@
+{
+  "repository": {
+    "total": 13, "valid": 12, "invalid": 1, "unsupported": 0,
+    "disabled": 1, "superseded": 1, "duplicates": 0, "active": 10,
+    "issues": [{"code": "superseded_revision", "sid": 1006010, "source_line": 12}]
+  },
+  "events": [
+    {"label": "synthetic client to web", "tuple": "TCP 10.0.0.5:52133 -> 192.168.1.20:80",
+     "candidates": [[1006001, 1], [1006004, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "synthetic web reply", "tuple": "TCP 192.168.1.20:80 -> 10.0.0.5:52133",
+     "candidates": [[1006002, 1], [1006003, 1], [1006004, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "synthetic FTP server to client", "tuple": "TCP 10.0.0.9:21 -> 10.0.0.5:40000",
+     "candidates": [[1006003, 1], [1006004, 1], [1006005, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "synthetic HTTPS", "tuple": "TCP 10.0.0.5:52000 -> 1.1.1.1:443",
+     "candidates": [[1006004, 1], [1006008, 1], [1006009, 1], [1006010, 2]]},
+    {"label": "synthetic UDP other port", "tuple": "UDP 10.0.0.5:5000 -> 10.0.0.6:6000",
+     "candidates": [[1006007, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "T01 pcap packet 1", "tuple": "TCP 10.0.0.1:51000 -> 10.0.0.2:8080",
+     "candidates": [[1006003, 1], [1006004, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "T01 pcap packet 2", "tuple": "TCP 10.0.0.1:51000 -> 10.0.0.2:8080",
+     "candidates": [[1006003, 1], [1006004, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "T01 pcap packet 3", "tuple": "TCP 10.0.0.1:51000 -> 10.0.0.2:8080",
+     "candidates": [[1006003, 1], [1006004, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "T01 pcap packet 4", "tuple": "TCP 10.0.0.1:51000 -> 10.0.0.2:8080",
+     "candidates": [[1006003, 1], [1006004, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "T01 pcap packet 5", "tuple": "TCP 10.0.0.1:51000 -> 10.0.0.2:8080",
+     "candidates": [[1006003, 1], [1006004, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "T10 pcap packet 1", "tuple": "UDP 10.0.0.2:53000 -> 10.0.0.1:53",
+     "candidates": [[1006006, 1], [1006007, 1], [1006008, 1], [1006009, 1]]},
+    {"label": "T10 pcap packet 2", "tuple": "UDP 10.0.0.1:53 -> 10.0.0.2:53000",
+     "candidates": [[1006007, 1], [1006008, 1], [1006009, 1]]}
+  ]
+}

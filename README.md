@@ -27,6 +27,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC02 | tests/bt3/rule_case_support.py, tests/bt3/reproduce_tc02.py, tests/bt3/test_tc02_invalid_rules.py, TEST/BT3/TC02/, mục README TC02 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC03 | tests/bt3/reproduce_tc03.py, tests/bt3/test_tc03_unsupported_rules.py, TEST/BT3/TC03/, mục README TC03 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 06 | ids/engine/repository.py, tests/bt3/engine_support.py, tests/bt3/test_repository.py, TEST/BT3/task06/, mục 12 docs/BT3_SCOPE.md, mục README Task 06 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC06 | tests/bt3/reproduce_tc06.py, tests/bt3/test_tc06_indexer.py, TEST/BT3/TC06/, mục README TC06 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -149,6 +150,15 @@ này được cập nhật khi các task sau có sử dụng AI.
   Kết quả: **15 passed**; toàn bộ suite **1161 passed**.
   [Log Task 06](TEST/BT3/task06/README.md), [chi tiết](docs/BT3_SCOPE.md#12-task-06--rule-repository--indexer).
 - Bước tiếp theo: TC06, sau đó Task 07 — Header matcher.
+
+### Bài 3 — TC06 Indexer
+
+- 13 rule (tcp/udp/ip/any; port đơn, range, 0:65535, `<>`; một SID tắt bằng
+  config, một SID có hai rev, một rule invalid) chạy qua config → loader → parser
+  → repository. 12 event (5 tổng hợp, 7 từ PCAP T01/T10) nhận đúng tập candidate,
+  mỗi event 3–5/10 rule. Toàn bộ suite **1162 passed**.
+  [Bằng chứng TC06](TEST/BT3/TC06/README.md). Formal TC bài 3: **5/14**.
+- Bước tiếp theo: Task 07 — Header matcher.
 
 ## Trạng thái hiện tại
 

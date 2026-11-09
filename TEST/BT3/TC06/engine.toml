@@ -1,0 +1,6 @@
+# TC06 input: relative paths resolve against this directory.
+[rules]
+disabled_sids = [1006090]
+
+[[rules.files]]
+path = "input.rules"
