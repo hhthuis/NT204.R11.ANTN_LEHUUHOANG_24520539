@@ -612,6 +612,35 @@ evaluator.stats    # EvaluationStats cộng dồn qua mọi event
 | stage_runs | Số lần mỗi stage của matcher thực sự chạy (header = candidates) |
 | skip_reasons | Số SKIPPED theo mã (flow_unknown, packet_unknown, buffer_unavailable, search_limit_exceeded) |
 
+## 20. Task 14 — Detection Event Generator
+
+```python
+from ids.engine.detection import detections_for
+
+evaluation = evaluator.evaluate(engine_input)
+for detection in detections_for(engine_input, evaluation):  # một DetectionEvent cho mỗi MATCH
+    writer.write(detection)                                  # caller ghi; generator không in
+```
+
+| Field | Nguồn |
+|---|---|
+| timestamp | normalized timestamp của gói (UTC, đã được adapter đối chiếu), xuất `...Z` |
+| sid, rev, msg | Rule |
+| priority, classtype | Rule; null nếu rule không ghi (priority không suy từ classtype) |
+| src, dst | IP/port **thật** của gói (nguồn → đích), kể cả khi rule `<>` khớp chiều đảo |
+| protocol | TCP / UDP của gói |
+| application_protocol | Giao thức ứng dụng parser nhận diện (HTTP/DNS/SMTP), không nhận diện → "unknown" |
+| flow_id | ID flow bài 2 gắn cho gói; null nếu gói không được tracking |
+| packet_id | Số thứ tự gói trong capture |
+| match | MatchResult: các check đã qua và ContentMatch (buffer, start, end, pattern Base64) |
+| match_summary | Bản đọc được, ví dụ `content:"../" payload[5:8]`, `flow:to_server`, `flags:SYN dsize:0` |
+| schema_version | "1.0" |
+
+- Một event khớp N rule → N DetectionEvent (cùng packet_id/flow_id), theo thứ tự nạp rule.
+- Chỉ kết quả MATCH của đúng rule (cùng sid/rev) mới được chuyển thành event.
+- match_summary viết pattern theo kiểu content của Snort: ASCII in được giữ nguyên,
+  byte khác và các ký tự `" ; \ |` viết dạng `|hex|`, để không bị hiểu nhầm.
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).

@@ -203,4 +203,5 @@ class DetectionEvent(JsonModel):
     priority: int | None = None
     classtype: str | None = None
     packet_id: int | None = None
+    match_summary: tuple[str, ...] = ()  # Readable match info, e.g. 'content:"../" payload[5:8]'.
     schema_version: str = field(default="1.0", init=False)

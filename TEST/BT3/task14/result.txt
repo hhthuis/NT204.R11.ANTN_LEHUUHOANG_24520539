@@ -1,0 +1,54 @@
+BT3 Phase 4 Task 14: detection event generator — 2026-11-09
+Module tests only; formal TC13/TC14 evidence is in TEST/BT3/TC13/ and TC14/.
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_detection.py tests/bt3/test_models.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 18 items
+
+tests/bt3/test_detection.py::test_detection_event_has_every_required_field PASSED [  5%]
+tests/bt3/test_detection.py::test_json_export_matches_the_pdf_minimum_fields PASSED [ 11%]
+tests/bt3/test_detection.py::test_one_event_matching_two_rules_gives_two_detection_events PASSED [ 16%]
+tests/bt3/test_detection.py::test_endpoints_are_the_packet_direction_even_for_a_reverse_match PASSED [ 22%]
+tests/bt3/test_detection.py::test_unknown_application_and_missing_flow PASSED [ 27%]
+tests/bt3/test_detection.py::test_rule_without_content_reports_the_matched_fields PASSED [ 33%]
+tests/bt3/test_detection.py::test_only_match_results_become_detection_events PASSED [ 38%]
+tests/bt3/test_detection.py::test_no_match_gives_no_detection_event PASSED [ 44%]
+tests/bt3/test_detection.py::test_snort_text_is_readable_and_unambiguous[../-../] PASSED [ 50%]
+tests/bt3/test_detection.py::test_snort_text_is_readable_and_unambiguous[PK\x03\x04-PK|03 04|] PASSED [ 55%]
+tests/bt3/test_detection.py::test_snort_text_is_readable_and_unambiguous[\xff\xfeSMB-|FF FE|SMB] PASSED [ 61%]
+tests/bt3/test_detection.py::test_snort_text_is_readable_and_unambiguous[a"b;c\d|e-a|22|b|3B|c|5C|d|7C|e] PASSED [ 66%]
+tests/bt3/test_detection.py::test_snort_text_is_readable_and_unambiguous[-] PASSED [ 72%]
+tests/bt3/test_models.py::test_rule_contract_keeps_conditions_order_binary_and_header_metadata PASSED [ 77%]
+tests/bt3/test_models.py::test_engine_input_reuses_lab2_models_and_detaches_event_context_and_buffers PASSED [ 83%]
+tests/bt3/test_models.py::test_empty_missing_and_independent_default_buffers_are_distinct PASSED [ 88%]
+tests/bt3/test_models.py::test_detection_contract_writes_required_metadata_binary_match_info_and_utc PASSED [ 94%]
+tests/bt3/test_models.py::test_timestamp_export_does_not_guess_timezone PASSED [100%]
+
+============================== 18 passed in 0.40s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+..................................................                       [100%]
+1346 passed in 6.53s
+Exit code: 0
