@@ -1,0 +1,54 @@
+BT3 Phase 3 Task 08: flow matcher — 2026-11-09
+Module tests only; formal TC08 evidence is in TEST/BT3/TC08/.
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_flow_matcher.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 20 items
+
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[3-to_server,established-expected0] PASSED [  5%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[4-to_server,established-expected1] PASSED [ 10%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[4-to_client,established-expected2] PASSED [ 15%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[3-from_client-expected3] PASSED [ 20%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[4-from_server-expected4] PASSED [ 25%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[0-to_server,established-expected5] PASSED [ 30%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[0-to_server,not_established-expected6] PASSED [ 35%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[1-to_client,not_established-expected7] PASSED [ 40%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[2-established-expected8] PASSED [ 45%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[5-to_server,established-expected9] PASSED [ 50%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[6-established-expected10] PASSED [ 55%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[6-to_client,not_established-expected11] PASSED [ 60%]
+tests/bt3/test_flow_matcher.py::test_flow_with_full_tcp_session[4-to_server,not_established-expected12] PASSED [ 65%]
+tests/bt3/test_flow_matcher.py::test_snapshot_is_per_packet_not_end_of_session PASSED [ 70%]
+tests/bt3/test_flow_matcher.py::test_midstream_capture_knows_direction_but_not_establishment PASSED [ 75%]
+tests/bt3/test_flow_matcher.py::test_unknown_role_is_not_guessed_from_ports_or_forward_direction PASSED [ 80%]
+tests/bt3/test_flow_matcher.py::test_no_flow_context_skips PASSED        [ 85%]
+tests/bt3/test_flow_matcher.py::test_udp_has_roles_but_no_establishment PASSED [ 90%]
+tests/bt3/test_flow_matcher.py::test_matcher_runs_flow_after_header_and_combines_results PASSED [ 95%]
+tests/bt3/test_flow_matcher.py::test_flow_skip_does_not_hide_pending_stage_as_match PASSED [100%]
+
+============================== 20 passed in 0.34s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+..............................................................           [100%]
+1214 passed in 7.49s
+Exit code: 0

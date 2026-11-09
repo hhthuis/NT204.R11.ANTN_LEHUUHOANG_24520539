@@ -11,6 +11,7 @@ The matcher only returns results and evidence; it never prints alerts.
 from collections import Counter
 from collections.abc import Callable
 
+from ids.engine.matching.flow import match_flow
 from ids.engine.matching.header import match_header
 from ids.engine.matching.stage import StageResult
 from ids.engine.models import EngineInput, MatchResult, MatchStatus, Rule
@@ -19,6 +20,7 @@ from ids.engine.models import EngineInput, MatchResult, MatchStatus, Rule
 # (stage name, applies to rule?, stage function). Later tasks append stages here.
 STAGES: tuple[tuple[str, Callable[[Rule], bool], Callable[[Rule, EngineInput], StageResult]], ...] = (
     ("header", lambda rule: True, match_header),
+    ("flow", lambda rule: rule.flow is not None, match_flow),
 )
 # Rule condition → stage that evaluates it.
 CONDITION_STAGES = {"contents": "content", "flow": "flow", "flags": "packet", "dsize": "packet"}

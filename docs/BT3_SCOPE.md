@@ -452,6 +452,28 @@ mọi loại điều kiện trong Rule đều có stage.
 sai thì content không được chạy, nên làm sau Task 09 (sau TC09) thay vì ngay sau
 Task 07.
 
+## 14. Task 08 — Flow matcher
+
+Stage "flow" (matching/flow.py) chạy sau header khi rule có `flow:`. Dữ liệu là
+FlowContext của adapter: snapshot Flow Tracker **tại chính gói đó**.
+
+| Điều kiện | Qua khi | Sai khi | Chưa biết (skip) khi |
+|---|---|---|---|
+| to_server | Nguồn gói = client | Nguồn gói = server | Không context, role chưa biết hoặc mâu thuẫn |
+| to_client | Nguồn gói = server | Nguồn gói = client | Như trên |
+| established | context.established = True | = False | None (giữa kết nối, UDP, không context) |
+| not_established | context.established = False | = True | None |
+
+- Client/server lấy từ bằng chứng role của Task 02 (SYN, SYN/ACK, HTTP/DNS/SMTP
+  request/response); không suy từ forward/backward hay port.
+- Established theo Task 02: HANDSHAKE = chưa; đã thấy ESTABLISHED thì vẫn
+  established khi CLOSING; CLOSED/RESET = không; ACK/FIN giữa phiên chưa thấy
+  handshake = chưa biết; UDP = chưa biết.
+- Có field sai → fail (flow_mismatch); không sai nhưng có field chưa biết → skip
+  (flow_unknown); `failed` liệt kê direction/established tương ứng. Theo mục 13,
+  sai chắc chắn ở stage sau vẫn làm rule NO_MATCH dù flow bị skip.
+- Check khi qua: `flow:to_server,established`.
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).
