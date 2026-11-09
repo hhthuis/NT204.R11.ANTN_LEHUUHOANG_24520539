@@ -1,4 +1,5 @@
 import argparse
+import sys
 from contextlib import ExitStack
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -11,7 +12,9 @@ from scapy.error import Scapy_Exception
 from ids.capture.live import capture_live, capture_live_periodic, validate_interface
 from ids.capture.pcap import read_pcap
 from ids.config import ProcessingConfig, load_config
+from ids.engine.config import LimitsConfig, load_engine_config
 from ids.engine.repository import RuleRepository
+from ids.engine.ruleset import RuleSet, build_ruleset
 from ids.engine.runtime import EngineRuntime, RuntimeSummary
 from ids.models import CaptureSource
 from ids.output.jsonl import JsonlWriter
@@ -33,10 +36,11 @@ def _detection_outputs(repository: RuleRepository | None, detections_path) -> li
     return [] if detections_path is None else [detections_path]
 
 
-def _open_engine(stack: ExitStack, repository: RuleRepository | None, detections_path) -> EngineRuntime | None:
+def _open_engine(stack: ExitStack, repository: RuleRepository | None, detections_path,
+                 limits: LimitsConfig | None) -> EngineRuntime | None:
     if repository is None:
         return None
-    return EngineRuntime(repository, stack.enter_context(JsonlWriter(detections_path)))
+    return EngineRuntime(repository, stack.enter_context(JsonlWriter(detections_path)), limits)
 
 
 def utc_now() -> datetime:
@@ -56,7 +60,8 @@ def validate_output_paths(inputs, outputs) -> None:
 
 
 def run_processed_pcap(input_path, output_path, flows_path, config: ProcessingConfig | None = None,
-                       repository: RuleRepository | None = None, detections_path=None) -> RunResult:
+                       repository: RuleRepository | None = None, detections_path=None,
+                       engine_limits: LimitsConfig | None = None) -> RunResult:
     """With repository and detections_path the Lab 3 engine runs after tracking."""
     extra = _detection_outputs(repository, detections_path)
     validate_output_paths([input_path], [output_path, flows_path, *extra])
@@ -65,7 +70,7 @@ def run_processed_pcap(input_path, output_path, flows_path, config: ProcessingCo
     try:
         first = next(packets, None)
         with JsonlWriter(output_path) as events, JsonlWriter(flows_path) as flows, ExitStack() as stack:
-            engine = _open_engine(stack, repository, detections_path)
+            engine = _open_engine(stack, repository, detections_path, engine_limits)
             pipeline = ProcessingPipeline(config or ProcessingConfig(), events, flows, engine)
             stopped = False
             try:
@@ -84,13 +89,14 @@ def run_processed_pcap(input_path, output_path, flows_path, config: ProcessingCo
 
 
 def run_processed_live(interface, output_path, flows_path, config: ProcessingConfig | None = None,
-                       repository: RuleRepository | None = None, detections_path=None) -> RunResult:
+                       repository: RuleRepository | None = None, detections_path=None,
+                       engine_limits: LimitsConfig | None = None) -> RunResult:
     extra = _detection_outputs(repository, detections_path)
     validate_interface(interface)
     validate_output_paths([], [output_path, flows_path, *extra])
     config = config or ProcessingConfig()
     with JsonlWriter(output_path) as events, JsonlWriter(flows_path) as flows, ExitStack() as stack:
-        engine = _open_engine(stack, repository, detections_path)
+        engine = _open_engine(stack, repository, detections_path, engine_limits)
         pipeline = ProcessingPipeline(config, events, flows, engine)
         stopped = False
         try:
@@ -204,11 +210,47 @@ def build_argument_parser() -> argparse.ArgumentParser:
         default="output/events.jsonl",
         help="Path to output JSONL file",
     )
-    parser.add_argument("--mode", choices=("parser", "processed"), default="parser", help="parser: Lab 1; processed: full Lab 2 pipeline")
-    parser.add_argument("--config", help="Optional TOML overrides for processed mode")
-    parser.add_argument("--flows-output", help="Flow summary JSONL in processed mode (default: output/flows.jsonl)")
+    parser.add_argument("--mode", choices=("parser", "processed", "detect"), default="parser",
+                        help="parser: Lab 1; processed: full Lab 2 pipeline; detect: Lab 2 pipeline + Lab 3 rule engine")
+    parser.add_argument("--config", help="Optional TOML overrides for processed/detect mode")
+    parser.add_argument("--flows-output", help="Flow summary JSONL in processed/detect mode (default: output/flows.jsonl)")
+    parser.add_argument("--rules", action="append", default=[], metavar="FILE",
+                        help="Snort rule file for detect mode; repeatable; added after the engine config's files")
+    parser.add_argument("--engine-config", help="Engine TOML for detect mode, e.g. config/engine.toml (default: built-in)")
+    parser.add_argument("--detections-output", help="Detection Event JSONL in detect mode (default: output/detections.jsonl)")
+    parser.add_argument("--rules-report", help="Optional JSONL with every parsed rule, rule issues and a summary")
 
     return parser
+
+
+DETECT_ONLY = ("rules", "engine_config", "detections_output", "rules_report")
+
+
+def prepare_detection(args) -> tuple[RuleSet, str]:
+    """Load and check the rules, report rule problems, before any output is opened."""
+    ruleset = build_ruleset(load_engine_config(args.engine_config), args.rules)
+    detections_path = args.detections_output or "output/detections.jsonl"
+    inputs = [args.pcap, args.config, args.engine_config, *(rule_file.path for rule_file in ruleset.config.rules.files)]
+    outputs = [args.output, args.flows_output or "output/flows.jsonl", detections_path]
+    validate_output_paths(inputs, outputs + ([args.rules_report] if args.rules_report else []))
+    for line in ruleset.warnings():
+        print(f"warning: {line}", file=sys.stderr)
+    if args.rules_report:
+        with JsonlWriter(args.rules_report) as writer:
+            for row in ruleset.report_rows():
+                writer.write(row)
+    return ruleset, detections_path
+
+
+def print_detection_summary(ruleset: RuleSet, result: RunResult, detections_path) -> None:
+    rules, run = ruleset.repository.report, result.detection
+    evaluation = run.evaluation
+    print(f"Rules: {rules.total} loaded, {rules.active} active, {rules.invalid} invalid, "
+          f"{rules.unsupported} unsupported, {rules.disabled} disabled, "
+          f"{rules.superseded + rules.duplicates} duplicate SID")
+    print(f"Detection: {run.detections_written} detections; {evaluation['events_evaluated']} events evaluated, "
+          f"{run.events_rejected} rejected by the adapter; {evaluation['candidates']} candidate checks, "
+          f"{evaluation['matches']} matches, {evaluation['skipped']} skipped. Detections: {detections_path}")
 
 
 def main() -> int:
@@ -216,19 +258,26 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        if args.mode == "processed":
+        if args.mode != "detect" and any(getattr(args, name) for name in DETECT_ONLY):
+            raise ValueError("--rules, --engine-config, --detections-output and --rules-report require --mode detect")
+        if args.mode in ("processed", "detect"):
             config = load_config(args.config)
             flows_path = args.flows_output or "output/flows.jsonl"
             validate_output_paths([args.pcap, args.config], [args.output, flows_path])
+            ruleset, detections_path = prepare_detection(args) if args.mode == "detect" else (None, None)
+            engine = {} if ruleset is None else {"repository": ruleset.repository, "detections_path": detections_path,
+                                                 "engine_limits": ruleset.config.limits}
             if args.pcap is not None:
-                result = run_processed_pcap(args.pcap, args.output, flows_path, config)
+                result = run_processed_pcap(args.pcap, args.output, flows_path, config, **engine)
             else:
-                result = run_processed_live(args.interface, args.output, flows_path, config)
+                result = run_processed_live(args.interface, args.output, flows_path, config, **engine)
             print(f"Processed {result.packet_count} packets, wrote {result.flow_count} flow summaries. "
                   f"Events: {args.output}. Flows: {flows_path}")
+            if ruleset is not None:
+                print_detection_summary(ruleset, result, detections_path)
             return 0
         if args.config is not None or args.flows_output is not None:
-            raise ValueError("--config and --flows-output require --mode processed")
+            raise ValueError("--config and --flows-output require --mode processed or --mode detect")
         validate_output_paths([args.pcap], [args.output])
         if args.pcap is not None:
             packet_count = run_pcap(

@@ -52,8 +52,9 @@ class EvaluationStats(JsonModel):
 
 
 class Evaluator:
-    def __init__(self, repository: RuleRepository):
+    def __init__(self, repository: RuleRepository, max_search_steps: int | None = None):
         self.repository = repository
+        self.max_search_steps = max_search_steps
         self.stats = EvaluationStats()
         self._stage_runs: Counter = Counter()
         self._skip_reasons: Counter = Counter()
@@ -62,7 +63,7 @@ class Evaluator:
         candidates = self.repository.candidates_for(engine_input)
         matches, skipped, no_matches = [], [], 0
         for rule in candidates:
-            result = match_rule(rule, engine_input, self._stage_runs)
+            result = match_rule(rule, engine_input, self._stage_runs, max_search_steps=self.max_search_steps)
             if result.status is MatchStatus.MATCH:
                 matches.append(RuleMatch(rule, result))
             elif result.status is MatchStatus.SKIPPED:

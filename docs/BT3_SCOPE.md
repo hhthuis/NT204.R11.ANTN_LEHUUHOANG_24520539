@@ -668,6 +668,36 @@ packet → parser → decoder → preprocessor → tracker.track()
   và thống kê của Evaluator (mục 19).
 - Lỗi ghi detection không bị nuốt: ngoại lệ lan ra, phiên chạy không báo thành công.
 
+## 22. Task 16 — CLI và cấu hình
+
+`--mode detect` = pipeline bài 2 (`--mode processed`) + Core Engine. Thứ tự trong main():
+
+1. Tham số detect (`--rules`, `--engine-config`, `--detections-output`,
+   `--rules-report`) ở mode khác → lỗi.
+2. Nạp config bài 2 và engine config; `build_ruleset()`: file trong engine config
+   (path theo thư mục config) + `--rules` (path theo thư mục đang đứng), loader →
+   parser → repository.
+3. Kiểm tra mọi output khác nhau và khác mọi input (PCAP, hai config, mọi file rule).
+4. In cảnh báo rule, ghi rules-report nếu có — vẫn **trước** khi mở events/flows/detections.
+5. Chạy pipeline, in tổng kết pipeline, rule và detection.
+
+| Tình huống | Xử lý |
+|---|---|
+| Không có file rule nào được bật | Lỗi vận hành, exit 2 |
+| File rule không đọc được / quá lớn | Lỗi vận hành, exit 2 (khác loader: loader chỉ báo issue, CLI không chạy với bộ rule thiếu file) |
+| Vượt max_rules (truncated) | Lỗi vận hành, exit 2: không chạy với bộ rule dở dang |
+| Rule invalid/unsupported, dòng lỗi UTF-8/nối dòng, SID trùng, SID tắt không tồn tại | `warning:` trên stderr; rule đó không chạy, phần còn lại chạy |
+
+Giới hạn mới trong `[limits]` của engine.toml, truyền xuống engine:
+
+| Khóa | Mặc định | Dùng ở | Vượt giới hạn |
+|---|---|---|---|
+| max_payload_bytes | 1048576 | adapter | Không có payload buffer (issue payload_limit_exceeded) → rule có content SKIPPED buffer_unavailable |
+| max_search_steps | 10000 | content stage | SKIPPED search_limit_exceeded |
+
+rules-report (JSONL): mỗi load issue, mỗi rule đã parse (status, sid, rev, file,
+dòng, lý do), mỗi repository issue, và một dòng `summary` (file nạp/tắt, số liệu repository).
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).

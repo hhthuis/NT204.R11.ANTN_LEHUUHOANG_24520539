@@ -18,7 +18,7 @@ from ids.engine.matching.stage import StageResult
 from ids.engine.models import ContentCondition, ContentMatch, EngineInput, Rule
 
 
-MAX_SEARCH_STEPS = 10_000  # find() calls per rule evaluation; exceeding it → SKIPPED.
+MAX_SEARCH_STEPS = 10_000  # Default find() calls per rule evaluation (engine.toml limits.max_search_steps).
 
 
 class _SearchLimit(Exception):
@@ -42,7 +42,9 @@ def _window(content: ContentCondition, size: int, prev_end: int = 0) -> tuple[in
     return max(start, 0), max(min(end, size), 0)
 
 
-def match_content(rule: Rule, engine_input: EngineInput) -> StageResult:
+def match_content(rule: Rule, engine_input: EngineInput, max_steps: int | None = None) -> StageResult:
+    """max_steps None → MAX_SEARCH_STEPS; exceeding it gives SKIPPED, never a guess."""
+    limit = MAX_SEARCH_STEPS if max_steps is None else max_steps
     contents = rule.contents
     haystacks: list[bytes] = []
     needles: list[bytes] = []
@@ -69,7 +71,7 @@ def match_content(rule: Rule, engine_input: EngineInput) -> StageResult:
     def find(index: int, start: int, end: int) -> int:
         nonlocal steps
         steps += 1
-        if steps > MAX_SEARCH_STEPS:
+        if steps > limit:
             raise _SearchLimit
         return haystacks[index].find(needles[index], start, end)
 
@@ -101,7 +103,7 @@ def match_content(rule: Rule, engine_input: EngineInput) -> StageResult:
         chain = search(0, 0)
     except _SearchLimit:
         return StageResult("skip", code="search_limit_exceeded",
-                           reason=f"content search exceeded {MAX_SEARCH_STEPS} steps")
+                           reason=f"content search exceeded {limit} steps")
     if chain is None:
         return StageResult("fail", code="content_not_found", failed=(f"content #{deepest + 1}",),
                            reason=f"no occurrence of content #{deepest + 1} fits its relative window")

@@ -1,0 +1,16 @@
+{"kind":"rule","status":"valid","sid":1013001,"rev":1,"source_file":"TEST/BT3/TC13/input.rules","source_line":2,"reasons":[]}
+{"kind":"rule","status":"valid","sid":1013002,"rev":1,"source_file":"TEST/BT3/TC13/input.rules","source_line":3,"reasons":[]}
+{"kind":"rule","status":"valid","sid":1013003,"rev":1,"source_file":"TEST/BT3/TC13/input.rules","source_line":4,"reasons":[]}
+{"kind":"rule","status":"valid","sid":1013004,"rev":1,"source_file":"TEST/BT3/TC13/input.rules","source_line":5,"reasons":[]}
+{"kind":"rule","status":"valid","sid":1013005,"rev":1,"source_file":"TEST/BT3/TC13/input.rules","source_line":6,"reasons":[]}
+{"kind":"rule","status":"valid","sid":1013006,"rev":1,"source_file":"TEST/BT3/TC13/input.rules","source_line":7,"reasons":[]}
+{"kind":"rule","status":"valid","sid":1013007,"rev":1,"source_file":"TEST/BT3/TC13/input.rules","source_line":8,"reasons":[]}
+{"kind":"rule","status":"unsupported","sid":1003101,"rev":1,"source_file":"TEST/BT3/TC03/input.rules","source_line":2,"reasons":[{"status":"unsupported","code":"keyword_unsupported","message":"Keyword 'pcre' is outside the supported subset","keyword":"pcre"}]}
+{"kind":"rule","status":"unsupported","sid":1003102,"rev":1,"source_file":"TEST/BT3/TC03/input.rules","source_line":3,"reasons":[{"status":"unsupported","code":"keyword_unsupported","message":"Keyword 'byte_test' is outside the supported subset","keyword":"byte_test"}]}
+{"kind":"rule","status":"unsupported","sid":1003103,"rev":1,"source_file":"TEST/BT3/TC03/input.rules","source_line":4,"reasons":[{"status":"unsupported","code":"keyword_unsupported","message":"Keyword 'flowbits' is outside the supported subset","keyword":"flowbits"}]}
+{"kind":"rule","status":"unsupported","sid":1003104,"rev":1,"source_file":"TEST/BT3/TC03/input.rules","source_line":5,"reasons":[{"status":"unsupported","code":"negated_content","message":"Negated content (content:!) is not supported","keyword":"content"}]}
+{"kind":"rule","status":"unsupported","sid":1003105,"rev":1,"source_file":"TEST/BT3/TC03/input.rules","source_line":6,"reasons":[{"status":"unsupported","code":"keyword_unsupported","message":"Keyword 'http_uri' is outside the supported subset","keyword":"http_uri"}]}
+{"kind":"rule","status":"unsupported","sid":1003106,"rev":1,"source_file":"TEST/BT3/TC03/input.rules","source_line":7,"reasons":[{"status":"unsupported","code":"flow_unsupported","message":"flow: 'stateless' is not supported","keyword":"flow"}]}
+{"kind":"rule","status":"unsupported","sid":1003107,"rev":1,"source_file":"TEST/BT3/TC03/input.rules","source_line":8,"reasons":[{"status":"unsupported","code":"negative_offset","message":"content #1: negative offset is not supported","keyword":"offset"}]}
+{"kind":"rule","status":"valid","sid":1003001,"rev":1,"source_file":"TEST/BT3/TC03/input.rules","source_line":9,"reasons":[]}
+{"kind":"summary","files_loaded":["/home/lehuuhoang/NT204/IDPS---NT204.R11.ANTN/rules/local.rules","TEST/BT3/TC13/input.rules","TEST/BT3/TC03/input.rules"],"files_disabled":[],"total":15,"valid":8,"invalid":0,"unsupported":7,"disabled":0,"superseded":0,"duplicates":0,"active":8}

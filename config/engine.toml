@@ -19,3 +19,7 @@ max_rules = 10000
 max_rule_bytes = 8192
 # One decoded content pattern; a longer pattern makes the rule unsupported.
 max_content_bytes = 1024
+# Payload bytes given to content matching; a larger payload leaves content undecided (SKIPPED).
+max_payload_bytes = 1048576
+# find() calls allowed per rule evaluation (distance/within backtracking); exceeded → SKIPPED.
+max_search_steps = 10000

@@ -1,0 +1,149 @@
+BT3 Phase 5 Task 16: detect mode CLI and engine configuration — 2026-11-10
+
+$ ./venv/bin/python main.py --mode detect --pcap TEST/BT3/TC08/input.pcap --engine-config config/engine.toml --rules TEST/BT3/TC13/input.rules --rules TEST/BT3/TC03/input.rules --output TEST/BT3/task16/cli/events.jsonl --flows-output TEST/BT3/task16/cli/flows.jsonl --detections-output TEST/BT3/task16/cli/detections.jsonl --rules-report TEST/BT3/task16/cli/rules-report.jsonl
+warning: TEST/BT3/TC03/input.rules:2: unsupported sid=1003101: keyword_unsupported(pcre)
+warning: TEST/BT3/TC03/input.rules:3: unsupported sid=1003102: keyword_unsupported(byte_test)
+warning: TEST/BT3/TC03/input.rules:4: unsupported sid=1003103: keyword_unsupported(flowbits)
+warning: TEST/BT3/TC03/input.rules:5: unsupported sid=1003104: negated_content(content)
+warning: TEST/BT3/TC03/input.rules:6: unsupported sid=1003105: keyword_unsupported(http_uri)
+warning: TEST/BT3/TC03/input.rules:7: unsupported sid=1003106: flow_unsupported(flow)
+warning: TEST/BT3/TC03/input.rules:8: unsupported sid=1003107: negative_offset(offset)
+Processed 12 packets, wrote 3 flow summaries. Events: TEST/BT3/task16/cli/events.jsonl. Flows: TEST/BT3/task16/cli/flows.jsonl
+Rules: 15 loaded, 8 active, 0 invalid, 7 unsupported, 0 disabled, 0 duplicate SID
+Detection: 10 detections; 12 events evaluated, 0 rejected by the adapter; 47 candidate checks, 10 matches, 0 skipped. Detections: TEST/BT3/task16/cli/detections.jsonl
+exit_code=0
+
+$ ./venv/bin/python main.py --mode detect --pcap TEST/BT3/TC08/input.pcap --output /tmp/never.jsonl
+main.py: error: No enabled rule file: give --rules or enable a file in the engine configuration
+exit_code=2
+
+$ ./venv/bin/python main.py --mode detect --pcap TEST/BT3/TC08/input.pcap --rules missing.rules --output /tmp/never.jsonl
+main.py: error: missing.rules: Cannot read rule file: file not found
+exit_code=2
+
+$ ./venv/bin/python main.py --mode processed --pcap TEST/BT3/TC08/input.pcap --rules TEST/BT3/TC13/input.rules --output /tmp/never.jsonl
+main.py: error: --rules, --engine-config, --detections-output and --rules-report require --mode detect
+exit_code=2
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_cli_detect.py tests/bt3/test_engine_config.py tests/bt3/test_distance_within.py tests/lab02/test_processed_cli.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 88 items
+
+tests/bt3/test_cli_detect.py::test_detect_mode_runs_end_to_end_and_reports PASSED [  1%]
+tests/bt3/test_cli_detect.py::test_detect_mode_matches_lab2_outputs_of_processed_mode PASSED [  2%]
+tests/bt3/test_cli_detect.py::test_engine_config_files_disabled_sids_and_extra_rules_combine PASSED [  3%]
+tests/bt3/test_cli_detect.py::test_unusable_rule_set_stops_before_any_output[extra0-No enabled rule file] PASSED [  4%]
+tests/bt3/test_cli_detect.py::test_unusable_rule_set_stops_before_any_output[extra1-file not found] PASSED [  5%]
+tests/bt3/test_cli_detect.py::test_rule_limit_reached_is_an_error_not_a_partial_run PASSED [  6%]
+tests/bt3/test_cli_detect.py::test_detections_output_cannot_overwrite_an_input[rules] PASSED [  7%]
+tests/bt3/test_cli_detect.py::test_detections_output_cannot_overwrite_an_input[pcap] PASSED [  9%]
+tests/bt3/test_cli_detect.py::test_detect_flags_need_detect_mode[--rules-parser] PASSED [ 10%]
+tests/bt3/test_cli_detect.py::test_detect_flags_need_detect_mode[--rules-processed] PASSED [ 11%]
+tests/bt3/test_cli_detect.py::test_detect_flags_need_detect_mode[--engine-config-parser] PASSED [ 12%]
+tests/bt3/test_cli_detect.py::test_detect_flags_need_detect_mode[--engine-config-processed] PASSED [ 13%]
+tests/bt3/test_cli_detect.py::test_detect_flags_need_detect_mode[--detections-output-parser] PASSED [ 14%]
+tests/bt3/test_cli_detect.py::test_detect_flags_need_detect_mode[--detections-output-processed] PASSED [ 15%]
+tests/bt3/test_cli_detect.py::test_detect_flags_need_detect_mode[--rules-report-parser] PASSED [ 17%]
+tests/bt3/test_cli_detect.py::test_detect_flags_need_detect_mode[--rules-report-processed] PASSED [ 18%]
+tests/bt3/test_cli_detect.py::test_default_limits_decide_every_rule PASSED [ 19%]
+tests/bt3/test_cli_detect.py::test_max_search_steps_from_config_reaches_the_content_stage PASSED [ 20%]
+tests/bt3/test_cli_detect.py::test_max_payload_bytes_from_config_reaches_the_adapter PASSED [ 21%]
+tests/bt3/test_engine_config.py::test_default_file_lists_local_rules_and_keeps_builtin_limits PASSED [ 22%]
+tests/bt3/test_engine_config.py::test_relative_paths_follow_the_config_file_and_keep_order PASSED [ 23%]
+tests/bt3/test_engine_config.py::test_relative_config_path_gives_absolute_rule_paths_that_survive_chdir PASSED [ 25%]
+tests/bt3/test_engine_config.py::test_empty_config_uses_defaults_and_no_files_is_allowed PASSED [ 26%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[engine]\n-Unknown setting in engine configuration: engine] PASSED [ 27%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\nfile = []\n-Unknown setting in rules: file] PASSED [ 28%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[limits]\nmax_rule = 1\n-Unknown setting in limits: max_rule] PASSED [ 29%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\npath = 'a'\nenable = false\n-Unknown setting in rules.files: enable] PASSED [ 30%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\nenabled = true\n-requires path] PASSED [ 31%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\npath = ''\n-non-empty] PASSED [ 32%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\npath = 1\n-non-empty] PASSED [ 34%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\npath = 'a'\nenabled = 'no'\n-true or false] PASSED [ 35%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\nfiles = 'a.rules'\n-array of tables] PASSED [ 36%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\nfiles = ['a.rules']\n-TOML table] PASSED [ 37%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\ndisabled_sids = [0]\n-positive integer] PASSED [ 38%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\ndisabled_sids = [true]\n-positive integer] PASSED [ 39%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\ndisabled_sids = ['1']\n-positive integer] PASSED [ 40%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\ndisabled_sids = 1\n-list of positive integers] PASSED [ 42%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[limits]\nmax_rules = 0\n-positive integer] PASSED [ 43%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[limits]\nmax_file_bytes = true\n-positive integer] PASSED [ 44%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[limits]\nmax_rule_bytes = 1.5\n-positive integer] PASSED [ 45%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[rules = 1\n-TOML table] PASSED [ 46%]
+tests/bt3/test_engine_config.py::test_unreadable_or_bad_toml_is_a_config_error PASSED [ 47%]
+tests/bt3/test_engine_config.py::test_models_validate_direct_construction PASSED [ 48%]
+tests/bt3/test_distance_within.py::test_distance_1_within_3_counts_within_from_the_distance_point[ABCxEFG-expected0] PASSED [ 50%]
+tests/bt3/test_distance_within.py::test_distance_1_within_3_counts_within_from_the_distance_point[ABCEFG-expected1] PASSED [ 51%]
+tests/bt3/test_distance_within.py::test_distance_1_within_3_counts_within_from_the_distance_point[ABCxxEFG-expected2] PASSED [ 52%]
+tests/bt3/test_distance_within.py::test_within_10[ABC1234567EFG-expected0] PASSED [ 53%]
+tests/bt3/test_distance_within.py::test_within_10[ABC12345678EFG-expected1] PASSED [ 54%]
+tests/bt3/test_distance_within.py::test_within_10[EFGABC-expected2] PASSED [ 55%]
+tests/bt3/test_distance_within.py::test_distance_alone_sets_only_the_start PASSED [ 56%]
+tests/bt3/test_distance_within.py::test_distance_0_starts_after_the_previous_match_and_never_reuses_it PASSED [ 57%]
+tests/bt3/test_distance_within.py::test_relative_after_absolute_content PASSED [ 59%]
+tests/bt3/test_distance_within.py::test_relative_first_content_counts_from_position_0 PASSED [ 60%]
+tests/bt3/test_distance_within.py::test_negative_distance_can_overlap_the_previous_match PASSED [ 61%]
+tests/bt3/test_distance_within.py::test_window_partly_before_byte_0_is_clamped PASSED [ 62%]
+tests/bt3/test_distance_within.py::test_window_entirely_before_byte_0_matches_nothing PASSED [ 63%]
+tests/bt3/test_distance_within.py::test_later_occurrence_of_the_anchor_is_used_when_the_first_cannot_chain PASSED [ 64%]
+tests/bt3/test_distance_within.py::test_later_occurrence_of_a_middle_content_is_used PASSED [ 65%]
+tests/bt3/test_distance_within.py::test_absolute_next_content_does_not_need_retries PASSED [ 67%]
+tests/bt3/test_distance_within.py::test_failed_chain_names_the_deepest_unreachable_content PASSED [ 68%]
+tests/bt3/test_distance_within.py::test_pathological_payload_stays_fast_thanks_to_memoization PASSED [ 69%]
+tests/bt3/test_distance_within.py::test_search_limit_gives_skipped_not_a_guess PASSED [ 70%]
+tests/bt3/test_distance_within.py::test_definite_miss_beats_search_limit PASSED [ 71%]
+tests/bt3/test_distance_within.py::test_nocase_with_relative_window PASSED [ 72%]
+tests/lab02/test_processed_cli.py::test_processed_pcap_writes_nested_events_and_one_final_dns_summary PASSED [ 73%]
+tests/lab02/test_processed_cli.py::test_main_processed_config_controls_decoder_capacity_and_outputs PASSED [ 75%]
+tests/lab02/test_processed_cli.py::test_processed_pcap_idle_expiry_outputs_old_and_new_lifetimes_once PASSED [ 76%]
+tests/lab02/test_processed_cli.py::test_empty_pcap_creates_empty_outputs PASSED [ 77%]
+tests/lab02/test_processed_cli.py::test_bad_or_missing_pcap_does_not_truncate_outputs[False] PASSED [ 78%]
+tests/lab02/test_processed_cli.py::test_bad_or_missing_pcap_does_not_truncate_outputs[True] PASSED [ 79%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[same] PASSED [ 80%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[symlink] PASSED [ 81%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[hardlink] PASSED [ 82%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[outputs] PASSED [ 84%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[config] PASSED [ 85%]
+tests/lab02/test_processed_cli.py::test_cli_rejects_output_collisions_before_truncating_inputs[directory] PASSED [ 86%]
+tests/lab02/test_processed_cli.py::test_bad_config_is_reported_before_opening_outputs PASSED [ 87%]
+tests/lab02/test_processed_cli.py::test_parser_mode_refuses_processed_only_flags[--config] PASSED [ 88%]
+tests/lab02/test_processed_cli.py::test_parser_mode_refuses_processed_only_flags[--flows-output] PASSED [ 89%]
+tests/lab02/test_processed_cli.py::test_default_parser_mode_preserves_flat_packet_schema PASSED [ 90%]
+tests/lab02/test_processed_cli.py::test_cli_preprocessor_config_changes_invalid_uri_tracking_policy[mark-track] PASSED [ 92%]
+tests/lab02/test_processed_cli.py::test_cli_preprocessor_config_changes_invalid_uri_tracking_policy[skip-skip_tracking] PASSED [ 93%]
+tests/lab02/test_processed_cli.py::test_pcap_eof_preserves_established_state_without_inventing_fin PASSED [ 94%]
+tests/lab02/test_processed_cli.py::test_pcap_interrupt_finalizes_flows_and_closes_reader PASSED [ 95%]
+tests/lab02/test_processed_cli.py::test_main_reports_capture_permission_error_with_failure_exit PASSED [ 96%]
+tests/lab02/test_processed_cli.py::test_processed_live_idle_tick_and_ctrl_c_flush_new_lifetime PASSED [ 97%]
+tests/lab02/test_processed_cli.py::test_processed_live_capture_error_is_reported_and_existing_flow_is_finalized PASSED [ 98%]
+tests/lab02/test_processed_cli.py::test_live_invalid_interface_does_not_touch_outputs PASSED [100%]
+
+============================== 88 passed in 1.34s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+........................................................................ [ 99%]
+........                                                                 [100%]
+1376 passed in 9.07s
+Exit code: 0

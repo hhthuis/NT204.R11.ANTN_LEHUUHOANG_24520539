@@ -28,8 +28,13 @@ STAGES: tuple[tuple[str, Callable[[Rule], bool], Callable[[Rule, EngineInput], S
 )
 
 
-def match_rule(rule: Rule, engine_input: EngineInput, calls: Counter | None = None) -> MatchResult:
-    """calls, if given, counts how often each stage actually ran (evidence/metrics)."""
+def match_rule(rule: Rule, engine_input: EngineInput, calls: Counter | None = None, *,
+               max_search_steps: int | None = None) -> MatchResult:
+    """calls, if given, counts how often each stage actually ran (evidence/metrics).
+
+    max_search_steps limits the content search (None → content.MAX_SEARCH_STEPS).
+    """
+    options = {"content": {"max_steps": max_search_steps}} if max_search_steps is not None else {}
     checks: list[str] = []
     contents = []
     skipped: tuple[str, StageResult] | None = None
@@ -38,7 +43,7 @@ def match_rule(rule: Rule, engine_input: EngineInput, calls: Counter | None = No
             continue
         if calls is not None:
             calls[name] += 1
-        result = stage(rule, engine_input)
+        result = stage(rule, engine_input, **options.get(name, {}))
         if result.outcome == "fail":
             return MatchResult(rule.sid, rule.rev, MatchStatus.NO_MATCH, checks=tuple(checks), reason=result.reason,
                                stage=name, code=result.code, failed=result.failed)

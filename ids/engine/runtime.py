@@ -9,6 +9,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from ids.engine.adapter import adapt_event
+from ids.engine.config import LimitsConfig
 from ids.engine.detection import detections_for
 from ids.engine.evaluator import Evaluator
 from ids.engine.models import DetectionEvent, JsonModel
@@ -28,15 +29,16 @@ class RuntimeSummary(JsonModel):
 
 
 class EngineRuntime:
-    def __init__(self, repository: RuleRepository, detections: JsonlWriter):
-        self.evaluator = Evaluator(repository)
+    def __init__(self, repository: RuleRepository, detections: JsonlWriter, limits: LimitsConfig | None = None):
+        self.limits = limits or LimitsConfig()
+        self.evaluator = Evaluator(repository, self.limits.max_search_steps)
         self.detections = detections
         self.events_received = self.events_rejected = self.detections_written = 0
         self.adapter_issues: Counter = Counter()
 
     def handle(self, event: ProcessedEvent, tracker: FlowTracker) -> tuple[DetectionEvent, ...]:
         self.events_received += 1
-        adapted = adapt_event(event, tracker)
+        adapted = adapt_event(event, tracker, max_payload_bytes=self.limits.max_payload_bytes)
         self.adapter_issues.update(issue.code for issue in adapted.issues)
         if adapted.engine_input is None:
             self.events_rejected += 1

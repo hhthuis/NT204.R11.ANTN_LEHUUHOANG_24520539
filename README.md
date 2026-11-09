@@ -46,6 +46,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC13 | tests/bt3/reproduce_tc13.py, tests/bt3/test_tc13_multiple_matches.py, TEST/BT3/TC13/, dòng `!TEST/BT3/**/*.jsonl` trong .gitignore, mục README TC13 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC14 | tests/bt3/generate_tc14_pcap.py, tests/bt3/reproduce_tc14.py, tests/bt3/test_tc14_detection_event.py, TEST/BT3/TC14/ (gồm input.pcap), mục README TC14 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 15 | ids/engine/runtime.py, tham số engine trong ids/processing_pipeline.py, repository/detections_path trong ids/cli.py, tests/bt3/test_engine_runtime.py, TEST/BT3/task15/, mục 21 docs/BT3_SCOPE.md, mục README Task 15 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 16 | ids/engine/ruleset.py, mode detect trong ids/cli.py, giới hạn mới trong ids/engine/config.py và config/engine.toml, tham số giới hạn trong ids/engine/runtime.py, evaluator.py, matching/matcher.py, matching/content.py, tests/bt3/test_cli_detect.py, TEST/BT3/task16/, mục 22 docs/BT3_SCOPE.md, mục "Phát hiện bằng Snort rule" và Task 16 trong README |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -353,6 +354,19 @@ này được cập nhật khi các task sau có sử dụng AI.
 - Kết quả: **9 passed** (+24 test CLI bài 2); toàn bộ suite **1357 passed**.
   [Log Task 15](TEST/BT3/task15/README.md), [chi tiết](docs/BT3_SCOPE.md#21-task-15--nối-engine-vào-pipeline).
 - Bước tiếp theo: Task 16 — CLI và cấu hình.
+
+### Bài 3 — Giai đoạn 5, Task 16: CLI và cấu hình
+
+- `--mode detect` với `--rules` (lặp lại được), `--engine-config`,
+  `--detections-output`, `--rules-report`; hướng dẫn ở mục
+  [Phát hiện bằng Snort rule](#phát-hiện-bằng-snort-rule-bài-3---mode-detect).
+- `ids/engine/ruleset.py`: config → loader → parser → repository; thiếu file rule,
+  file không đọc được hoặc nạp dở → dừng trước khi mở output; rule lỗi → cảnh báo.
+- max_payload_bytes và max_search_steps vào `[limits]` của engine.toml, có hiệu lực
+  xuống adapter và content matcher.
+- Kết quả: **19 passed**; toàn bộ suite **1376 passed**; log các lần chạy CLI thật.
+  [Log Task 16](TEST/BT3/task16/README.md), [chi tiết](docs/BT3_SCOPE.md#22-task-16--cli-và-cấu-hình).
+- Bước tiếp theo: Task 17 — kiểm thử tổng thể và tài liệu.
 
 ## Trạng thái hiện tại
 
@@ -1092,6 +1106,43 @@ Mỗi packet được chuyển ngay vào pipeline và ghi thành một dòng JSO
 
 Không truyền đồng thời `--pcap` và `--interface`. CLI sẽ báo lỗi nếu thiếu cả hai
 nguồn hoặc nếu cả hai cùng xuất hiện.
+
+### Phát hiện bằng Snort rule (bài 3, `--mode detect`)
+
+Chạy pipeline bài 2 kèm Core Engine; mỗi rule khớp sinh một Detection Event:
+
+```bash
+./venv/bin/python main.py --mode detect \
+  --pcap TEST/BT3/TC08/input.pcap \
+  --rules TEST/BT3/TC13/input.rules \
+  --output output/events.jsonl \
+  --flows-output output/flows.jsonl \
+  --detections-output output/detections.jsonl \
+  --rules-report output/rules-report.jsonl
+```
+
+| Tham số | Ý nghĩa |
+|---|---|
+| `--rules FILE` | File Snort rule; lặp lại được; đường dẫn tính theo thư mục đang đứng |
+| `--engine-config FILE` | TOML của engine, ví dụ `config/engine.toml` (danh sách file rule có enabled, disabled_sids, giới hạn); không truyền thì dùng giá trị mặc định |
+| `--detections-output FILE` | Detection Event JSONL (mặc định `output/detections.jsonl`) |
+| `--rules-report FILE` | Tùy chọn: JSONL liệt kê mọi rule đã parse, lỗi nạp/rule và tổng kết |
+| `--config`, `--flows-output` | Như mode processed của bài 2 |
+
+- Rule invalid/unsupported, dòng lỗi và SID trùng được in thành `warning:` trên
+  stderr; các rule đó không chạy, các rule khác vẫn chạy.
+- Dừng với mã 2 **trước khi** mở output khi: không có file rule nào được bật, file
+  rule không đọc được, nạp dở vì vượt `max_rules`, đường dẫn output trùng input
+  hoặc trùng nhau, hoặc dùng tham số detect ở mode khác.
+- Live capture: thay `--pcap` bằng `--interface eth0` (cần quyền root như trên).
+
+Kết quả in ra, ví dụ:
+
+```text
+Processed 12 packets, wrote 3 flow summaries. Events: output/events.jsonl. Flows: output/flows.jsonl
+Rules: 7 loaded, 7 active, 0 invalid, 0 unsupported, 0 disabled, 0 duplicate SID
+Detection: 9 detections; 12 events evaluated, 0 rejected by the adapter; 41 candidate checks, 9 matches, 0 skipped. Detections: output/detections.jsonl
+```
 
 ## Pipeline xử lý
 
