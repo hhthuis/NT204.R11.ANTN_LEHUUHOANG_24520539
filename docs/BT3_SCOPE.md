@@ -231,6 +231,33 @@ hoàn thành. Chưa nối Adapter vào CLI/pipeline runtime; đây là bước t
 | distance âm | Hỗ trợ như Snort: vị trí bắt đầu tìm có thể lùi trước cuối match trước nhưng không nhỏ hơn 0 | 05, 11 |
 | Không có file rule nào được bật | Loader trả report rỗng; CLI detection báo lỗi vận hành | 03, 16 |
 
+## 9. Task 03 — Engine config và Rule Loader
+
+```python
+from ids.engine.config import load_engine_config
+from ids.engine.loader import load_rules
+
+config = load_engine_config("config/engine.toml")
+report = load_rules(config.rules.files, config.limits)
+# report.rules: RuleText(text, source_file, source_line) theo thứ tự file rồi dòng.
+# report.issues: LoadIssue(code, message, source_file, source_line).
+```
+
+- Loader chỉ bỏ dòng trống và dòng có ký tự khác trắng đầu tiên là `#`. Không cắt
+  comment cuối dòng vì `#` có thể nằm trong content. Comment được xác định trước
+  khi nối dòng, nên `# alert ... \` không nuốt rule phía sau.
+- Dòng kết thúc bằng `\` nối với dòng sau bằng một khoảng trắng; không hỗ trợ cắt
+  giữa chuỗi trong dấu nháy. Gặp dòng trống, comment, dòng lỗi UTF-8 hoặc EOF khi
+  đang nối thì bỏ rule đó và báo unterminated_continuation tại dòng bắt đầu.
+- Mỗi dòng decode UTF-8 riêng; BOM đầu file và CRLF được chấp nhận.
+- File tắt chỉ ghi vào files_disabled. File thiếu, không phải file thường hoặc vượt
+  max_file_bytes vào files_failed kèm issue. Đọc tối đa max_file_bytes+1 byte.
+  Cùng một file (so theo path đã resolve, kể cả symlink) chỉ nạp một lần.
+- Rule vượt max_rule_bytes bị bỏ kèm issue. Đạt max_rules thì dừng, truncated=true;
+  caller không được coi đó là nạp đầy đủ.
+- Loader không kiểm tra cú pháp: include, var hoặc rule sai vẫn chuyển cho parser
+  để được báo unsupported/invalid kèm vị trí.
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).

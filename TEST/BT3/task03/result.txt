@@ -1,0 +1,71 @@
+BT3 Phase 2 Task 03: engine config and rule loader — 2026-11-09
+Loader-level tests only; formal TC01 evidence is in TEST/BT3/TC01/.
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_engine_config.py tests/bt3/test_loader.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/lehuuhoang/NT204/IDPS---NT204.R11.ANTN/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/lehuuhoang/NT204/IDPS---NT204.R11.ANTN
+collecting ... collected 41 items
+
+tests/bt3/test_engine_config.py::test_default_file_lists_local_rules_and_keeps_builtin_limits PASSED [  2%]
+tests/bt3/test_engine_config.py::test_relative_paths_follow_the_config_file_and_keep_order PASSED [  4%]
+tests/bt3/test_engine_config.py::test_empty_config_uses_defaults_and_no_files_is_allowed PASSED [  7%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[engine]\n-Unknown setting in engine configuration: engine] PASSED [  9%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\nfile = []\n-Unknown setting in rules: file] PASSED [ 12%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[limits]\nmax_rule = 1\n-Unknown setting in limits: max_rule] PASSED [ 14%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\npath = 'a'\nenable = false\n-Unknown setting in rules.files: enable] PASSED [ 17%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\nenabled = true\n-requires path] PASSED [ 19%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\npath = ''\n-non-empty] PASSED [ 21%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\npath = 1\n-non-empty] PASSED [ 24%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[[rules.files]]\npath = 'a'\nenabled = 'no'\n-true or false] PASSED [ 26%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\nfiles = 'a.rules'\n-array of tables] PASSED [ 29%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\nfiles = ['a.rules']\n-TOML table] PASSED [ 31%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\ndisabled_sids = [0]\n-positive integer] PASSED [ 34%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\ndisabled_sids = [true]\n-positive integer] PASSED [ 36%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\ndisabled_sids = ['1']\n-positive integer] PASSED [ 39%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[rules]\ndisabled_sids = 1\n-list of positive integers] PASSED [ 41%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[limits]\nmax_rules = 0\n-positive integer] PASSED [ 43%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[limits]\nmax_file_bytes = true\n-positive integer] PASSED [ 46%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[[limits]\nmax_rule_bytes = 1.5\n-positive integer] PASSED [ 48%]
+tests/bt3/test_engine_config.py::test_bad_settings_are_rejected[rules = 1\n-TOML table] PASSED [ 51%]
+tests/bt3/test_engine_config.py::test_unreadable_or_bad_toml_is_a_config_error PASSED [ 53%]
+tests/bt3/test_engine_config.py::test_models_validate_direct_construction PASSED [ 56%]
+tests/bt3/test_loader.py::test_blank_and_whole_line_comments_are_dropped_but_rule_text_is_untouched PASSED [ 58%]
+tests/bt3/test_loader.py::test_continuation_joins_lines_and_keeps_the_first_line_number PASSED [ 60%]
+tests/bt3/test_loader.py::test_commented_line_ending_in_backslash_never_absorbs_the_next_rule PASSED [ 63%]
+tests/bt3/test_loader.py::test_continuation_broken_by_blank_or_comment_is_reported[-1] PASSED [ 65%]
+tests/bt3/test_loader.py::test_continuation_broken_by_blank_or_comment_is_reported[# note-1] PASSED [ 68%]
+tests/bt3/test_loader.py::test_continuation_at_end_of_file_is_reported PASSED [ 70%]
+tests/bt3/test_loader.py::test_bad_utf8_line_is_skipped_and_following_lines_still_load PASSED [ 73%]
+tests/bt3/test_loader.py::test_bad_utf8_inside_continuation_drops_only_that_rule PASSED [ 75%]
+tests/bt3/test_loader.py::test_files_keep_order_and_failures_do_not_stop_other_files PASSED [ 78%]
+tests/bt3/test_loader.py::test_duplicate_enabled_entries_load_once_but_disabled_entry_does_not_block PASSED [ 80%]
+tests/bt3/test_loader.py::test_symlinked_duplicate_is_detected PASSED    [ 82%]
+tests/bt3/test_loader.py::test_oversized_file_is_skipped_not_truncated PASSED [ 85%]
+tests/bt3/test_loader.py::test_file_exactly_at_limit_loads PASSED        [ 87%]
+tests/bt3/test_loader.py::test_overlong_rule_is_skipped_with_its_start_line PASSED [ 90%]
+tests/bt3/test_loader.py::test_rule_limit_marks_partial_load_and_stops PASSED [ 92%]
+tests/bt3/test_loader.py::test_empty_inputs_give_an_empty_successful_report PASSED [ 95%]
+tests/bt3/test_loader.py::test_default_config_loads_the_project_rule_file PASSED [ 97%]
+tests/bt3/test_loader.py::test_report_exports_json_with_source_locations PASSED [100%]
+
+============================== 41 passed in 0.08s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 30%]
+........................................................................ [ 38%]
+........................................................................ [ 46%]
+........................................................................ [ 53%]
+........................................................................ [ 61%]
+........................................................................ [ 69%]
+........................................................................ [ 77%]
+........................................................................ [ 84%]
+........................................................................ [ 92%]
+.......................................................................  [100%]
+935 passed in 4.66s
+Exit code: 0

@@ -1,0 +1,19 @@
+# Core Engine (Lab 3) defaults chosen for this project; the lab does not
+# prescribe these numbers. A custom file may override only the settings it needs.
+# Relative rule paths resolve against this file's directory, not the CWD.
+
+[rules]
+# Rules with these SIDs are still parsed and reported but never activated.
+disabled_sids = []
+
+# Loaded in this order; enabled = false skips the whole file.
+[[rules.files]]
+path = "../rules/local.rules"
+enabled = true
+
+[limits]
+# Oversized files/rules are skipped with an issue, never truncated.
+max_file_bytes = 1048576
+max_rules = 10000
+# One logical rule after joining lines that end with a backslash.
+max_rule_bytes = 8192

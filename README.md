@@ -48,6 +48,19 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
   [interface](docs/BT3_SCOPE.md#7-task-02--adapter-và-flow-context).
 - Bước tiếp theo: Task 03 — Rule Loader. Formal TC01–TC14 bài 3 vẫn 0/14.
 
+### Bài 3 — Giai đoạn 2, Task 03: Engine config và Rule Loader
+
+- `ids/engine/config.py` + `config/engine.toml`: danh sách file rule có
+  enabled, disabled_sids và giới hạn file/rule. Path tương đối tính theo thư mục
+  file config. Key lạ hoặc sai kiểu bị từ chối như config bài 2.
+- `ids/engine/loader.py`: load_rules() đọc một/nhiều file theo thứ tự, bỏ dòng
+  trống và comment, nối dòng kết thúc bằng `\`, giữ file/dòng nguồn. Lỗi file
+  hoặc dòng thành issue, các file/dòng khác vẫn nạp. Chưa parse cú pháp.
+- `rules/local.rules` tạo sẵn, chưa có rule.
+- Kết quả: **41 passed**; toàn bộ suite **935 passed**.
+  [Log Task 03](TEST/BT3/task03/README.md), [chi tiết](docs/BT3_SCOPE.md#9-task-03--engine-config-và-rule-loader).
+- Bước tiếp theo: TC01, sau đó Task 04 — Parse header.
+
 ## Trạng thái hiện tại
 
 Đã triển khai:
