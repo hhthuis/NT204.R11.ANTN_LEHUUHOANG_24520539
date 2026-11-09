@@ -43,6 +43,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC12 | tests/bt3/reproduce_tc12.py, tests/bt3/test_tc12_flags_dsize.py, TEST/BT3/TC12/, mục README TC12 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 13 | ids/engine/evaluator.py, tests/bt3/test_evaluator.py, TEST/BT3/task13/, mục 19 docs/BT3_SCOPE.md, mục README Task 13 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 14 | ids/engine/detection.py, field match_summary trong ids/engine/models.py, tests/bt3/test_detection.py, TEST/BT3/task14/, mục 20 docs/BT3_SCOPE.md, mục README Task 14 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC13 | tests/bt3/reproduce_tc13.py, tests/bt3/test_tc13_multiple_matches.py, TEST/BT3/TC13/, dòng `!TEST/BT3/**/*.jsonl` trong .gitignore, mục README TC13 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -320,6 +321,14 @@ này được cập nhật khi các task sau có sử dụng AI.
 - Kết quả: **13 passed**; toàn bộ suite **1346 passed**.
   [Log Task 14](TEST/BT3/task14/README.md), [chi tiết](docs/BT3_SCOPE.md#20-task-14--detection-event-generator).
 - Bước tiếp theo: TC13 và TC14.
+
+### Bài 3 — TC13 Một event khớp nhiều rule
+
+- Toàn bộ engine (loader → parser → repository → evaluator → detection) trên 12 gói
+  thật của PCAP TC08 với 7 rule: gói HTTP request sinh **4** Detection Event, gói
+  response 2, gói request giữa kết nối 3; 41 candidate, 9 match, detections.jsonl
+  9 dòng — khớp expected. Toàn bộ suite **1347 passed**.
+  [Bằng chứng TC13](TEST/BT3/TC13/README.md). Formal TC bài 3: **13/14**.
 
 ## Trạng thái hiện tại
 

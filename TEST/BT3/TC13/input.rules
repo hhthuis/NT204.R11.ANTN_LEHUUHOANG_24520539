@@ -1,0 +1,8 @@
+# TC13 - one event matching two or more rules must produce every match (no stop at the first one).
+alert tcp any any -> any 80 (msg:"TC13 HTTP GET method"; content:"GET",depth 3; sid:1013001; rev:1;)
+alert tcp any any -> any 80 (msg:"TC13 admin path to server"; content:"admin"; nocase; flow:to_server,established; priority:2; sid:1013002; rev:1;)
+alert tcp any any -> any 80 (msg:"TC13 Host header"; content:"Host: web.test"; sid:1013003; rev:1;)
+alert ip any any <> any any (msg:"TC13 PSH+ACK data over 30 bytes"; flags:PA; dsize:>30; sid:1013004; rev:1;)
+alert tcp any any -> any 80 (msg:"TC13 POST (candidate, never matches here)"; content:"POST"; sid:1013005; rev:1;)
+alert tcp any any -> any 443 (msg:"TC13 HTTPS port (never a candidate here)"; content:"GET"; sid:1013006; rev:1;)
+alert tcp any 80 -> any any (msg:"TC13 HTTP 200 to client"; content:"200 OK"; flow:to_client,established; sid:1013007; rev:1;)

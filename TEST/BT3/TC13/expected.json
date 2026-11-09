@@ -1,0 +1,19 @@
+{
+ "packets": [
+  {"packet": 1, "summary": "SYN client -> web:80", "candidates": 5, "detections": []},
+  {"packet": 2, "summary": "SYN/ACK web:80 -> client", "candidates": 2, "detections": []},
+  {"packet": 3, "summary": "ACK client -> web:80", "candidates": 5, "detections": []},
+  {"packet": 4, "summary": "HTTP GET /admin client -> web:80", "candidates": 5, "detections": [1013001, 1013002, 1013003, 1013004]},
+  {"packet": 5, "summary": "HTTP 200 OK web:80 -> client", "candidates": 2, "detections": [1013004, 1013007]},
+  {"packet": 6, "summary": "FIN client -> web:80", "candidates": 5, "detections": []},
+  {"packet": 7, "summary": "ACK web:80 -> client", "candidates": 2, "detections": []},
+  {"packet": 8, "summary": "FIN web:80 -> client", "candidates": 2, "detections": []},
+  {"packet": 9, "summary": "ACK client -> web:80", "candidates": 5, "detections": []},
+  {"packet": 10, "summary": "HTTP GET /login (mid-stream) -> web:80", "candidates": 5, "detections": [1013001, 1013003, 1013004]},
+  {"packet": 11, "summary": "ACK web:80 -> mid-stream client", "candidates": 2, "detections": []},
+  {"packet": 12, "summary": "non-HTTP data -> :9000", "candidates": 1, "detections": []}
+ ],
+ "stats": {"events_evaluated": 12, "events_without_candidates": 0, "events_matched": 3, "candidates": 41,
+           "matches": 9, "no_matches": 32, "skipped": 0},
+ "detection_lines": 9
+}

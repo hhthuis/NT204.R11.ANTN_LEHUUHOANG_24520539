@@ -1,0 +1,63 @@
+BT3 TC13 — one event matching two or more rules — 2026-11-09
+
+$ ./venv/bin/python -m tests.bt3.reproduce_tc13
+packet  1: candidates 5, detections 0: -
+packet  2: candidates 2, detections 0: -
+packet  3: candidates 5, detections 0: -
+packet  4: candidates 5, detections 4: 1013001, 1013002, 1013003, 1013004
+      1013001 TC13 HTTP GET method | content:"GET" payload[0:3]; header:forward
+      1013002 TC13 admin path to server | content:"admin" payload[5:10]; header:forward; flow:to_server,established
+      1013003 TC13 Host header | content:"Host: web.test" payload[21:35]; header:forward
+      1013004 TC13 PSH+ACK data over 30 bytes | header:forward; flags:PSH,ACK dsize:39
+packet  5: candidates 2, detections 2: 1013004, 1013007
+      1013004 TC13 PSH+ACK data over 30 bytes | header:forward; flags:PSH,ACK dsize:40
+      1013007 TC13 HTTP 200 to client | content:"200 OK" payload[9:15]; header:forward; flow:to_client,established
+packet  6: candidates 5, detections 0: -
+packet  7: candidates 2, detections 0: -
+packet  8: candidates 2, detections 0: -
+packet  9: candidates 5, detections 0: -
+packet 10: candidates 5, detections 3: 1013001, 1013003, 1013004
+      1013001 TC13 HTTP GET method | content:"GET" payload[0:3]; header:forward
+      1013003 TC13 Host header | content:"Host: web.test" payload[21:35]; header:forward
+      1013004 TC13 PSH+ACK data over 30 bytes | header:forward; flags:PSH,ACK dsize:39
+packet 11: candidates 2, detections 0: -
+packet 12: candidates 1, detections 0: -
+stats: {'events_evaluated': 12, 'events_without_candidates': 0, 'events_matched': 3, 'candidates': 41, 'matches': 9, 'no_matches': 32, 'skipped': 0}
+detections.jsonl lines: 9
+TC13 PASS: packet 4 produced 4 detections, packet 5 two, packet 10 three; every match was kept
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt3/test_tc13_multiple_matches.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 1 item
+
+tests/bt3/test_tc13_multiple_matches.py::test_tc13_one_event_matching_several_rules_keeps_every_match PASSED [100%]
+
+============================== 1 passed in 0.32s ===============================
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+...................................................                      [100%]
+1347 passed in 6.46s
+exit_code=0

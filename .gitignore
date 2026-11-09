@@ -18,6 +18,7 @@ venv/
 *.jsonl
 !TEST/*.jsonl
 !TEST/lab02/**/*.jsonl
+!TEST/BT3/**/*.jsonl
 *.log
 
 # System files

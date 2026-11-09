@@ -1,0 +1,158 @@
+{
+ "packets": [
+  {
+   "packet": 1,
+   "candidates": 5,
+   "detections": []
+  },
+  {
+   "packet": 2,
+   "candidates": 2,
+   "detections": []
+  },
+  {
+   "packet": 3,
+   "candidates": 5,
+   "detections": []
+  },
+  {
+   "packet": 4,
+   "candidates": 5,
+   "detections": [
+    {
+     "sid": 1013001,
+     "msg": "TC13 HTTP GET method",
+     "match_summary": [
+      "content:\"GET\" payload[0:3]",
+      "header:forward"
+     ]
+    },
+    {
+     "sid": 1013002,
+     "msg": "TC13 admin path to server",
+     "match_summary": [
+      "content:\"admin\" payload[5:10]",
+      "header:forward",
+      "flow:to_server,established"
+     ]
+    },
+    {
+     "sid": 1013003,
+     "msg": "TC13 Host header",
+     "match_summary": [
+      "content:\"Host: web.test\" payload[21:35]",
+      "header:forward"
+     ]
+    },
+    {
+     "sid": 1013004,
+     "msg": "TC13 PSH+ACK data over 30 bytes",
+     "match_summary": [
+      "header:forward",
+      "flags:PSH,ACK dsize:39"
+     ]
+    }
+   ]
+  },
+  {
+   "packet": 5,
+   "candidates": 2,
+   "detections": [
+    {
+     "sid": 1013004,
+     "msg": "TC13 PSH+ACK data over 30 bytes",
+     "match_summary": [
+      "header:forward",
+      "flags:PSH,ACK dsize:40"
+     ]
+    },
+    {
+     "sid": 1013007,
+     "msg": "TC13 HTTP 200 to client",
+     "match_summary": [
+      "content:\"200 OK\" payload[9:15]",
+      "header:forward",
+      "flow:to_client,established"
+     ]
+    }
+   ]
+  },
+  {
+   "packet": 6,
+   "candidates": 5,
+   "detections": []
+  },
+  {
+   "packet": 7,
+   "candidates": 2,
+   "detections": []
+  },
+  {
+   "packet": 8,
+   "candidates": 2,
+   "detections": []
+  },
+  {
+   "packet": 9,
+   "candidates": 5,
+   "detections": []
+  },
+  {
+   "packet": 10,
+   "candidates": 5,
+   "detections": [
+    {
+     "sid": 1013001,
+     "msg": "TC13 HTTP GET method",
+     "match_summary": [
+      "content:\"GET\" payload[0:3]",
+      "header:forward"
+     ]
+    },
+    {
+     "sid": 1013003,
+     "msg": "TC13 Host header",
+     "match_summary": [
+      "content:\"Host: web.test\" payload[21:35]",
+      "header:forward"
+     ]
+    },
+    {
+     "sid": 1013004,
+     "msg": "TC13 PSH+ACK data over 30 bytes",
+     "match_summary": [
+      "header:forward",
+      "flags:PSH,ACK dsize:39"
+     ]
+    }
+   ]
+  },
+  {
+   "packet": 11,
+   "candidates": 2,
+   "detections": []
+  },
+  {
+   "packet": 12,
+   "candidates": 1,
+   "detections": []
+  }
+ ],
+ "stats": {
+  "events_evaluated": 12,
+  "events_without_candidates": 0,
+  "events_matched": 3,
+  "candidates": 41,
+  "matches": 9,
+  "no_matches": 32,
+  "skipped": 0,
+  "stage_runs": {
+   "header": 41,
+   "content": 26,
+   "flow": 11,
+   "packet": 12
+  },
+  "skip_reasons": {}
+ },
+ "detection_lines": 9
+}
