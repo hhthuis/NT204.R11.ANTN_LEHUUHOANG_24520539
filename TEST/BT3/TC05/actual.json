@@ -1,0 +1,690 @@
+[
+ {
+  "label": "synthetic client to web",
+  "tuple": "TCP 10.0.0.5:52133 -> 192.168.1.20:80",
+  "results": [
+   {
+    "sid": 1005001,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1005002,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1005003,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1005004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "forward src_ip and reverse src_ip do not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:src_ip",
+     "reverse:src_ip"
+    ]
+   },
+   {
+    "sid": 1005006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "synthetic web reply",
+  "tuple": "TCP 192.168.1.20:80 -> 10.0.0.5:52133",
+  "results": [
+   {
+    "sid": 1005001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005002,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:reverse"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1005003,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:reverse"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1005004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "forward src_ip and reverse src_ip do not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:src_ip",
+     "reverse:src_ip"
+    ]
+   },
+   {
+    "sid": 1005006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "trap: IPs swapped, ports not",
+  "tuple": "TCP 192.168.1.20:52133 -> 10.0.0.5:80",
+  "results": [
+   {
+    "sid": 1005001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "forward src_ip and reverse dst_port do not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:src_ip",
+     "reverse:dst_port"
+    ]
+   },
+   {
+    "sid": 1005003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "forward src_ip and reverse src_port do not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:src_ip",
+     "reverse:src_port"
+    ]
+   },
+   {
+    "sid": 1005004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "forward src_ip and reverse src_ip do not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:src_ip",
+     "reverse:src_ip"
+    ]
+   },
+   {
+    "sid": 1005006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "other host in 10.0.0.0/24",
+  "tuple": "TCP 10.0.0.6:40000 -> 192.168.1.20:80",
+  "results": [
+   {
+    "sid": 1005001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "forward src_ip and reverse src_ip do not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:src_ip",
+     "reverse:src_ip"
+    ]
+   },
+   {
+    "sid": 1005003,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1005004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "forward src_ip and reverse src_ip do not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:src_ip",
+     "reverse:src_ip"
+    ]
+   },
+   {
+    "sid": 1005006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "T01 pcap packet 1",
+  "tuple": "TCP 10.0.0.1:51000 -> 10.0.0.2:8080",
+  "results": [
+   {
+    "sid": 1005001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "forward src_ip and reverse src_ip do not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:src_ip",
+     "reverse:src_ip"
+    ]
+   },
+   {
+    "sid": 1005003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "forward dst_ip and reverse dst_ip do not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "forward:dst_ip",
+     "reverse:dst_ip"
+    ]
+   },
+   {
+    "sid": 1005004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005005,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:reverse"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1005006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005007,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol udp does not apply to TCP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "T10 pcap packet 1 (query)",
+  "tuple": "UDP 10.0.0.2:53000 -> 10.0.0.1:53",
+  "results": [
+   {
+    "sid": 1005001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005006,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "src_ip does not fit the rule",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "src_ip"
+    ]
+   },
+   {
+    "sid": 1005007,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:reverse"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ },
+ {
+  "label": "T10 pcap packet 2 (response)",
+  "tuple": "UDP 10.0.0.1:53 -> 10.0.0.2:53000",
+  "results": [
+   {
+    "sid": 1005001,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005002,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005003,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005004,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005005,
+    "rev": 1,
+    "status": "NO_MATCH",
+    "contents": [],
+    "checks": [],
+    "reason": "rule protocol tcp does not apply to UDP",
+    "stage": "header",
+    "code": "header_mismatch",
+    "failed": [
+     "protocol"
+    ]
+   },
+   {
+    "sid": 1005006,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   },
+   {
+    "sid": 1005007,
+    "rev": 1,
+    "status": "MATCH",
+    "contents": [],
+    "checks": [
+     "header:forward"
+    ],
+    "reason": null,
+    "stage": null,
+    "code": null,
+    "failed": []
+   }
+  ]
+ }
+]

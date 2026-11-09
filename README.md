@@ -29,6 +29,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 06 | ids/engine/repository.py, tests/bt3/engine_support.py, tests/bt3/test_repository.py, TEST/BT3/task06/, mục 12 docs/BT3_SCOPE.md, mục README Task 06 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC06 | tests/bt3/reproduce_tc06.py, tests/bt3/test_tc06_indexer.py, TEST/BT3/TC06/, mục README TC06 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 07 | ids/engine/matching/ (__init__.py, stage.py, header.py, matcher.py), field mới của MatchResult trong ids/engine/models.py, tests/bt3/test_header_matcher.py, TEST/BT3/task07/, mục 13 docs/BT3_SCOPE.md, mục README Task 07 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC05 | tests/bt3/reproduce_tc05.py, tests/bt3/test_tc05_direction.py, TEST/BT3/TC05/, mục README TC05 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -172,6 +173,14 @@ này được cập nhật khi các task sau có sử dụng AI.
   [Log Task 07](TEST/BT3/task07/README.md), [chi tiết](docs/BT3_SCOPE.md#13-task-07--header-matcher-và-điều-phối-matcher).
 - Thứ tự mới: TC05 ngay sau đây; **TC07 làm sau Task 09** vì cần content matcher
   thật để chứng minh header sai thì content không chạy.
+
+### Bài 3 — TC05 Direction
+
+- 7 rule × 7 event (4 tổng hợp, 3 từ PCAP T01/T10) qua match_rule: rule `->` chỉ
+  khớp đúng chiều, rule `<>` khớp cả chiều đảo; đổi IP mà không đổi port thì không
+  khớp. 49/49 kết quả khớp bảng tính tay. Toàn bộ suite **1194 passed**.
+  [Bằng chứng TC05](TEST/BT3/TC05/README.md). Formal TC bài 3: **6/14**.
+- Bước tiếp theo: Task 08 — Flow matcher.
 
 ## Trạng thái hiện tại
 

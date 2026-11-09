@@ -1,0 +1,8 @@
+# TC05 - direction: -> matches one way; <> matches both ways, swapping IP and port together.
+alert tcp 10.0.0.5 any -> 192.168.1.20 80 (msg:"TC05 one way client to web"; sid:1005001; rev:1;)
+alert tcp 10.0.0.5 any <> 192.168.1.20 80 (msg:"TC05 bidirectional client and web"; sid:1005002; rev:1;)
+alert tcp 10.0.0.0/24 1024:65535 <> 192.168.1.0/24 80 (msg:"TC05 bidirectional CIDR and range"; sid:1005003; rev:1;)
+alert tcp 10.0.0.2 8080 -> any any (msg:"TC05 T01 server as source, one way"; sid:1005004; rev:1;)
+alert tcp 10.0.0.2 8080 <> any any (msg:"TC05 T01 server as source, bidirectional"; sid:1005005; rev:1;)
+alert udp 10.0.0.1 53 -> any any (msg:"TC05 T10 DNS server as source, one way"; sid:1005006; rev:1;)
+alert udp 10.0.0.1 53 <> any any (msg:"TC05 T10 DNS server as source, bidirectional"; sid:1005007; rev:1;)
