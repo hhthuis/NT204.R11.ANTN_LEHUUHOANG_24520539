@@ -1,0 +1,7 @@
+# TC07 - header mismatch: the rule is rejected before content matching runs. Every rule looks for "admin", which IS in the payload.
+alert tcp any any -> any 80 (msg:"TC07 control: header fits, content present"; content:"admin"; sid:1007001; rev:1;)
+alert tcp any any -> any 443 (msg:"TC07 wrong destination port"; content:"admin"; sid:1007002; rev:1;)
+alert tcp 10.9.9.0/24 any -> any 80 (msg:"TC07 wrong source network"; content:"admin"; sid:1007003; rev:1;)
+alert udp any any -> any 80 (msg:"TC07 wrong protocol"; content:"admin"; sid:1007004; rev:1;)
+alert tcp 192.168.1.20 80 -> any any (msg:"TC07 wrong direction"; content:"admin"; sid:1007005; rev:1;)
+alert tcp any any -> any 80 (msg:"TC07 control: header fits, content absent"; content:"zzz"; sid:1007006; rev:1;)

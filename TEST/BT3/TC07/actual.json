@@ -1,0 +1,250 @@
+{
+ "events": [
+  {
+   "label": "TC08 pcap packet 4 (HTTP GET /admin)",
+   "tuple": "TCP 10.0.0.5:52133 -> 192.168.1.20:80",
+   "results": [
+    {
+     "sid": 1007001,
+     "rev": 1,
+     "status": "MATCH",
+     "contents": [
+      {
+       "content_index": 0,
+       "buffer": "payload",
+       "start": 5,
+       "end": 10,
+       "pattern": {
+        "base64": "YWRtaW4=",
+        "length": 5
+       }
+      }
+     ],
+     "checks": [
+      "header:forward",
+      "content:1"
+     ],
+     "reason": null,
+     "stage": null,
+     "code": null,
+     "failed": [],
+     "calls": {
+      "header": 1,
+      "content": 1
+     }
+    },
+    {
+     "sid": 1007002,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [],
+     "reason": "dst_port does not fit the rule",
+     "stage": "header",
+     "code": "header_mismatch",
+     "failed": [
+      "dst_port"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007003,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [],
+     "reason": "src_ip does not fit the rule",
+     "stage": "header",
+     "code": "header_mismatch",
+     "failed": [
+      "src_ip"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007004,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [],
+     "reason": "rule protocol udp does not apply to TCP",
+     "stage": "header",
+     "code": "header_mismatch",
+     "failed": [
+      "protocol"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007005,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [],
+     "reason": "src_ip does not fit the rule",
+     "stage": "header",
+     "code": "header_mismatch",
+     "failed": [
+      "src_ip"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007006,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [
+      "header:forward"
+     ],
+     "reason": "content #1 not found in payload (39 bytes)",
+     "stage": "content",
+     "code": "content_not_found",
+     "failed": [
+      "content #1"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "synthetic UDP carrying admin",
+   "tuple": "UDP 10.0.0.5:5353 -> 192.168.1.20:80",
+   "results": [
+    {
+     "sid": 1007001,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [],
+     "reason": "rule protocol tcp does not apply to UDP",
+     "stage": "header",
+     "code": "header_mismatch",
+     "failed": [
+      "protocol"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007002,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [],
+     "reason": "rule protocol tcp does not apply to UDP",
+     "stage": "header",
+     "code": "header_mismatch",
+     "failed": [
+      "protocol"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007003,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [],
+     "reason": "rule protocol tcp does not apply to UDP",
+     "stage": "header",
+     "code": "header_mismatch",
+     "failed": [
+      "protocol"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007004,
+     "rev": 1,
+     "status": "MATCH",
+     "contents": [
+      {
+       "content_index": 0,
+       "buffer": "payload",
+       "start": 0,
+       "end": 5,
+       "pattern": {
+        "base64": "YWRtaW4=",
+        "length": 5
+       }
+      }
+     ],
+     "checks": [
+      "header:forward",
+      "content:1"
+     ],
+     "reason": null,
+     "stage": null,
+     "code": null,
+     "failed": [],
+     "calls": {
+      "header": 1,
+      "content": 1
+     }
+    },
+    {
+     "sid": 1007005,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [],
+     "reason": "rule protocol tcp does not apply to UDP",
+     "stage": "header",
+     "code": "header_mismatch",
+     "failed": [
+      "protocol"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007006,
+     "rev": 1,
+     "status": "NO_MATCH",
+     "contents": [],
+     "checks": [],
+     "reason": "rule protocol tcp does not apply to UDP",
+     "stage": "header",
+     "code": "header_mismatch",
+     "failed": [
+      "protocol"
+     ],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "header": 12,
+  "content": 3
+ }
+}

@@ -34,6 +34,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC08 | tests/bt3/generate_tc08_pcap.py, tests/bt3/reproduce_tc08.py, tests/bt3/test_tc08_flow.py, TEST/BT3/TC08/ (gồm input.pcap), mục README TC08 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 09 | ids/engine/matching/content.py, đăng ký stage trong ids/engine/matching/matcher.py, tests/bt3/test_content_matcher.py, chỉnh hai test trong tests/bt3/test_header_matcher.py và tests/bt3/test_flow_matcher.py, TEST/BT3/task09/, mục 15 docs/BT3_SCOPE.md, mục README Task 09 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC09 | tests/bt3/reproduce_tc09.py, tests/bt3/test_tc09_nocase.py, TEST/BT3/TC09/, mục README TC09 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho TC07 | tests/bt3/reproduce_tc07.py, tests/bt3/test_tc07_header_mismatch.py, TEST/BT3/TC07/, mục README TC07 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -224,6 +225,15 @@ này được cập nhật khi các task sau có sử dụng AI.
   nó; payload rỗng là NO_MATCH. 28/28 kết quả và vị trí khớp đúng bảng tính tay.
   Toàn bộ suite **1231 passed**.
   [Bằng chứng TC09](TEST/BT3/TC09/README.md). Formal TC bài 3: **8/14**.
+
+### Bài 3 — TC07 Header không match
+
+- 6 rule cùng tìm "admin" (có trong payload) × 2 event (HTTP từ PCAP, UDP tổng
+  hợp). Header sai vì port, mạng, protocol hoặc chiều → NO_MATCH tại header và bộ
+  đếm của matcher cho thấy content chạy **0** lần; rule có header khớp thì content
+  chạy. Tổng: header 12 lần, content 3 lần. Toàn bộ suite **1232 passed**.
+  [Bằng chứng TC07](TEST/BT3/TC07/README.md). Formal TC bài 3: **9/14**.
+- Bước tiếp theo: Task 10 — offset/depth.
 
 ## Trạng thái hiện tại
 

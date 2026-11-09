@@ -1,0 +1,182 @@
+{
+ "events": [
+  {
+   "label": "TC08 pcap packet 4 (HTTP GET /admin)",
+   "tuple": "TCP 10.0.0.5:52133 -> 192.168.1.20:80",
+   "results": [
+    {
+     "sid": 1007001,
+     "status": "MATCH",
+     "stage": null,
+     "failed": [],
+     "spans": [
+      [
+       5,
+       10
+      ]
+     ],
+     "calls": {
+      "header": 1,
+      "content": 1
+     }
+    },
+    {
+     "sid": 1007002,
+     "status": "NO_MATCH",
+     "stage": "header",
+     "failed": [
+      "dst_port"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007003,
+     "status": "NO_MATCH",
+     "stage": "header",
+     "failed": [
+      "src_ip"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007004,
+     "status": "NO_MATCH",
+     "stage": "header",
+     "failed": [
+      "protocol"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007005,
+     "status": "NO_MATCH",
+     "stage": "header",
+     "failed": [
+      "src_ip"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007006,
+     "status": "NO_MATCH",
+     "stage": "content",
+     "failed": [
+      "content #1"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 1
+     }
+    }
+   ]
+  },
+  {
+   "label": "synthetic UDP carrying admin",
+   "tuple": "UDP 10.0.0.5:5353 -> 192.168.1.20:80",
+   "results": [
+    {
+     "sid": 1007001,
+     "status": "NO_MATCH",
+     "stage": "header",
+     "failed": [
+      "protocol"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007002,
+     "status": "NO_MATCH",
+     "stage": "header",
+     "failed": [
+      "protocol"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007003,
+     "status": "NO_MATCH",
+     "stage": "header",
+     "failed": [
+      "protocol"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007004,
+     "status": "MATCH",
+     "stage": null,
+     "failed": [],
+     "spans": [
+      [
+       0,
+       5
+      ]
+     ],
+     "calls": {
+      "header": 1,
+      "content": 1
+     }
+    },
+    {
+     "sid": 1007005,
+     "status": "NO_MATCH",
+     "stage": "header",
+     "failed": [
+      "protocol"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    },
+    {
+     "sid": 1007006,
+     "status": "NO_MATCH",
+     "stage": "header",
+     "failed": [
+      "protocol"
+     ],
+     "spans": [],
+     "calls": {
+      "header": 1,
+      "content": 0
+     }
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "header": 12,
+  "content": 3
+ }
+}
