@@ -26,6 +26,7 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 | Claude Code (Claude Opus 5.5) | Như trên, cho Task 05 | ids/engine/parser.py (phần options), ids/engine/validator.py, RuleParseResult trong ids/engine/models.py, max_content_bytes trong ids/engine/config.py và config/engine.toml, tests/bt3/test_parser_options.py, TEST/BT3/task05/, mục 8 và 11 docs/BT3_SCOPE.md, mục README Task 05 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC02 | tests/bt3/rule_case_support.py, tests/bt3/reproduce_tc02.py, tests/bt3/test_tc02_invalid_rules.py, TEST/BT3/TC02/, mục README TC02 |
 | Claude Code (Claude Opus 5.5) | Như trên, cho TC03 | tests/bt3/reproduce_tc03.py, tests/bt3/test_tc03_unsupported_rules.py, TEST/BT3/TC03/, mục README TC03 |
+| Claude Code (Claude Opus 5.5) | Như trên, cho Task 06 | ids/engine/repository.py, tests/bt3/engine_support.py, tests/bt3/test_repository.py, TEST/BT3/task06/, mục 12 docs/BT3_SCOPE.md, mục README Task 06 |
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
@@ -135,6 +136,19 @@ này được cập nhật khi các task sau có sử dụng AI.
   lệ phía sau vẫn parse. Toàn bộ suite **1146 passed**.
   [Bằng chứng TC03](TEST/BT3/TC03/README.md). Formal TC bài 3: **4/14**.
 - Bước tiếp theo: Task 06 — Repository/Indexer.
+
+### Bài 3 — Giai đoạn 2, Task 06: Rule Repository / Indexer
+
+- `ids/engine/repository.py`: RuleRepository chỉ kích hoạt rule valid không bị
+  tắt; SID trùng giữ rev cao nhất, cùng rev giữ bản đầu; disabled_sids từ config
+  được áp dụng (hoàn tất bật/tắt rule theo PDF 4.1). Report có số liệu và issue.
+- Index theo protocol (tcp, udp, ip/any) và port (đích, nguồn, hai chiều cho `<>`);
+  candidates_for(engine_input) trả đúng các rule có protocol/port phù hợp, không
+  duyệt toàn bộ rule.
+- Kiểm thử so index với bộ lọc tuyến tính trên 1058 tổ hợp protocol/port.
+  Kết quả: **15 passed**; toàn bộ suite **1161 passed**.
+  [Log Task 06](TEST/BT3/task06/README.md), [chi tiết](docs/BT3_SCOPE.md#12-task-06--rule-repository--indexer).
+- Bước tiếp theo: TC06, sau đó Task 07 — Header matcher.
 
 ## Trạng thái hiện tại
 

@@ -359,6 +359,50 @@ nhóm flow; chữ cái flags; toán tử dsize; range priority.
 - Ngữ nghĩa flags `+`/`!` và việc bỏ qua cờ NS sẽ kiểm tra lại trước Task 12;
   Task 05 chỉ lưu mode.
 
+## 12. Task 06 — Rule Repository / Indexer
+
+```python
+from ids.engine.repository import RuleRepository
+
+results = [parse_rule(rule, config.limits) for rule in load_report.rules]
+repository = RuleRepository(results, config.rules.disabled_sids)
+repository.rules                        # Rule đang hoạt động, theo thứ tự nạp
+repository.report                       # Số liệu và issue
+repository.candidates_for(engine_input) # Rule có thể khớp protocol/port của event
+```
+
+**Kích hoạt rule** (nhận RuleParseResult để đếm đủ trạng thái):
+
+| Trường hợp | Xử lý |
+|---|---|
+| invalid / unsupported | Không kích hoạt; không bao giờ ghi đè rule valid cùng SID |
+| SID trong disabled_sids | Không kích hoạt mọi revision; rule vẫn được parse và báo cáo |
+| Cùng SID, rev cao hơn | Giữ rev cao nhất ở vị trí nạp của chính nó; bản kia → superseded_revision |
+| Cùng SID và rev | Giữ bản xuất hiện trước; bản sau → duplicate_sid |
+| SID tắt nhưng không có rule nào (kể cả invalid) mang SID đó | disabled_sid_unknown |
+| Rule không valid có rev mới hơn rule đang chạy | inactive_newer_revision (người viết có thể tưởng bản mới đã chạy) |
+
+Với Task 03, yêu cầu bật/tắt rule của PDF mục 4.1 giờ đã đủ: tắt theo file ở
+loader, tắt theo SID ở repository. Nếu một file vừa được khai báo tắt vừa được
+khai báo bật trong config thì file vẫn được nạp, đường dẫn có mặt trong cả
+files_disabled và files_loaded.
+
+**Index.** Bucket theo protocol rule: tcp, udp và ip (gồm cả ip và alias any).
+Event TCP tra bucket tcp + ip; UDP tra udp + ip. Trong bucket:
+
+| Rule | Lưu ở | Tra bằng |
+|---|---|---|
+| Hai port đều any (kể cả `0:65535`) | danh sách any | Luôn trả |
+| `->`, port đích cụ thể | map dst | Port đích của event |
+| `->`, chỉ port nguồn cụ thể | map src | Port nguồn của event |
+| `<>`, có port cụ thể | map both | Cả port nguồn lẫn port đích (vì hai đầu có thể đảo) |
+
+Mỗi map giữ port đơn trong dict và range trong danh sách ngắn. Sau khi gom từ
+bucket, candidate được kiểm tra lại cả hai port (và chiều đảo với `<>`) để tập
+trả về **bằng đúng** các rule có protocol/port phù hợp: không bỏ sót, không thừa.
+Kết quả theo thứ tự nạp, không lặp. IP không đưa vào index; `0.0.0.0/0` và IP
+cụ thể đều để header matcher (Task 07) kiểm tra.
+
 ## Nguồn đối chiếu
 
 - [PDF bài 3](../Bai-tap-03_Core_Engine_IDS.pdf).

@@ -1,0 +1,49 @@
+BT3 Phase 2 Task 06: rule repository and indexer — 2026-11-09
+Module tests only; formal TC06 evidence is in TEST/BT3/TC06/.
+
+Command: <repo>/venv/bin/python -m pytest tests/bt3/test_repository.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- <repo>/venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repo>
+collecting ... collected 15 items
+
+tests/bt3/test_repository.py::test_only_valid_enabled_rules_become_active_in_load_order PASSED [  6%]
+tests/bt3/test_repository.py::test_higher_revision_later_replaces_earlier_and_takes_its_own_position PASSED [ 13%]
+tests/bt3/test_repository.py::test_lower_revision_later_is_ignored_and_same_revision_keeps_the_first PASSED [ 20%]
+tests/bt3/test_repository.py::test_invalid_or_unsupported_rules_never_override_a_valid_sid PASSED [ 26%]
+tests/bt3/test_repository.py::test_disabled_sid_disables_every_revision_and_unknown_ids_are_reported PASSED [ 33%]
+tests/bt3/test_repository.py::test_report_counts_are_consistent[disabled0] PASSED [ 40%]
+tests/bt3/test_repository.py::test_report_counts_are_consistent[disabled1] PASSED [ 46%]
+tests/bt3/test_repository.py::test_report_counts_are_consistent[disabled2] PASSED [ 53%]
+tests/bt3/test_repository.py::test_index_equals_linear_reference_on_every_port_pair[TCP] PASSED [ 60%]
+tests/bt3/test_repository.py::test_index_equals_linear_reference_on_every_port_pair[UDP] PASSED [ 66%]
+tests/bt3/test_repository.py::test_index_actually_filters PASSED         [ 73%]
+tests/bt3/test_repository.py::test_bidirectional_rule_hit_on_both_ports_appears_once PASSED [ 80%]
+tests/bt3/test_repository.py::test_candidates_for_engine_input_maps_uppercase_protocol PASSED [ 86%]
+tests/bt3/test_repository.py::test_empty_repository_and_unknown_protocol_return_nothing PASSED [ 93%]
+tests/bt3/test_repository.py::test_report_exports_json PASSED            [100%]
+
+============================== 15 passed in 0.27s ==============================
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 31%]
+........................................................................ [ 37%]
+........................................................................ [ 43%]
+........................................................................ [ 49%]
+........................................................................ [ 55%]
+........................................................................ [ 62%]
+........................................................................ [ 68%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+........................................................................ [ 99%]
+.........                                                                [100%]
+1161 passed in 5.22s
+Exit code: 0
