@@ -1,0 +1,138 @@
+# Bài 4 — Alert và Report: phạm vi và hợp đồng dữ liệu
+
+## 1. Phạm vi Task 01
+
+Task 01 chỉ định nghĩa dữ liệu mà các thành phần Alert và Report sẽ trao đổi.
+Task này chưa có cấu hình TOML, validation `DetectionEvent`, severity mapping,
+filtering, aggregation, SQLite, tạo báo cáo, CLI hoặc tích hợp pipeline.
+
+Đầu vào của Alert Module là `ids.engine.models.DetectionEvent` từ Bài 3. Alert
+Module không đọc lại packet và không chạy matching lần thứ hai. Report Module
+chỉ đọc các `Alert` đã lưu, không phụ thuộc packet, Scapy hoặc Core Engine.
+
+## 2. DetectionEvent mà Alert Module sẽ nhận
+
+Các trường bắt buộc ở biên Alert:
+
+| Trường | Ý nghĩa |
+|---|---|
+| `timestamp` | Thời điểm detection, phải có timezone |
+| `sid`, `rev`, `msg` | Danh tính và mô tả rule |
+| `src.ip`, `dst.ip` | Hai đầu giao tiếp theo đúng chiều packet |
+| `protocol` | Transport protocol |
+| `application_protocol` | Application protocol hoặc `unknown` |
+| `match` | Bằng chứng Core Engine đã match |
+
+Các trường hợp lệ khi có giá trị `None`: `priority`, `classtype`, `flow_id` và
+`packet_id`. Task 03 mới chịu trách nhiệm kiểm tra dữ liệu thật và trả lý do khi
+event bị từ chối.
+
+## 3. Alert
+
+`Alert` là trạng thái hiện tại của một nhóm detection đã được lưu. Các trường
+định danh và thống kê bắt buộc gồm:
+
+- `alert_id`: ID duy nhất của nhóm alert.
+- `first_seen`, `last_seen`: thời điểm detection đầu tiên và cuối cùng trong nhóm.
+- `count`: tổng số detection thuộc nhóm.
+- `sid`, `rev`, `msg`, `severity`: metadata của rule và mức nghiêm trọng.
+- `src_ip`, `dst_ip`, `protocol`, `application_protocol`: metadata dùng cho
+  aggregation, query và report.
+
+`priority` và `classtype` được phép `None`, vì Bài 3 cũng cho phép rule không có
+hai trường này. `src_ports`, `dst_ports`, `flow_ids`, `packet_ids` là tuple có
+thể rỗng. Chúng lưu các giá trị đã quan sát trong cả nhóm; vì vậy một port hoặc
+flow của event đầu tiên không bị hiểu nhầm là đại diện cho mọi detection.
+
+Tất cả model là immutable (`frozen`) để các tầng không vô tình sửa chung một
+object. `to_dict()` tạo dữ liệu JSON độc lập, đổi enum thành chuỗi và chuẩn hóa
+mọi datetime về UTC dạng `...Z`. Datetime thiếu timezone không được tự đoán.
+
+## 4. Khóa aggregation và cửa sổ thời gian
+
+Khóa nhóm đã chốt:
+
+```text
+(sid, rev, src_ip, dst_ip, severity, protocol, application_protocol)
+```
+
+Khóa này chứa tối thiểu `SID + src_ip + dst_ip` như đề yêu cầu. `src` và `dst`
+có hướng nên hai chiều giao tiếp không tự động bị gom chung. Port và `flow_id`
+không nằm trong khóa; các giá trị khác nhau được giữ trong các tuple của Alert.
+
+Aggregation dùng cửa sổ UTC cố định, biểu diễn bởi `AggregationWindow`:
+
+```text
+[start, end)
+```
+
+`start` được tính vào cửa sổ, `end` không được tính. Ví dụ event đúng
+`10:01:00` thuộc `[10:01:00, 10:02:00)`, không thuộc cửa sổ trước. Độ dài cửa
+sổ sẽ do Task 02 cấu hình; cách tìm và cập nhật nhóm thuộc Task 07.
+
+## 5. Kết quả xử lý Alert
+
+`AlertProcessingResult` có bốn trạng thái:
+
+| Trạng thái | Ý nghĩa | `alert` |
+|---|---|---|
+| `created` | Tạo nhóm mới và lưu thành công | Alert vừa tạo |
+| `aggregated` | Cập nhật nhóm có sẵn thành công | Alert sau cập nhật |
+| `filtered` | Bị policy lọc, không lưu như alert thường | `None` |
+| `rejected` | Input không hợp lệ hoặc không xử lý được | `None` |
+
+`code` là lý do dành cho chương trình; `reason` là mô tả cho người đọc. Các
+task sau phải bảo đảm không trả `created`/`aggregated` nếu repository chưa lưu
+thành công.
+
+## 6. AlertQuery và chính sách chọn dữ liệu
+
+`AlertQuery` chứa `from_time`, `to_time` và các bộ lọc tùy chọn: severity, SID,
+source IP, destination IP. Khoảng thời gian là nửa mở `[from_time, to_time)`.
+
+Report chọn nhóm theo policy:
+
+```text
+from_time <= alert.first_seen < to_time
+```
+
+Vì một nhóm có thể chứa detection xảy ra sau `first_seen`, `total_count` là tổng
+`count` của các nhóm được chọn. Nó không được mô tả là số packet/detection xảy
+ra chính xác bên trong khoảng report.
+
+## 7. SecurityReport và ý nghĩa số đếm
+
+`SecurityReport` là model chuẩn duy nhất mà Task 15 sẽ dùng để xuất cả text và
+JSON. Report luôn có timeframe, `top_n`, tổng quan và các nhóm thống kê theo:
+
+- severity;
+- SID và classtype;
+- source IP và destination IP;
+- transport protocol và application protocol;
+- time bucket.
+
+Hai đại lượng được giữ riêng:
+
+- `total_alerts` / `alert_count`: số nhóm Alert.
+- `total_count` / `event_count`: tổng số DetectionEvent sau aggregation.
+
+Ví dụ Alert A có `count=5`, Alert B có `count=3` thì `total_alerts=2` và
+`total_count=8`. Mỗi `ReportStatistic` cũng có cả `alert_count` và
+`event_count`. `TimeBucketStatistic` dùng khoảng `[start, end)` và cùng hai số
+đếm. Việc tính toán, xếp hạng và xử lý đồng hạng thuộc Tasks 12–14.
+
+## 8. Quan hệ giữa các model
+
+```text
+DetectionEvent
+      |
+      v
+AlertProcessingResult
+      |-- created/aggregated --> Alert --> Repository
+      `-- filtered/rejected --> code + reason
+
+AlertQuery --> Repository --> tuple[Alert, ...] --> SecurityReport
+```
+
+Các model trong Task 01 là hợp đồng chung. Chúng chưa chứng minh TC01–TC14 vì
+chưa có thuật toán Alert/Report thực tế.
