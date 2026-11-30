@@ -190,3 +190,22 @@ kết quả có cấu trúc thay vì làm pipeline crash.
 
 Task 03 chưa tạo `Alert`, UUID hoặc severity. Vì vậy đây là điều kiện chuẩn bị
 cho TC01 và TC03, chưa tự hoàn thành hai test tích hợp đó.
+
+## 11. Priority sang severity
+
+Task 04 thêm `map_priority_to_severity(priority, SeverityConfig)`. Hàm chỉ nhận
+priority đã qua Task 03 và trả một `SeverityDecision` gồm:
+
+- priority đầu vào;
+- severity cuối cùng;
+- nguồn quyết định để có thể kiểm tra lại.
+
+Ba nguồn quyết định là `mapping`, `default_missing_priority` và
+`default_unmapped_priority`. Priority có trong mapping dùng đúng severity từ
+TOML. Priority `None` hoặc số dương chưa được map dùng `default_severity` đã
+cấu hình. Giá trị sai như `0`, số âm, boolean hoặc text không bị coi như trường
+hợp thiếu; chúng bị từ chối vì đáng lẽ Task 03 đã chặn trước đó.
+
+`minimum_severity` chưa được áp dụng ở đây. Nó thuộc filtering của Task 05. Vì
+vậy Task 04 chỉ quyết định nhãn severity, chưa quyết định alert có được lưu hay
+không.

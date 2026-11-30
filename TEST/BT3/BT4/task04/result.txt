@@ -1,0 +1,19 @@
+BT4 Phase 2 Task 04: configurable severity mapping — 2026-11-30
+
+Command: <repo>/venv/bin/python -m pytest tests/bt4/test_severity.py -v
+Collected: 10 items
+
+Coverage:
+- configured priority-to-severity mapping
+- missing priority uses configured default
+- unmapped priority uses configured default
+- decision source distinguishes all three cases
+- invalid unvalidated priorities are rejected
+- decision JSON export
+
+10 passed in 0.04s
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+1462 passed in 7.08s
+Exit code: 0
