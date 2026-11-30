@@ -136,3 +136,29 @@ AlertQuery --> Repository --> tuple[Alert, ...] --> SecurityReport
 
 Các model trong Task 01 là hợp đồng chung. Chúng chưa chứng minh TC01–TC14 vì
 chưa có thuật toán Alert/Report thực tế.
+
+## 9. Cấu hình Alert và Report
+
+Task 02 thêm `ids.alerts.config` và file mẫu `config/alerts.toml`. Cấu hình được
+chia thành năm section:
+
+| Section | Setting | Mặc định | Ý nghĩa |
+|---|---|---:|---|
+| `severity` | `mapping` | priority 1–4 | Đổi priority thành severity |
+| `severity` | `default_severity` | `LOW` | Dùng khi priority thiếu/chưa được map |
+| `severity` | `minimum_severity` | `LOW` | Ngưỡng lọc thấp nhất |
+| `filtering` | `suppressed_sids` | `[]` | SID không lưu như alert thường |
+| `aggregation` | `enabled` | `true` | Bật/tắt gom detection lặp |
+| `aggregation` | `window_seconds` | `60` | Độ dài cửa sổ UTC cố định |
+| `storage` | `type` | `sqlite` | Backend bền vững của dự án |
+| `storage` | `path` | `output/alerts.db` | File database |
+| `report` | `top_n` | `10` | Số phần tử tối đa trong bảng Top-N |
+
+Các model cấu hình là immutable. Severity mapping được sao chép thành read-only
+mapping và danh sách SID được chuẩn hóa thành `frozenset`. Đường dẫn storage
+tương đối trong TOML được giải quyết theo thư mục chứa file cấu hình. Section,
+setting, enum, kiểu dữ liệu hoặc giới hạn không hợp lệ đều tạo `ConfigError`;
+không âm thầm dùng giá trị mặc định khi người dùng đã nhập sai.
+
+Task 02 mới đọc và kiểm tra policy. Các policy này chỉ bắt đầu tác động đến
+DetectionEvent khi Tasks 04, 05, 07, 08 và 11–15 được triển khai.

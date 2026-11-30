@@ -1,0 +1,31 @@
+# Alert and Report defaults chosen for this project. Relative storage paths
+# resolve against this file's directory, not the current working directory.
+
+[severity]
+# Used when DetectionEvent.priority is missing or absent from mapping.
+default_severity = "LOW"
+# Alerts below this level will be filtered in Task 05.
+minimum_severity = "LOW"
+
+[severity.mapping]
+1 = "CRITICAL"
+2 = "HIGH"
+3 = "MEDIUM"
+4 = "LOW"
+
+[filtering]
+# These SIDs will be suppressed before storage in Task 05.
+suppressed_sids = []
+
+[aggregation]
+enabled = true
+# Fixed UTC windows use [start, end); the end belongs to the next window.
+window_seconds = 60
+
+[storage]
+# This project implements the one durable backend required by the assignment.
+type = "sqlite"
+path = "../output/alerts.db"
+
+[report]
+top_n = 10

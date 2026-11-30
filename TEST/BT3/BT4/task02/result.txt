@@ -1,0 +1,25 @@
+BT4 Phase 1 Task 02: validated configuration — 2026-11-30
+These configuration tests do not complete formal TC01-TC14.
+
+Command: <repo>/venv/bin/python -m pytest tests/bt4/test_config.py -v
+Collected: 43 items
+
+Coverage:
+- project defaults and partial overrides
+- immutable configuration models and read-only severity mapping
+- config-relative SQLite path resolution
+- severity mapping/default/minimum validation
+- suppressed SID validation
+- aggregation enabled/window validation
+- storage type/path validation
+- report top_n validation
+- unknown section/setting rejection
+- unreadable/malformed TOML handling
+- direct constructor validation
+
+43 passed in 0.10s
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+1424 passed in 6.92s
+Exit code: 0
