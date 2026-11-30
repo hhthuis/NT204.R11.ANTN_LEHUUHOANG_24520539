@@ -1,0 +1,19 @@
+BT4 TC02 — priority maps to configured severity — 2026-11-30
+
+$ ./venv/bin/python -m tests.bt4.reproduce_tc02
+priority=1    -> severity=HIGH     source=mapping
+priority=2    -> severity=LOW      source=mapping
+priority=5    -> severity=CRITICAL source=mapping
+priority=None -> severity=MEDIUM   source=default_missing_priority
+priority=99   -> severity=MEDIUM   source=default_unmapped_priority
+TC02 PASS: 5 severity decisions match expected.json
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt4/test_tc02_severity_mapping.py -v
+tests/bt4/test_tc02_severity_mapping.py::test_tc02_priority_maps_to_configured_severity_and_defaults PASSED
+1 passed in 0.03s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1463 passed in 6.68s
+exit_code=0

@@ -1,0 +1,8 @@
+[severity]
+default_severity = "MEDIUM"
+minimum_severity = "LOW"
+
+[severity.mapping]
+1 = "HIGH"
+2 = "LOW"
+5 = "CRITICAL"

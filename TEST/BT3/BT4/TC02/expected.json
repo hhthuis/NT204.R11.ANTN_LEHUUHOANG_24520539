@@ -1,0 +1,27 @@
+[
+  {
+    "priority": 1,
+    "severity": "HIGH",
+    "source": "mapping"
+  },
+  {
+    "priority": 2,
+    "severity": "LOW",
+    "source": "mapping"
+  },
+  {
+    "priority": 5,
+    "severity": "CRITICAL",
+    "source": "mapping"
+  },
+  {
+    "priority": null,
+    "severity": "MEDIUM",
+    "source": "default_missing_priority"
+  },
+  {
+    "priority": 99,
+    "severity": "MEDIUM",
+    "source": "default_unmapped_priority"
+  }
+]
