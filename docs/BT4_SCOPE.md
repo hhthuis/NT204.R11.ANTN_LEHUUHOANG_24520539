@@ -209,3 +209,31 @@ hợp thiếu; chúng bị từ chối vì đáng lẽ Task 03 đã chặn trư�
 `minimum_severity` chưa được áp dụng ở đây. Nó thuộc filtering của Task 05. Vì
 vậy Task 04 chỉ quyết định nhãn severity, chưa quyết định alert có được lưu hay
 không.
+
+## 12. Lọc theo severity và SID
+
+Task 05 thêm `filter_alert()` sau validation và severity mapping:
+
+```text
+NormalizedDetection + SeverityDecision
+                 |
+                 v
+           filter_alert()
+                 |-- allowed  -> được đi tiếp đến aggregation/storage
+                 `-- filtered -> dừng, có code và reason
+```
+
+Thứ tự policy đã chốt:
+
+1. Nếu SID nằm trong `filtering.suppressed_sids`, trả `sid_suppressed`.
+2. Nếu severity thấp hơn `severity.minimum_severity`, trả
+   `severity_below_minimum`.
+3. Các trường hợp còn lại trả `allowed`.
+
+Thứ tự này làm kết quả ổn định khi một detection vừa có SID bị suppression vừa
+có severity dưới ngưỡng. So sánh severity dùng thứ tự
+`LOW < MEDIUM < HIGH < CRITICAL`; severity bằng đúng minimum vẫn được phép.
+
+Filter chỉ tạo quyết định và không tự ghi dữ liệu. TC04/TC05 chỉ có thể chứng
+minh điều kiện “không lưu” sau khi Alert Manager và repository được nối ở Task
+08; Task 05 mới kiểm thử đầy đủ policy ở cấp module.
