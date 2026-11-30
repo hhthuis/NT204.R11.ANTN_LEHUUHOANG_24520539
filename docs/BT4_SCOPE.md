@@ -162,3 +162,31 @@ không âm thầm dùng giá trị mặc định khi người dùng đã nhập 
 
 Task 02 mới đọc và kiểm tra policy. Các policy này chỉ bắt đầu tác động đến
 DetectionEvent khi Tasks 04, 05, 07, 08 và 11–15 được triển khai.
+
+## 10. Validation và normalization của DetectionEvent
+
+Task 03 đặt `validate_detection()` tại biên giữa Core Engine và Alert Module:
+
+```text
+DetectionEvent
+      |
+      v
+validate_detection()
+      |-- valid ----> NormalizedDetection
+      `-- rejected -> ValidationIssue(field, code, message)
+```
+
+Validator kiểm tra timestamp có timezone, SID/revision dương, message không
+rỗng, IP và port hợp lệ, protocol TCP/UDP, application protocol không rỗng và
+`match` thực sự mang trạng thái `MATCH` của cùng SID/revision. `priority` và
+`packet_id` nếu có phải là số nguyên dương; `classtype` và `flow_id` nếu có phải
+là text không rỗng. Bốn trường này vẫn hợp lệ khi có giá trị `None`.
+
+`NormalizedDetection` chuẩn hóa timestamp sang UTC, IP bằng `ipaddress`, bỏ
+khoảng trắng ngoài của text và đưa transport/application protocol về chữ hoa.
+Input `DetectionEvent` không bị sửa. Nếu có nhiều lỗi, kết quả giữ toàn bộ lỗi
+theo thứ tự field ổn định; input không phải DetectionEvent cũng bị từ chối bằng
+kết quả có cấu trúc thay vì làm pipeline crash.
+
+Task 03 chưa tạo `Alert`, UUID hoặc severity. Vì vậy đây là điều kiện chuẩn bị
+cho TC01 và TC03, chưa tự hoàn thành hai test tích hợp đó.
