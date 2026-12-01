@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "status": "created",
+      "alert_id": "tc07-group-1",
+      "count": 1
+    },
+    {
+      "status": "aggregated",
+      "alert_id": "tc07-group-1",
+      "count": 2
+    },
+    {
+      "status": "aggregated",
+      "alert_id": "tc07-group-1",
+      "count": 3
+    }
+  ],
+  "groups": [
+    {
+      "alert_id": "tc07-group-1",
+      "first_seen": "2026-12-01T10:00:05.000000Z",
+      "last_seen": "2026-12-01T10:00:20.000000Z",
+      "count": 3,
+      "sid": 100701,
+      "src_ip": "192.0.2.10",
+      "dst_ip": "198.51.100.20",
+      "severity": "HIGH",
+      "src_ports": [
+        51000,
+        51001
+      ],
+      "flow_ids": [
+        "flow-a",
+        "flow-b"
+      ],
+      "packet_ids": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

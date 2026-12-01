@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "2026-12-01T10:00:05+00:00",
+    "sid": 100701,
+    "rev": 1,
+    "msg": "TC07 repeated attack",
+    "src_ip": "192.0.2.10",
+    "src_port": 51000,
+    "dst_ip": "198.51.100.20",
+    "dst_port": 80,
+    "protocol": "TCP",
+    "application_protocol": "HTTP",
+    "priority": 1,
+    "classtype": "web-application-attack",
+    "flow_id": "flow-a",
+    "packet_id": 1
+  },
+  {
+    "timestamp": "2026-12-01T10:00:20+00:00",
+    "sid": 100701,
+    "rev": 1,
+    "msg": "TC07 repeated attack",
+    "src_ip": "192.0.2.10",
+    "src_port": 51001,
+    "dst_ip": "198.51.100.20",
+    "dst_port": 80,
+    "protocol": "TCP",
+    "application_protocol": "HTTP",
+    "priority": 1,
+    "classtype": "web-application-attack",
+    "flow_id": "flow-b",
+    "packet_id": 2
+  },
+  {
+    "timestamp": "2026-12-01T10:00:10+00:00",
+    "sid": 100701,
+    "rev": 1,
+    "msg": "TC07 repeated attack",
+    "src_ip": "192.0.2.10",
+    "src_port": 51000,
+    "dst_ip": "198.51.100.20",
+    "dst_port": 80,
+    "protocol": "TCP",
+    "application_protocol": "HTTP",
+    "priority": 1,
+    "classtype": "web-application-attack",
+    "flow_id": "flow-a",
+    "packet_id": 3
+  }
+]

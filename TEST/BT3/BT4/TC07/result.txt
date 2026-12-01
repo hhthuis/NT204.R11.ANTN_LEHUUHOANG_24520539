@@ -1,0 +1,17 @@
+BT4 TC07 — repeated detections aggregate inside one window — 2026-12-01
+
+$ ./venv/bin/python -m tests.bt4.reproduce_tc07
+event=1 status=created    alert_id=tc07-group-1 count=1
+event=2 status=aggregated alert_id=tc07-group-1 count=2
+event=3 status=aggregated alert_id=tc07-group-1 count=3
+TC07 PASS: 3 events produced 1 expected groups
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt4/test_tc07_repeat_in_window.py -v
+tests/bt4/test_tc07_repeat_in_window.py::test_tc07_repeated_events_in_window_increment_one_group PASSED
+1 passed in 0.13s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1525 passed in 9.44s
+exit_code=0
