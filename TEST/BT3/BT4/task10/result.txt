@@ -1,0 +1,18 @@
+BT4 Phase 3 Task 10: concise Alert output — 2026-12-01
+
+Coverage:
+- compact JSONL record with UTC timestamps
+- CREATED versus UPDATED console and file action
+- file-only, console-only and combined destinations
+- overwrite and append modes
+- filtered/rejected results emit no Alert line
+- invalid processing contracts are rejected
+- destination lifecycle and output errors are visible
+
+$ ./venv/bin/python -m pytest tests/bt4/test_alert_output.py -v
+14 passed in 0.05s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1581 passed in 12.54s
+exit_code=0

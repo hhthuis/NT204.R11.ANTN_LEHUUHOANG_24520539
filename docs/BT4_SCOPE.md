@@ -330,3 +330,33 @@ SQL dùng placeholder cho toàn bộ giá trị đầu vào. Kết quả luôn s
 `first_seen ASC, alert_id ASC`, giúp test và report sau này có thứ tự ổn định.
 Task này chỉ trả các Alert đã lưu; serialize output và sinh report thuộc các
 task kế tiếp.
+
+## 17. Alert Output
+
+Task 10 thêm `AlertOutputWriter` để xuất kết quả thành công của Alert Manager:
+
+```text
+AlertProcessingResult
+         |
+         |-- created    -> action = created
+         |-- aggregated -> action = updated
+         `-- filtered/rejected -> không sinh dòng Alert
+                         |
+                         +--> JSONL file
+                         `--> concise console line
+```
+
+Mỗi JSONL record gồm action, alert ID, time bounds, count, severity, SID,
+message, source/destination và protocol. Timestamp được serialize UTC. Console
+hiện rõ `[CREATED]` hoặc `[UPDATED]`; writer có thể ghi file, console hoặc cả
+hai và không đóng console do caller sở hữu.
+
+File output là **change log**: một `alert_id` có thể có dòng `created` rồi nhiều
+dòng `updated`. Nó không phải bảng trạng thái và không được dùng để cộng report,
+vì các dòng cũ chứa count trước khi cập nhật. SQLite repository vẫn chỉ chứa
+trạng thái hiện tại của mỗi nhóm và là nguồn dữ liệu của Report Module.
+
+Writer hỗ trợ tạo mới hoặc append file. Lỗi mở, ghi, flush hoặc đóng file được
+chuyển thành `AlertOutputError`; caller không được xem thao tác đó là thành
+công. Hợp đồng processing không nhất quán cũng bị từ chối thay vì xuất dữ liệu
+sai.
