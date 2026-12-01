@@ -237,3 +237,28 @@ có severity dưới ngưỡng. So sánh severity dùng thứ tự
 Filter chỉ tạo quyết định và không tự ghi dữ liệu. TC04/TC05 chỉ có thể chứng
 minh điều kiện “không lưu” sau khi Alert Manager và repository được nối ở Task
 08; Task 05 mới kiểm thử đầy đủ policy ở cấp module.
+
+## 13. SQLite Alert Repository
+
+Task 06 dùng một SQLite database để lưu trạng thái hiện tại của từng nhóm
+Alert. `alert_id` là primary key. Mỗi row giữ đủ các trường của model Alert;
+các tập port, flow ID và packet ID được lưu dưới dạng JSON array trong SQLite.
+Timestamp luôn được ghi ở UTC và được dựng lại thành datetime có timezone.
+
+Repository cung cấp:
+
+- `create(alert)`;
+- `get(alert_id)`;
+- `update(alert)`;
+- `delete(alert_id)`;
+- `list_all()` và `count()` phục vụ kiểm thử/trạng thái cơ bản;
+- `transaction()` dùng `BEGIN IMMEDIATE`, commit toàn bộ khi thành công và
+  rollback toàn bộ nếu một thao tác hoặc caller phát sinh lỗi.
+
+Connection chạy autocommit cho thao tác đơn. Aggregation ở Task 07 sẽ đặt bước
+tìm nhóm và cập nhật nhóm trong cùng một transaction. Nested transaction bị từ
+chối rõ ràng. Repository bật WAL và `synchronous=FULL`; lỗi SQLite được chuyển
+thành `AlertRepositoryError` thay vì bị hiểu nhầm là đã lưu thành công.
+
+Task 06 mới có đọc theo ID và liệt kê toàn bộ. Query theo thời gian, severity,
+SID và IP vẫn thuộc Task 09.

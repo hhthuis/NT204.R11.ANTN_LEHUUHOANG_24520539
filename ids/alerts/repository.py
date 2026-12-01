@@ -1,0 +1,282 @@
+"""Durable SQLite storage for current Alert group state."""
+
+import json
+import sqlite3
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from types import TracebackType
+from typing import Iterator, Sequence
+
+from ids.alerts.models import Alert, AlertSeverity
+
+
+SCHEMA_VERSION = 1
+
+
+class AlertRepositoryError(RuntimeError):
+    """SQLite or persisted-data failure with repository context."""
+
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS alerts (
+    alert_id TEXT PRIMARY KEY,
+    schema_version TEXT NOT NULL,
+    first_seen TEXT NOT NULL,
+    last_seen TEXT NOT NULL,
+    count INTEGER NOT NULL CHECK (count > 0),
+    sid INTEGER NOT NULL CHECK (sid > 0),
+    rev INTEGER NOT NULL CHECK (rev > 0),
+    msg TEXT NOT NULL,
+    severity TEXT NOT NULL CHECK (severity IN ('CRITICAL', 'HIGH', 'MEDIUM', 'LOW')),
+    src_ip TEXT NOT NULL,
+    dst_ip TEXT NOT NULL,
+    protocol TEXT NOT NULL,
+    application_protocol TEXT NOT NULL,
+    priority INTEGER,
+    classtype TEXT,
+    src_ports TEXT NOT NULL,
+    dst_ports TEXT NOT NULL,
+    flow_ids TEXT NOT NULL,
+    packet_ids TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_alerts_first_seen ON alerts(first_seen);
+CREATE INDEX IF NOT EXISTS idx_alerts_severity ON alerts(severity);
+CREATE INDEX IF NOT EXISTS idx_alerts_sid ON alerts(sid);
+CREATE INDEX IF NOT EXISTS idx_alerts_src_ip ON alerts(src_ip);
+CREATE INDEX IF NOT EXISTS idx_alerts_dst_ip ON alerts(dst_ip);
+"""
+
+
+COLUMNS = (
+    "alert_id",
+    "schema_version",
+    "first_seen",
+    "last_seen",
+    "count",
+    "sid",
+    "rev",
+    "msg",
+    "severity",
+    "src_ip",
+    "dst_ip",
+    "protocol",
+    "application_protocol",
+    "priority",
+    "classtype",
+    "src_ports",
+    "dst_ports",
+    "flow_ids",
+    "packet_ids",
+)
+
+
+def _json_array(values: tuple) -> str:
+    return json.dumps(values, ensure_ascii=False, separators=(",", ":"))
+
+
+def _record(alert: Alert) -> tuple:
+    if not isinstance(alert, Alert):
+        raise TypeError("alert must be an Alert instance")
+    data = alert.to_dict()
+    return (
+        data["alert_id"],
+        data["schema_version"],
+        data["first_seen"],
+        data["last_seen"],
+        data["count"],
+        data["sid"],
+        data["rev"],
+        data["msg"],
+        data["severity"],
+        data["src_ip"],
+        data["dst_ip"],
+        data["protocol"],
+        data["application_protocol"],
+        data["priority"],
+        data["classtype"],
+        _json_array(alert.src_ports),
+        _json_array(alert.dst_ports),
+        _json_array(alert.flow_ids),
+        _json_array(alert.packet_ids),
+    )
+
+
+def _timestamp(value: str, field: str) -> datetime:
+    try:
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if result.utcoffset() is None:
+            raise ValueError
+        return result.astimezone(timezone.utc)
+    except (AttributeError, TypeError, ValueError, OverflowError) as error:
+        raise AlertRepositoryError(f"Stored {field} is not a valid UTC timestamp") from error
+
+
+def _array(value: str, field: str, item_type: type) -> tuple:
+    try:
+        result = json.loads(value)
+    except (TypeError, json.JSONDecodeError) as error:
+        raise AlertRepositoryError(f"Stored {field} is not valid JSON") from error
+    if not isinstance(result, list) or any(type(item) is not item_type for item in result):
+        raise AlertRepositoryError(f"Stored {field} must be an array of {item_type.__name__}")
+    return tuple(result)
+
+
+def _alert(row: sqlite3.Row) -> Alert:
+    if row["schema_version"] != "1.0":
+        raise AlertRepositoryError(
+            f"Unsupported stored Alert schema_version {row['schema_version']!r}"
+        )
+    try:
+        severity = AlertSeverity(row["severity"])
+    except (TypeError, ValueError) as error:
+        raise AlertRepositoryError(
+            f"Stored severity {row['severity']!r} is invalid"
+        ) from error
+    return Alert(
+        alert_id=row["alert_id"],
+        first_seen=_timestamp(row["first_seen"], "first_seen"),
+        last_seen=_timestamp(row["last_seen"], "last_seen"),
+        count=row["count"],
+        sid=row["sid"],
+        rev=row["rev"],
+        msg=row["msg"],
+        severity=severity,
+        src_ip=row["src_ip"],
+        dst_ip=row["dst_ip"],
+        protocol=row["protocol"],
+        application_protocol=row["application_protocol"],
+        priority=row["priority"],
+        classtype=row["classtype"],
+        src_ports=_array(row["src_ports"], "src_ports", int),
+        dst_ports=_array(row["dst_ports"], "dst_ports", int),
+        flow_ids=_array(row["flow_ids"], "flow_ids", str),
+        packet_ids=_array(row["packet_ids"], "packet_ids", int),
+    )
+
+
+class SQLiteAlertRepository:
+    """One SQLite connection with autocommit and explicit atomic transactions."""
+
+    def __init__(self, path: str | Path) -> None:
+        if not isinstance(path, (str, Path)) or not str(path).strip():
+            raise ValueError("repository path must be non-empty text")
+        self.path = Path(path)
+        self._connection: sqlite3.Connection | None = None
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            connection = sqlite3.connect(self.path, isolation_level=None)
+            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA foreign_keys = ON")
+            connection.execute("PRAGMA journal_mode = WAL")
+            connection.execute("PRAGMA synchronous = FULL")
+            connection.executescript(SCHEMA)
+            connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+            self._connection = connection
+        except (OSError, sqlite3.Error) as error:
+            if "connection" in locals():
+                connection.close()
+            raise AlertRepositoryError(
+                f"Cannot open alert repository '{self.path}': {error}"
+            ) from error
+
+    def _open(self) -> sqlite3.Connection:
+        if self._connection is None:
+            raise AlertRepositoryError("Alert repository is closed")
+        return self._connection
+
+    def _execute(
+        self, operation: str, sql: str, parameters: Sequence = ()
+    ) -> sqlite3.Cursor:
+        try:
+            return self._open().execute(sql, parameters)
+        except sqlite3.Error as error:
+            raise AlertRepositoryError(f"Cannot {operation}: {error}") from error
+
+    def create(self, alert: Alert) -> None:
+        placeholders = ", ".join("?" for _ in COLUMNS)
+        self._execute(
+            "create alert",
+            f"INSERT INTO alerts ({', '.join(COLUMNS)}) VALUES ({placeholders})",
+            _record(alert),
+        )
+
+    def get(self, alert_id: str) -> Alert | None:
+        row = self._execute(
+            "read alert",
+            f"SELECT {', '.join(COLUMNS)} FROM alerts WHERE alert_id = ?",
+            (alert_id,),
+        ).fetchone()
+        return None if row is None else _alert(row)
+
+    def update(self, alert: Alert) -> bool:
+        record = _record(alert)
+        assignments = ", ".join(f"{name} = ?" for name in COLUMNS[1:])
+        cursor = self._execute(
+            "update alert",
+            f"UPDATE alerts SET {assignments} WHERE alert_id = ?",
+            record[1:] + (record[0],),
+        )
+        return cursor.rowcount == 1
+
+    def delete(self, alert_id: str) -> bool:
+        cursor = self._execute(
+            "delete alert", "DELETE FROM alerts WHERE alert_id = ?", (alert_id,)
+        )
+        return cursor.rowcount == 1
+
+    def list_all(self) -> tuple[Alert, ...]:
+        rows = self._execute(
+            "list alerts",
+            f"SELECT {', '.join(COLUMNS)} FROM alerts "
+            "ORDER BY first_seen ASC, alert_id ASC",
+        ).fetchall()
+        return tuple(_alert(row) for row in rows)
+
+    def count(self) -> int:
+        row = self._execute("count alerts", "SELECT COUNT(*) AS total FROM alerts").fetchone()
+        return row["total"]
+
+    @contextmanager
+    def transaction(self) -> Iterator["SQLiteAlertRepository"]:
+        """Commit all enclosed operations, or roll all of them back on failure."""
+        connection = self._open()
+        if connection.in_transaction:
+            raise AlertRepositoryError("Nested alert repository transactions are not supported")
+        try:
+            connection.execute("BEGIN IMMEDIATE")
+        except sqlite3.Error as error:
+            raise AlertRepositoryError(
+                f"Cannot begin alert repository transaction: {error}"
+            ) from error
+        try:
+            yield self
+        except BaseException:
+            if connection.in_transaction:
+                connection.execute("ROLLBACK")
+            raise
+        try:
+            connection.execute("COMMIT")
+        except sqlite3.Error as error:
+            if connection.in_transaction:
+                connection.execute("ROLLBACK")
+            raise AlertRepositoryError(
+                f"Cannot commit alert repository transaction: {error}"
+            ) from error
+
+    def close(self) -> None:
+        if self._connection is not None:
+            self._connection.close()
+            self._connection = None
+
+    def __enter__(self) -> "SQLiteAlertRepository":
+        self._open()
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        self.close()

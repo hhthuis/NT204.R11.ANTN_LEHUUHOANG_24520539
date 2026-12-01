@@ -1,0 +1,21 @@
+BT4 Phase 2 Task 06: durable SQLite Alert Repository — 2026-12-01
+
+Command: <repo>/venv/bin/python -m pytest tests/bt4/test_repository.py -v
+Collected: 15 items
+
+Coverage:
+- complete Alert create/get round trip with UTC timestamps
+- close and reopen persistence
+- update, delete, count and deterministic list order
+- duplicate alert ID protection
+- transaction commit
+- rollback on caller and SQLite errors
+- nested transaction rejection
+- database constraint, closed repository and path errors
+
+15 passed (latest repeat: 0.82s)
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+1503 passed in 7.44s
+Exit code: 0
