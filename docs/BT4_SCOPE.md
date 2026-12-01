@@ -486,3 +486,51 @@ không thể chèn thêm dòng giả.
 
 TC14 sinh hai file từ một report thực, so sánh chính xác với expected JSON/text
 và kiểm tra tính nhất quán của các số liệu bắt buộc.
+
+## 23. Tích hợp pipeline và CLI
+
+Task 16 nối Bài 4 sau Core Engine mà không đổi trách nhiệm của các module trước:
+
+```text
+ProcessedEvent + Flow snapshot
+            |
+            v
+Core Engine -> DetectionEvent JSONL
+            |
+            v
+AlertManager -> SQLite current state
+            |
+            `-> Alert created/updated JSONL (+ console tùy chọn)
+```
+
+`EngineRuntime.handle()` vẫn chịu trách nhiệm evaluation và ghi DetectionEvent,
+đồng thời trả tuple detections. `ProcessingPipeline` chuyển từng detection đó
+cho `AlertManager`; Core Engine không import hay biết thuật toán Alert. Kết quả
+Alert chỉ được xuất sau khi manager đã xử lý storage. Event filtered/rejected
+không tạo dòng Alert, nhưng được giữ trong summary.
+
+CLI có thêm hai mode:
+
+```bash
+python main.py --mode alert --pcap input.pcap \
+  --rules rules/local.rules --alert-config config/alerts.toml \
+  --output output/events.jsonl --flows-output output/flows.jsonl \
+  --detections-output output/detections.jsonl \
+  --alerts-output output/alerts.jsonl --alerts-console
+
+python main.py --mode report --alert-config config/alerts.toml \
+  --report-from 2026-12-01T00:00:00Z \
+  --report-to 2026-12-02T00:00:00Z \
+  --report-json output/security-report.json \
+  --report-text output/security-report.txt
+```
+
+Report mode không cần PCAP/interface và không chạy parser/engine. Nó yêu cầu
+repository đã tồn tại để tránh âm thầm tạo database rỗng. Query CLI hỗ trợ lặp
+`--report-severity`, `--report-sid` và lọc source/destination IP. Timestamp phải
+có timezone.
+
+Mọi input/config/output/database path được kiểm tra alias, symlink/hardlink và
+directory trước khi truncate output. Flags Alert/Report bị từ chối ở mode sai.
+Kiểm thử hồi quy so sánh byte event, flow và detection giữa detect/alert mode;
+bật Bài 4 không thay đổi output của Bài 2–3.

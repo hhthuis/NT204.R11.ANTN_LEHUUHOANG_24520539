@@ -3,10 +3,15 @@
 Optional Lab 3 engine: runs right after tracking each packet, so detections
 use that packet's flow snapshot. Without an engine the Lab 2 behaviour and
 outputs are unchanged.
+
+Optional Lab 4 Alert Manager consumes only DetectionEvent objects returned by
+the engine.  It does not change Lab 2 event/flow or Lab 3 detection output.
 """
 
 from datetime import datetime
 
+from ids.alerts.manager import AlertManager
+from ids.alerts.output import AlertOutputWriter
 from ids.config import ProcessingConfig
 from ids.decoders.decoder import decode_event
 from ids.engine.runtime import EngineRuntime
@@ -19,9 +24,25 @@ from ids.processing_models import ProcessingAction, ProcessedEvent
 
 
 class ProcessingPipeline:
-    def __init__(self, config: ProcessingConfig, events: JsonlWriter, flows: JsonlWriter,
-                 engine: EngineRuntime | None = None):
-        self.config, self.events, self.flows, self.engine = config, events, flows, engine
+    def __init__(
+        self,
+        config: ProcessingConfig,
+        events: JsonlWriter,
+        flows: JsonlWriter,
+        engine: EngineRuntime | None = None,
+        alert_manager: AlertManager | None = None,
+        alert_output: AlertOutputWriter | None = None,
+    ):
+        if alert_manager is not None and engine is None:
+            raise ValueError("Alert Manager requires the Core Engine")
+        if alert_output is not None and alert_manager is None:
+            raise ValueError("Alert output requires an Alert Manager")
+        self.config = config
+        self.events = events
+        self.flows = flows
+        self.engine = engine
+        self.alert_manager = alert_manager
+        self.alert_output = alert_output
         self.tracker = FlowTracker(config.tracker)
         self.packet_count = self.flow_count = 0
 
@@ -52,7 +73,12 @@ class ProcessingPipeline:
         if self.engine is not None:
             # Adapter contract: right after this packet's track(), before the next one,
             # so the flow snapshot belongs to this packet and never to a later state.
-            self.engine.handle(saved, self.tracker)
+            detections = self.engine.handle(saved, self.tracker)
+            if self.alert_manager is not None:
+                for detection in detections:
+                    result = self.alert_manager.handle(detection)
+                    if self.alert_output is not None:
+                        self.alert_output.write(result)
         self.events.write(saved)
         self.packet_count += 1
         self.write_pending()
