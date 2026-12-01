@@ -1,0 +1,23 @@
+Task 17 — final verification
+Date: 2026-12-01 (Asia/Bangkok)
+
+1. Submission evidence and documentation audit
+Command: ./venv/bin/python -m pytest tests/bt4/test_task17_submission_audit.py -v
+Result: 4 passed in 0.05s
+
+2. End-to-end Alert/Report, persistence/restart and configuration checks
+Command: ./venv/bin/python -m pytest tests/bt4/test_alert_report_cli.py tests/bt4/test_tc09_persistence.py tests/bt4/test_config.py -q
+Result: 55 passed in 1.02s
+
+3. Complete Lab 4 suite
+Command: ./venv/bin/python -m pytest tests/bt4 -q
+Result: 279 passed in 11.78s
+
+4. Full Lab 1–4 regression suite
+Command: ./venv/bin/python -m pytest -q
+Result: 1655 passed in 21.76s
+
+Formal Lab 4 cases: TC01-TC14 = 14/14 PASS
+Required artifact directories: TC01-TC14 = 14/14 present
+Task documentation directories: task01-task17 = 17/17 present
+Final status: PASS

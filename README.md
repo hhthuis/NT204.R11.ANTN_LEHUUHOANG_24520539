@@ -1,4 +1,4 @@
-# Packet Capture, Parser, Decoder, Preprocessor & Flow Tracker for IDS
+# Hệ thống IDS: Packet Parser, Flow Tracker, Core Engine, Alert & Report
 
 Module bắt packet trực tiếp từ network interface hoặc đọc packet từ file PCAP,
 phân tích IPv4, TCP, UDP, HTTP/1.x, DNS và SMTP, sau đó chuyển mỗi packet thành
@@ -9,12 +9,23 @@ Bài tập 2 bổ sung Decoder → Preprocessor → Flow Tracker, cấu hình TO
 ProcessedEvent và flow summary JSONL. CLI `--mode processed` chạy pipeline này
 cho PCAP hoặc interface; mode mặc định `parser` chạy bài 1.
 
+Bài tập 3 bổ sung Core Engine đọc Snort rule và sinh `DetectionEvent`. Bài tập 4
+chuyển các detection thành Alert có severity, filtering, aggregation và lưu bền
+vững trong SQLite; Report Module truy vấn repository để sinh báo cáo text và
+JSON. CLI `--mode alert` chạy xuyên suốt Bài 1–4, còn `--mode report` chỉ đọc
+repository và không cần PCAP.
+
 **Bài 1–2:** Task 01–17 bài 2 đã triển khai; bài 1 đạt 12/12 case bắt buộc,
 bài 2 đạt T01–T14 (14/14). Suite tại mốc hoàn thành bài 2 **838 passed**. Task 17 có 13 lần chạy
 CLI PCAP với 93 events/21 summaries; live được kiểm thử mô phỏng, chưa có
 bằng chứng capture thật trong task này. Xem [kết quả Task 17](TEST/lab02/task17/README.md).
 Các mục theo task bên dưới ghi kết quả tại thời điểm hoàn thành từng task;
 những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi đó.
+
+**Bài 3–4:** Core Engine đạt 14/14 test case bắt buộc; Alert & Report đạt
+TC01–TC14 (14/14). Sau Task 17, toàn bộ project đạt **1655 passed**, riêng suite
+Bài 4 đạt **279 passed**. Xem [bảng đối chiếu Bài 4](TEST/BT3/BT4/task17/BT4_REQUIREMENTS_AUDIT.md)
+và [log tổng kiểm thử](TEST/BT3/BT4/task17/README.md).
 
 ### Khai báo sử dụng công cụ AI — Bài 3
 
@@ -50,6 +61,16 @@ những ghi chú “chưa nối CLI” trong task cũ mô tả trạng thái khi
 
 Nhóm đã chốt các quyết định thiết kế và kiểm tra kết quả trước khi commit. Bảng
 này được cập nhật khi các task sau có sử dụng AI.
+
+### Khai báo sử dụng công cụ AI — Bài 4
+
+| Công cụ | Mục đích | Phần liên quan |
+|---|---|---|
+| OpenAI Codex | Hỗ trợ phân tích yêu cầu PDF, thiết kế hợp đồng dữ liệu, triển khai/review mã, viết kiểm thử và tài liệu; người thực hiện chạy kiểm thử, kiểm tra kết quả và chịu trách nhiệm giải thích mã nguồn | `ids/alerts/`, `ids/reports/`, phần tích hợp trong `ids/processing_pipeline.py` và `ids/cli.py`, `config/alerts.toml`, `tests/bt4/`, `TEST/BT3/BT4/`, `docs/BT4_SCOPE.md` và các mục Bài 4 trong README |
+
+Không dùng AI để thay thế việc chạy test hoặc tạo kết quả mong đợi tại runtime;
+các expected artifact được lưu riêng và được so sánh với output thực tế. Dữ liệu
+SID, IP và kết quả report không bị hard-code trong mã chương trình.
 
 ### Bài 3 — Giai đoạn 1, Task 01: Model và phạm vi
 
@@ -366,7 +387,41 @@ này được cập nhật khi các task sau có sử dụng AI.
   xuống adapter và content matcher.
 - Kết quả: **19 passed**; toàn bộ suite **1376 passed**; log các lần chạy CLI thật.
   [Log Task 16](TEST/BT3/task16/README.md), [chi tiết](docs/BT3_SCOPE.md#22-task-16--cli-và-cấu-hình).
-- Bước tiếp theo: Task 17 — kiểm thử tổng thể và tài liệu.
+- Bài 3 đã hoàn thành **14/14** test case bắt buộc.
+
+### Bài 4 — Alert và Report
+
+Luồng Bài 4 bắt đầu từ `DetectionEvent`, không chạy lại rule matching:
+
+```text
+DetectionEvent
+  → validate/normalize
+  → priority-to-severity
+  → severity/SID filter
+  → fixed-window aggregation
+  → SQLite Alert Repository
+  ├→ Alert change log JSONL/console
+  └→ query → statistics → SecurityReport → text + JSON
+```
+
+- Alert Manager kiểm tra dữ liệu, chuẩn hóa timestamp/IP/protocol, ánh xạ severity
+  tập trung từ TOML và trả trạng thái `created`, `aggregated`, `filtered` hoặc
+  `rejected` cùng mã lý do rõ ràng.
+- Detection lặp được gom theo `SID + revision + src/dst IP + severity +
+  transport/application protocol` trong cửa sổ UTC cấu hình được. Alert giữ
+  `first_seen`, `last_seen`, `count` và toàn bộ port/flow/packet đã quan sát.
+- SQLite là nguồn trạng thái bền vững. Repository hỗ trợ time range, severity,
+  SID, source IP và destination IP; các điều kiện kết hợp bằng AND.
+- Report phân biệt số nhóm Alert (`total_alerts`) với số detection sau gom
+  (`total_count`), thống kê severity, SID/classtype, Top-N IP, protocol và bucket
+  một giờ; cùng một model được render sang text và JSON.
+- `config/alerts.toml` chứa severity mapping/minimum, suppressed SID,
+  aggregation enabled/window, storage type/path và report Top-N.
+- `--mode alert` chạy xuyên suốt Parser → Decoder/Preprocessor/Flow → Core Engine
+  → Alert. `--mode report` chỉ đọc SQLite, không cần PCAP và không gọi Engine.
+- Đã hoàn thành **TC01–TC14 (14/14)**, mỗi case có input, expected, actual, log và
+  README riêng tại [`TEST/BT3/BT4/`](TEST/BT3/BT4/). Thiết kế chi tiết nằm trong
+  [`docs/BT4_SCOPE.md`](docs/BT4_SCOPE.md).
 
 ## Trạng thái hiện tại
 
@@ -1144,6 +1199,50 @@ Rules: 7 loaded, 7 active, 0 invalid, 0 unsupported, 0 disabled, 0 duplicate SID
 Detection: 9 detections; 12 events evaluated, 0 rejected by the adapter; 41 candidate checks, 9 matches, 0 skipped. Detections: output/detections.jsonl
 ```
 
+### Quản lý cảnh báo (bài 4, `--mode alert`)
+
+Alert mode dùng toàn bộ output trung gian của Bài 1–3 và chuyển mỗi
+`DetectionEvent` qua Alert Manager:
+
+```bash
+./venv/bin/python main.py --mode alert \
+  --pcap TEST/BT3/TC08/input.pcap \
+  --rules TEST/BT3/TC13/input.rules \
+  --alert-config config/alerts.toml \
+  --output output/events.jsonl \
+  --flows-output output/flows.jsonl \
+  --detections-output output/detections.jsonl \
+  --alerts-output output/alerts.jsonl \
+  --alerts-console
+```
+
+`--alerts-output` là change log: một `alert_id` có thể có dòng `created` rồi
+nhiều dòng `updated`. Report không cộng các dòng này mà đọc current state trong
+SQLite tại `storage.path` của `config/alerts.toml`, tránh đếm lặp các bản cũ.
+Các event bị filter/reject vẫn xuất hiện trong summary nhưng không tạo dòng
+Alert thông thường.
+
+### Sinh báo cáo bảo mật (bài 4, `--mode report`)
+
+Report mode chạy độc lập sau khi repository đã có dữ liệu:
+
+```bash
+./venv/bin/python main.py --mode report \
+  --alert-config config/alerts.toml \
+  --report-from 2026-12-01T00:00:00Z \
+  --report-to 2026-12-02T00:00:00Z \
+  --report-severity HIGH \
+  --report-sid 100001 \
+  --report-json output/security-report.json \
+  --report-text output/security-report.txt
+```
+
+Khoảng thời gian là nửa mở `[from, to)` và chọn theo `Alert.first_seen`. Có thể
+lặp `--report-severity`/`--report-sid`, đồng thời lọc thêm
+`--report-src-ip`/`--report-dst-ip`. Bỏ các filter để báo cáo toàn bộ alert trong
+period. Timestamp phải có timezone; repository phải tồn tại; report rỗng vẫn là
+một text/JSON hợp lệ với số đếm bằng 0.
+
 ## Pipeline xử lý
 
 ```text
@@ -1163,13 +1262,25 @@ Application protocol detector
     ├── SMTP parser
     └── UNKNOWN
     ↓
-PacketEvent
-    ↓
-JSONL writer
+PacketEvent → Decoder/Preprocessor → Flow Tracker → ProcessedEvent/Flow JSONL
+                                              ↓
+                                        Core Engine
+                                              ↓
+                                      DetectionEvent JSONL
+                                              ↓
+                                         Alert Manager
+                                 ┌────────────┴─────────────┐
+                                 ↓                          ↓
+                         SQLite repository          Alert change log
+                                 ↓                  JSONL/console
+                        Report Generator
+                                 ↓
+                         Text + JSON report
 ```
 
-Hai nguồn cùng gọi `parse_packet()` nên không có parser riêng cho live traffic và
-PCAP.
+Hai nguồn cùng gọi `parse_packet()` nên không có parser riêng cho live traffic
+và PCAP. Core Engine chỉ phát detection; Alert Module quản lý cảnh báo; Report
+Module chỉ đọc repository đã lưu.
 
 ## Cấu trúc project
 
@@ -1179,6 +1290,7 @@ ids/
 ├── cli.py                     CLI và điều phối PCAP/live capture
 ├── models.py                  Cấu trúc PacketEvent
 ├── pipeline.py                Pipeline parse packet
+├── processing_pipeline.py     Decoder/Preprocessor/Flow/Engine/Alert orchestration
 ├── capture/
 │   ├── pcap.py                Đọc file PCAP
 │   └── live.py                Bắt packet từ network interface
@@ -1191,6 +1303,9 @@ ids/
 │       ├── dns.py             DNS query/response parser
 │       ├── smtp.py            SMTP command/response/MIME adapter
 │       └── mime.py            Header và raw body của MIME entity
+├── engine/                    Rule loader/parser/matcher và DetectionEvent
+├── alerts/                    Validation, severity, filter, aggregation, SQLite/output
+├── reports/                   Query statistics, report model và text/JSON output
 └── output/
     └── jsonl.py               JSON Lines writer
 tests/                         Kiểm thử tự động và script sinh PCAP
@@ -1239,8 +1354,20 @@ Mỗi dòng trong output là một JSON object. Ví dụ rút gọn:
 Chạy toàn bộ test:
 
 ```bash
-python -m pytest -v
+./venv/bin/python -m pytest -q
 ```
+
+Chạy riêng Bài 4 và kiểm tra hồ sơ nộp:
+
+```bash
+./venv/bin/python -m pytest tests/bt4 -q
+./venv/bin/python -m pytest tests/bt4/test_task17_submission_audit.py -v
+```
+
+Bằng chứng chính thức của Bài 4 nằm trong
+[`TEST/BT3/BT4/TC01` … `TC14`](TEST/BT3/BT4/). Mỗi thư mục có mô tả case,
+input, expected, actual và log; [`task17`](TEST/BT3/BT4/task17/README.md) chứa
+bảng đối chiếu yêu cầu PDF và kết quả hồi quy cuối.
 
 Chạy từng test case transport:
 
@@ -1430,15 +1557,19 @@ Tiến độ test case bắt buộc: 12/12, đạt 100%.
   `ids/parsers/transport.py`, `ids/parsers/application/detector.py`,
   `ids/parsers/application/http.py`, `ids/parsers/application/dns.py`,
   `ids/parsers/application/smtp.py`, `ids/pipeline.py`, `ids/cli.py`,
-  `main.py`, các file trong `tests/` và tài liệu trong `TEST/`.
+  `ids/alerts/`, `ids/reports/`, `config/alerts.toml`,
+  `ids/processing_pipeline.py`, `main.py`, các file trong `tests/` và tài liệu
+  trong `TEST/`, gồm toàn bộ mã/kiểm thử/tài liệu Bài 4 được khai báo cụ thể ở
+  bảng “Khai báo sử dụng công cụ AI — Bài 4”.
 - Người thực hiện có trách nhiệm kiểm tra, chạy thử và hiểu mã nguồn trước khi
   nộp bài.
 
 ## Kế hoạch tiếp theo
 
-1. Bài 3 Task 03: Rule Loader đọc file .rules, bỏ dòng trống/comment, giữ source
-   location và hỗ trợ bật/tắt rule/file theo kế hoạch.
-2. Kiểm thử traffic thực tế trên interface của máy, lưu events/flows và log
+1. Kiểm thử traffic thực tế trên interface của máy, lưu events/flows/detections/
+   alerts và log
    thao tác để bổ sung bằng chứng ngoài các PCAP tổng hợp và live mock tests.
-3. Nghiên cứu TCP stream reassembly cho message qua nhiều segment; đây là
+2. Nghiên cứu TCP stream reassembly cho message qua nhiều segment; đây là
    hướng mở rộng từ giới hạn parser hiện tại.
+3. Nếu mở rộng ngoài phạm vi bài tập: thêm retention/rotation cho Alert SQLite,
+   export SIEM hoặc dashboard. Các mục này không phải yêu cầu Bài 4.
