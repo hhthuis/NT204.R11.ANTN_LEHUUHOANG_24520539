@@ -1,0 +1,30 @@
+[
+  {
+    "timestamp": "2026-12-01T17:00:05+07:00",
+    "sid": 101001,
+    "rev": 2,
+    "msg": "  TC01 HTTP attack  ",
+    "src": {"ip": "192.0.2.1", "port": 51001},
+    "dst": {"ip": "198.51.100.10", "port": 80},
+    "protocol": "TCP",
+    "application_protocol": "http",
+    "priority": 1,
+    "classtype": "web-application-attack",
+    "flow_id": "flow-a",
+    "packet_id": 1
+  },
+  {
+    "timestamp": "2026-12-01T17:00:10+07:00",
+    "sid": 101002,
+    "rev": 1,
+    "msg": "TC01 DNS attack",
+    "src": {"ip": "192.0.2.2", "port": 53000},
+    "dst": {"ip": "198.51.100.53", "port": 53},
+    "protocol": "UDP",
+    "application_protocol": "dns",
+    "priority": 1,
+    "classtype": "attempted-recon",
+    "flow_id": "flow-b",
+    "packet_id": 2
+  }
+]
