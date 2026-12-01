@@ -1,0 +1,73 @@
+{
+  "query": {
+    "from_time": "2026-12-01T10:30:00+07:00",
+    "to_time": "2026-12-01T13:30:00+07:00"
+  },
+  "generated_at": "2026-12-01T14:00:00+07:00",
+  "top_n": 3,
+  "alerts": [
+    {
+      "alert_id": "tc13-before",
+      "first_seen": "2026-12-01T10:29:59+07:00",
+      "count": 100,
+      "sid": 130001,
+      "protocol": "UDP",
+      "application_protocol": "DNS",
+      "description": "Excluded because it is before from_time"
+    },
+    {
+      "alert_id": "tc13-http-a",
+      "first_seen": "2026-12-01T10:35:00+07:00",
+      "count": 2,
+      "sid": 130002,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "description": "First HTTP group in UTC hour 03"
+    },
+    {
+      "alert_id": "tc13-http-b",
+      "first_seen": "2026-12-01T10:50:00+07:00",
+      "count": 3,
+      "sid": 130003,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "description": "Second HTTP group in UTC hour 03"
+    },
+    {
+      "alert_id": "tc13-dns-a",
+      "first_seen": "2026-12-01T11:00:00+07:00",
+      "count": 4,
+      "sid": 130004,
+      "protocol": "UDP",
+      "application_protocol": "DNS",
+      "description": "DNS group exactly at UTC hour 04 boundary"
+    },
+    {
+      "alert_id": "tc13-smtp",
+      "first_seen": "2026-12-01T11:45:00+07:00",
+      "count": 5,
+      "sid": 130005,
+      "protocol": "TCP",
+      "application_protocol": "SMTP",
+      "description": "SMTP group in UTC hour 04"
+    },
+    {
+      "alert_id": "tc13-dns-b",
+      "first_seen": "2026-12-01T13:00:00+07:00",
+      "count": 6,
+      "sid": 130006,
+      "protocol": "UDP",
+      "application_protocol": "DNS",
+      "description": "DNS group in UTC hour 06 after an empty hour"
+    },
+    {
+      "alert_id": "tc13-at-end",
+      "first_seen": "2026-12-01T13:30:00+07:00",
+      "count": 100,
+      "sid": 130007,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "description": "Excluded because to_time is exclusive"
+    }
+  ]
+}

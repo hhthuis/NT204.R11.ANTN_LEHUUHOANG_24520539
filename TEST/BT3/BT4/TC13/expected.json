@@ -1,0 +1,31 @@
+{
+  "transport_protocols": [
+    {"key": "TCP", "alert_count": 3, "event_count": 10},
+    {"key": "UDP", "alert_count": 2, "event_count": 10}
+  ],
+  "application_protocols": [
+    {"key": "DNS", "alert_count": 2, "event_count": 10},
+    {"key": "HTTP", "alert_count": 2, "event_count": 5},
+    {"key": "SMTP", "alert_count": 1, "event_count": 5}
+  ],
+  "time_buckets": [
+    {
+      "start": "2026-12-01T03:00:00.000000Z",
+      "end": "2026-12-01T04:00:00.000000Z",
+      "alert_count": 2,
+      "event_count": 5
+    },
+    {
+      "start": "2026-12-01T04:00:00.000000Z",
+      "end": "2026-12-01T05:00:00.000000Z",
+      "alert_count": 2,
+      "event_count": 9
+    },
+    {
+      "start": "2026-12-01T06:00:00.000000Z",
+      "end": "2026-12-01T07:00:00.000000Z",
+      "alert_count": 1,
+      "event_count": 6
+    }
+  ]
+}

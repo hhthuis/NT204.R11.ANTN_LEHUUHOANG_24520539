@@ -1,0 +1,14 @@
+BT4 TC13 — protocol and hourly statistics — 2026-12-01
+
+$ ./venv/bin/python -m tests.bt4.reproduce_tc13
+TC13 PASS: transport/application distributions and fixed UTC hourly buckets match expected.json
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt4/test_tc13_protocol_time_statistics.py -v
+tests/bt4/test_tc13_protocol_time_statistics.py::test_tc13_protocol_and_time_statistics_match_fixture PASSED
+1 passed in 0.14s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1630 passed in 18.52s
+exit_code=0
