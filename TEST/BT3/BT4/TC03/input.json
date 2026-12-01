@@ -1,0 +1,30 @@
+[
+  {
+    "timestamp": "2026-12-01T10:00:05+00:00",
+    "sid": null,
+    "rev": 1,
+    "msg": "",
+    "src": {"ip": "192.0.2.1", "port": 51001},
+    "dst": {"ip": "198.51.100.10", "port": 80},
+    "protocol": "TCP",
+    "application_protocol": "HTTP",
+    "priority": 1,
+    "classtype": null,
+    "flow_id": null,
+    "packet_id": 1
+  },
+  {
+    "timestamp": "2026-12-01T10:00:10+00:00",
+    "sid": 103001,
+    "rev": 1,
+    "msg": "TC03 valid after malformed event",
+    "src": {"ip": "192.0.2.2", "port": 51002},
+    "dst": {"ip": "198.51.100.10", "port": 80},
+    "protocol": "TCP",
+    "application_protocol": "HTTP",
+    "priority": 1,
+    "classtype": null,
+    "flow_id": null,
+    "packet_id": 2
+  }
+]

@@ -1,0 +1,16 @@
+BT4 TC03 — malformed event rejected with reasons; processing continues — 2026-12-01
+
+$ ./venv/bin/python -m tests.bt4.reproduce_tc03
+event=1 status=rejected   code=invalid_sid
+event=2 status=created    code=-
+TC03 PASS: repository_count=1, unique_ids=True
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt4/test_tc03_invalid_detection.py -v
+tests/bt4/test_tc03_invalid_detection.py::test_tc03_invalid_detection_is_rejected_with_reasons_and_processing_continues PASSED
+1 passed in 0.15s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1540 passed in 12.88s
+exit_code=0
