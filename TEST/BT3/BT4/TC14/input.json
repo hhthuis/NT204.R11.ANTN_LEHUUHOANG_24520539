@@ -1,0 +1,62 @@
+{
+  "query": {
+    "from_time": "2026-12-01T10:00:00+07:00",
+    "to_time": "2026-12-01T12:00:00+07:00"
+  },
+  "generated_at": "2026-12-01T13:00:00+07:00",
+  "top_n": 2,
+  "alerts": [
+    {
+      "alert_id": "tc14-critical-http",
+      "first_seen": "2026-12-01T10:05:00+07:00",
+      "count": 2,
+      "sid": 100,
+      "severity": "CRITICAL",
+      "src_ip": "10.0.0.1",
+      "dst_ip": "192.168.1.10",
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "classtype": "web",
+      "description": "Critical HTTP group"
+    },
+    {
+      "alert_id": "tc14-high-dns",
+      "first_seen": "2026-12-01T11:00:00+07:00",
+      "count": 3,
+      "sid": 200,
+      "severity": "HIGH",
+      "src_ip": "10.0.0.2",
+      "dst_ip": "192.168.1.10",
+      "protocol": "UDP",
+      "application_protocol": "DNS",
+      "classtype": "scan",
+      "description": "High DNS group"
+    },
+    {
+      "alert_id": "tc14-high-smtp",
+      "first_seen": "2026-12-01T11:30:00+07:00",
+      "count": 4,
+      "sid": 100,
+      "severity": "HIGH",
+      "src_ip": "10.0.0.1",
+      "dst_ip": "192.168.1.20",
+      "protocol": "TCP",
+      "application_protocol": "SMTP",
+      "classtype": null,
+      "description": "High unclassified SMTP group"
+    },
+    {
+      "alert_id": "tc14-at-end",
+      "first_seen": "2026-12-01T12:00:00+07:00",
+      "count": 100,
+      "sid": 999,
+      "severity": "LOW",
+      "src_ip": "10.0.0.99",
+      "dst_ip": "192.168.1.99",
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "classtype": "excluded",
+      "description": "Excluded because to_time is exclusive"
+    }
+  ]
+}

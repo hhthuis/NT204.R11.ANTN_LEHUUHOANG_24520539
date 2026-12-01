@@ -1,0 +1,14 @@
+BT4 TC14 — human-readable and JSON report output — 2026-12-01
+
+$ ./venv/bin/python -m tests.bt4.reproduce_tc14
+TC14 PASS: complete JSON and text reports are mutually consistent
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt4/test_tc14_report_output.py -v
+tests/bt4/test_tc14_report_output.py::test_tc14_json_and_text_reports_are_complete_and_consistent PASSED
+1 passed in 0.16s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1640 passed in 16.99s
+exit_code=0

@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-12-01T06:00:00.000000Z",
+  "from_time": "2026-12-01T03:00:00.000000Z",
+  "to_time": "2026-12-01T05:00:00.000000Z",
+  "top_n": 2,
+  "total_alerts": 3,
+  "total_count": 9,
+  "severity_distribution": [
+    {
+      "key": "CRITICAL",
+      "alert_count": 1,
+      "event_count": 2
+    },
+    {
+      "key": "HIGH",
+      "alert_count": 2,
+      "event_count": 7
+    }
+  ],
+  "sid_statistics": [
+    {
+      "key": "100",
+      "alert_count": 2,
+      "event_count": 6
+    },
+    {
+      "key": "200",
+      "alert_count": 1,
+      "event_count": 3
+    }
+  ],
+  "classtype_statistics": [
+    {
+      "key": "UNCLASSIFIED",
+      "alert_count": 1,
+      "event_count": 4
+    },
+    {
+      "key": "scan",
+      "alert_count": 1,
+      "event_count": 3
+    },
+    {
+      "key": "web",
+      "alert_count": 1,
+      "event_count": 2
+    }
+  ],
+  "top_sids": [
+    {
+      "key": "100",
+      "alert_count": 2,
+      "event_count": 6
+    },
+    {
+      "key": "200",
+      "alert_count": 1,
+      "event_count": 3
+    }
+  ],
+  "top_classtypes": [
+    {
+      "key": "UNCLASSIFIED",
+      "alert_count": 1,
+      "event_count": 4
+    },
+    {
+      "key": "scan",
+      "alert_count": 1,
+      "event_count": 3
+    }
+  ],
+  "top_sources": [
+    {
+      "key": "10.0.0.1",
+      "alert_count": 2,
+      "event_count": 6
+    },
+    {
+      "key": "10.0.0.2",
+      "alert_count": 1,
+      "event_count": 3
+    }
+  ],
+  "top_destinations": [
+    {
+      "key": "192.168.1.10",
+      "alert_count": 2,
+      "event_count": 5
+    },
+    {
+      "key": "192.168.1.20",
+      "alert_count": 1,
+      "event_count": 4
+    }
+  ],
+  "transport_protocols": [
+    {
+      "key": "TCP",
+      "alert_count": 2,
+      "event_count": 6
+    },
+    {
+      "key": "UDP",
+      "alert_count": 1,
+      "event_count": 3
+    }
+  ],
+  "application_protocols": [
+    {
+      "key": "DNS",
+      "alert_count": 1,
+      "event_count": 3
+    },
+    {
+      "key": "HTTP",
+      "alert_count": 1,
+      "event_count": 2
+    },
+    {
+      "key": "SMTP",
+      "alert_count": 1,
+      "event_count": 4
+    }
+  ],
+  "time_buckets": [
+    {
+      "start": "2026-12-01T03:00:00.000000Z",
+      "end": "2026-12-01T04:00:00.000000Z",
+      "alert_count": 1,
+      "event_count": 2
+    },
+    {
+      "start": "2026-12-01T04:00:00.000000Z",
+      "end": "2026-12-01T05:00:00.000000Z",
+      "alert_count": 2,
+      "event_count": 7
+    }
+  ],
+  "selection_policy": "first_seen_in_range",
+  "schema_version": "1.0"
+}

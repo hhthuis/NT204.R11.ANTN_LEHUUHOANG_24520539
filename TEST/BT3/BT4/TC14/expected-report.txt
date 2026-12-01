@@ -1,0 +1,52 @@
+IDS SECURITY REPORT
+Schema: 1.0
+Generated: 2026-12-01T06:00:00.000000Z
+Period: 2026-12-01T03:00:00.000000Z -> 2026-12-01T05:00:00.000000Z (end exclusive)
+Selection policy: first_seen_in_range
+Top-N: 2
+
+OVERVIEW
+Total alerts: 3
+Total count: 9
+
+SEVERITY
+- CRITICAL: alerts=1 events=2
+- HIGH: alerts=2 events=7
+
+SID STATISTICS
+- 100: alerts=2 events=6
+- 200: alerts=1 events=3
+
+CLASSTYPE STATISTICS
+- UNCLASSIFIED: alerts=1 events=4
+- scan: alerts=1 events=3
+- web: alerts=1 events=2
+
+TOP SIDS
+- 100: alerts=2 events=6
+- 200: alerts=1 events=3
+
+TOP CLASSTYPES
+- UNCLASSIFIED: alerts=1 events=4
+- scan: alerts=1 events=3
+
+TOP SOURCES
+- 10.0.0.1: alerts=2 events=6
+- 10.0.0.2: alerts=1 events=3
+
+TOP DESTINATIONS
+- 192.168.1.10: alerts=2 events=5
+- 192.168.1.20: alerts=1 events=4
+
+TRANSPORT PROTOCOLS
+- TCP: alerts=2 events=6
+- UDP: alerts=1 events=3
+
+APPLICATION PROTOCOLS
+- DNS: alerts=1 events=3
+- HTTP: alerts=1 events=2
+- SMTP: alerts=1 events=4
+
+TIME BUCKETS (UTC)
+- 2026-12-01T03:00:00.000000Z -> 2026-12-01T04:00:00.000000Z: alerts=1 events=2
+- 2026-12-01T04:00:00.000000Z -> 2026-12-01T05:00:00.000000Z: alerts=2 events=7
