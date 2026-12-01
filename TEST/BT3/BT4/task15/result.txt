@@ -1,0 +1,19 @@
+BT4 Phase 4 Task 15: text and JSON report output — 2026-12-01
+
+Coverage:
+- complete SecurityReport JSON round-trip
+- human-readable period, overview and all statistics sections
+- valid empty JSON/text report
+- control-character escaping in text keys
+- nested output directory creation and exact renderer/file equality
+- same path and hardlink collision rejection
+- public input/path validation
+- serialization and file-write error reporting
+
+$ ./venv/bin/python -m pytest tests/bt4/test_report_output.py -v
+9 passed in 0.08s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1639 passed in 17.77s
+exit_code=0

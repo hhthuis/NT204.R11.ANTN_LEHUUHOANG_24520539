@@ -464,3 +464,25 @@ first_seen, giống policy tổng quan; nó không khẳng định mọi detecti
 ra trong đúng giờ đó. `ReportGenerator` ghi transport/application distributions
 và time buckets vào `SecurityReport`. TC13 kiểm tra các bảng này bằng fixture
 độc lập.
+
+## 22. Text và JSON Report
+
+Task 15 thêm `ids/reports/output.py`. Cả hai renderer nhận cùng một
+`SecurityReport`; text cũng lấy dữ liệu qua `report.to_dict()` thay vì tự tính
+lại, nên không có thuật toán thống kê thứ hai dễ gây lệch số liệu.
+
+JSON là document UTF-8 đầy đủ, giữ schema, period, overview và mọi collection
+thống kê. Text có header, generated time, period end-exclusive, selection
+policy, Top-N, overview và các section severity, SID, classtype, Top-N, protocol
+và time bucket. Collection rỗng được hiển thị `(none)` thay vì làm renderer
+crash hoặc bỏ mất section.
+
+`write_report_files()` ghi một file `.json` machine-readable và một file `.txt`
+human-readable. Hai path phải khác nhau, kể cả hardlink đang tồn tại. Thư mục
+cha được tạo tự động, output dùng UTF-8 và được ghi đè cho mỗi lần sinh report.
+Lỗi serialize hoặc I/O trả `ReportOutputError`; sai kiểu public API vẫn là
+`TypeError`. Key thống kê được JSON-escape khi đưa vào text để control character
+không thể chèn thêm dòng giả.
+
+TC14 sinh hai file từ một report thực, so sánh chính xác với expected JSON/text
+và kiểm tra tính nhất quán của các số liệu bắt buộc.
