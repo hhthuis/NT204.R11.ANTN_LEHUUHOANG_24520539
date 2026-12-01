@@ -7,7 +7,7 @@ from ids.alerts.config import ReportConfig
 from ids.alerts.models import AlertQuery
 from ids.alerts.repository import SQLiteAlertRepository
 from ids.reports.models import SecurityReport
-from ids.reports.statistics import summarize_overview
+from ids.reports.statistics import summarize_groups, summarize_overview
 
 
 Clock = Callable[[], datetime]
@@ -68,6 +68,7 @@ class ReportGenerator:
         from_time = _utc(query.from_time, "from_time")
         to_time = _utc(query.to_time, "to_time")
         overview = summarize_overview(alerts)
+        groups = summarize_groups(alerts, self.config.top_n)
 
         return SecurityReport(
             generated_at=generated_at,
@@ -77,4 +78,10 @@ class ReportGenerator:
             total_alerts=overview.total_alerts,
             total_count=overview.total_count,
             severity_distribution=overview.severity_distribution,
+            sid_statistics=groups.sid_statistics,
+            classtype_statistics=groups.classtype_statistics,
+            top_sids=groups.top_sids,
+            top_classtypes=groups.top_classtypes,
+            top_sources=groups.top_sources,
+            top_destinations=groups.top_destinations,
         )

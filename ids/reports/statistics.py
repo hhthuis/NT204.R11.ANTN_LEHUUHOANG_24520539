@@ -3,6 +3,8 @@
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
+from ipaddress import ip_address
+from typing import Callable
 
 from ids.alerts.models import Alert, AlertSeverity, JsonModel
 from ids.reports.models import ReportStatistic
@@ -21,18 +23,28 @@ class OverviewStatistics(JsonModel):
     severity_distribution: tuple[ReportStatistic, ...] = ()
 
 
-def summarize_overview(alerts: Iterable[Alert]) -> OverviewStatistics:
-    """Count Alert groups and aggregated events by severity."""
+@dataclass(frozen=True, slots=True)
+class GroupStatistics(JsonModel):
+    """Full SID/classtype tables and ranked Top-N dimensions."""
+
+    sid_statistics: tuple[ReportStatistic, ...] = ()
+    classtype_statistics: tuple[ReportStatistic, ...] = ()
+    top_sids: tuple[ReportStatistic, ...] = ()
+    top_classtypes: tuple[ReportStatistic, ...] = ()
+    top_sources: tuple[ReportStatistic, ...] = ()
+    top_destinations: tuple[ReportStatistic, ...] = ()
+
+
+UNCLASSIFIED_KEY = "UNCLASSIFIED"
+
+
+def _alert_items(alerts: Iterable[Alert]) -> tuple[Alert, ...]:
     if isinstance(alerts, (str, bytes, bytearray)):
         raise TypeError("alerts must be an iterable of Alert instances")
     try:
         items = tuple(alerts)
     except TypeError as error:
         raise TypeError("alerts must be an iterable of Alert instances") from error
-
-    alert_counts: Counter[AlertSeverity] = Counter()
-    event_counts: Counter[AlertSeverity] = Counter()
-    total_count = 0
     for index, alert in enumerate(items):
         if not isinstance(alert, Alert):
             raise TypeError(f"alerts[{index}] must be an Alert instance")
@@ -40,6 +52,17 @@ def summarize_overview(alerts: Iterable[Alert]) -> OverviewStatistics:
             raise ReportStatisticsError(
                 f"alerts[{index}].count must be a positive integer"
             )
+    return items
+
+
+def summarize_overview(alerts: Iterable[Alert]) -> OverviewStatistics:
+    """Count Alert groups and aggregated events by severity."""
+    items = _alert_items(alerts)
+
+    alert_counts: Counter[AlertSeverity] = Counter()
+    event_counts: Counter[AlertSeverity] = Counter()
+    total_count = 0
+    for index, alert in enumerate(items):
         if not isinstance(alert.severity, AlertSeverity):
             raise ReportStatisticsError(
                 f"alerts[{index}].severity must be an AlertSeverity value"
@@ -61,4 +84,94 @@ def summarize_overview(alerts: Iterable[Alert]) -> OverviewStatistics:
         total_alerts=len(items),
         total_count=total_count,
         severity_distribution=distribution,
+    )
+
+
+KeyOrder = Callable[[str], object]
+
+
+def _statistics(
+    keys: Iterable[tuple[str, int]],
+    key_order: KeyOrder,
+) -> tuple[ReportStatistic, ...]:
+    alert_counts: Counter[str] = Counter()
+    event_counts: Counter[str] = Counter()
+    for key, count in keys:
+        alert_counts[key] += 1
+        event_counts[key] += count
+    return tuple(
+        ReportStatistic(key, alert_counts[key], event_counts[key])
+        for key in sorted(alert_counts, key=key_order)
+    )
+
+
+def _top(
+    statistics: tuple[ReportStatistic, ...],
+    top_n: int,
+    key_order: KeyOrder,
+) -> tuple[ReportStatistic, ...]:
+    return tuple(
+        sorted(
+            statistics,
+            key=lambda item: (-item.alert_count, key_order(item.key)),
+        )[:top_n]
+    )
+
+
+def _ip(value: str, field: str, index: int) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ReportStatisticsError(f"alerts[{index}].{field} must be a valid IP")
+    try:
+        return str(ip_address(value.strip()))
+    except ValueError as error:
+        raise ReportStatisticsError(
+            f"alerts[{index}].{field} must be a valid IP"
+        ) from error
+
+
+def _ip_order(value: str) -> tuple[int, int]:
+    address = ip_address(value)
+    return address.version, int(address)
+
+
+def summarize_groups(alerts: Iterable[Alert], top_n: int) -> GroupStatistics:
+    """Group SID/classtype/IP values and rank by group count then key."""
+    if type(top_n) is not int or top_n <= 0:
+        raise ReportStatisticsError("top_n must be a positive integer")
+    items = _alert_items(alerts)
+
+    sid_keys: list[tuple[str, int]] = []
+    classtype_keys: list[tuple[str, int]] = []
+    source_keys: list[tuple[str, int]] = []
+    destination_keys: list[tuple[str, int]] = []
+    for index, alert in enumerate(items):
+        if type(alert.sid) is not int or alert.sid <= 0:
+            raise ReportStatisticsError(
+                f"alerts[{index}].sid must be a positive integer"
+            )
+        if alert.classtype is None:
+            classtype = UNCLASSIFIED_KEY
+        elif not isinstance(alert.classtype, str) or not alert.classtype.strip():
+            raise ReportStatisticsError(
+                f"alerts[{index}].classtype must be non-empty text or null"
+            )
+        else:
+            classtype = alert.classtype.strip()
+
+        sid_keys.append((str(alert.sid), alert.count))
+        classtype_keys.append((classtype, alert.count))
+        source_keys.append((_ip(alert.src_ip, "src_ip", index), alert.count))
+        destination_keys.append((_ip(alert.dst_ip, "dst_ip", index), alert.count))
+
+    sid_statistics = _statistics(sid_keys, lambda value: int(value))
+    classtype_statistics = _statistics(classtype_keys, lambda value: value)
+    source_statistics = _statistics(source_keys, _ip_order)
+    destination_statistics = _statistics(destination_keys, _ip_order)
+    return GroupStatistics(
+        sid_statistics=sid_statistics,
+        classtype_statistics=classtype_statistics,
+        top_sids=_top(sid_statistics, top_n, lambda value: int(value)),
+        top_classtypes=_top(classtype_statistics, top_n, lambda value: value),
+        top_sources=_top(source_statistics, top_n, _ip_order),
+        top_destinations=_top(destination_statistics, top_n, _ip_order),
     )

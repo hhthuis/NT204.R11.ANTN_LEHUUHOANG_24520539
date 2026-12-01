@@ -416,3 +416,26 @@ không phải số nguyên dương hoặc severity sai hợp đồng bị từ c
 period hoặc không khớp filter không tham gia bất kỳ tổng hay distribution nào.
 TC11 kiểm tra độc lập tổng và severity distribution bằng fixture lưu trong
 `TEST/BT3/BT4/TC11`.
+
+## 20. SID, classtype và Top-N IP
+
+Task 13 thêm `summarize_groups(alerts, top_n)`. Kết quả gồm bảng đầy đủ theo SID
+và classtype, cùng Top-N SID, classtype, source IP và destination IP. Mỗi dòng
+tiếp tục giữ cả `alert_count` và `event_count`.
+
+Chính sách ranking thống nhất:
+
+1. `alert_count` giảm dần;
+2. nếu bằng nhau, khóa tăng dần.
+
+SID được so sánh như số nguyên; IP được parse rồi so sánh theo version và giá
+trị địa chỉ, nên `192.0.2.2` đứng trước `192.0.2.10`. Classtype so sánh theo
+text. `event_count` được báo cáo nhưng không tham gia ranking, đúng chính sách
+đã chốt trong kế hoạch. `top_n` lấy từ cấu hình report và phải là số nguyên
+dương.
+
+Alert có `classtype=None` được đưa vào nhóm `UNCLASSIFIED`, không bị âm thầm bỏ
+khỏi thống kê. SID/IP/classtype sai hợp đồng trả `ReportStatisticsError`.
+`ReportGenerator` chỉ thống kê tập Alert đã qua query period/filter, rồi ghi sáu
+collection tương ứng vào `SecurityReport`. TC12 kiểm tra Top-N SID và hai hướng
+IP bằng fixture độc lập.
