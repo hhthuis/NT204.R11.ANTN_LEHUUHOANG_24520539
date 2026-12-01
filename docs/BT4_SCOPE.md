@@ -283,3 +283,26 @@ Metadata rule `msg`, `priority`, `classtype` không nằm trong khóa vì SID/re
 phải đại diện cho cùng một rule. Nếu hai detection cùng khóa có metadata rule
 mâu thuẫn, aggregator từ chối merge và rollback thay vì âm thầm chọn một giá
 trị. Optional metadata đang `None` có thể được bổ sung từ detection sau.
+
+## 15. Alert Manager
+
+Task 08 thêm điểm vào `AlertManager.handle(event)`:
+
+```text
+DetectionEvent
+      ↓
+validate → severity → filter → aggregate/repository
+      ↓
+AlertProcessingResult
+```
+
+Kết quả `created` và `aggregated` chỉ được trả sau khi SQLite đã ghi thành công.
+Event sai trả `rejected` với lý do validation. Event dưới ngưỡng hoặc SID bị
+suppression trả `filtered` và không gọi aggregator/repository. Lỗi SQLite trả
+`rejected`, code `storage_error`; lỗi merge trả `aggregation_error`. Hai trường
+hợp này được đếm thêm trong `processing_failures`, không bị báo nhầm là thành
+công và không làm mất transaction rollback.
+
+`AlertManagerSummary` giữ tổng event nhận, số created/aggregated/filtered/
+rejected, số lỗi xử lý và bảng đếm reason code được sắp xếp ổn định. Repository
+do caller quản lý vòng đời; manager không tự đóng database dùng chung.
