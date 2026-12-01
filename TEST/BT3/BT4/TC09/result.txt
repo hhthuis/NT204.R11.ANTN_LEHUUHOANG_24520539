@@ -1,0 +1,14 @@
+BT4 TC09 — persist and reload Alert without field loss — 2026-12-01
+
+$ ./venv/bin/python -m tests.bt4.reproduce_tc09
+TC09 PASS: persisted and reloaded all 19 Alert fields without loss
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt4/test_tc09_persistence.py -v
+tests/bt4/test_tc09_persistence.py::test_tc09_persist_and_reload_keeps_every_alert_field PASSED
+1 passed in 0.10s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1504 passed in 7.93s
+exit_code=0

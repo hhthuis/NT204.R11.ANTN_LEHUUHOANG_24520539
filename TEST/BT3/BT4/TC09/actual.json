@@ -1,0 +1,35 @@
+{
+  "alert_id": "tc09-alert-001",
+  "first_seen": "2026-12-01T03:00:00.000000Z",
+  "last_seen": "2026-12-01T03:00:45.000000Z",
+  "count": 4,
+  "sid": 100009,
+  "rev": 3,
+  "msg": "TC09 persistent alert",
+  "severity": "HIGH",
+  "src_ip": "192.0.2.10",
+  "dst_ip": "198.51.100.20",
+  "protocol": "TCP",
+  "application_protocol": "HTTP",
+  "priority": 2,
+  "classtype": "web-application-attack",
+  "src_ports": [
+    51000,
+    51001
+  ],
+  "dst_ports": [
+    80,
+    8080
+  ],
+  "flow_ids": [
+    "flow-tc09-a",
+    "flow-tc09-b"
+  ],
+  "packet_ids": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "schema_version": "1.0"
+}
