@@ -1,0 +1,21 @@
+BT4 Phase 3 Task 09: Alert repository query — 2026-12-01
+
+Coverage:
+- half-open first_seen interval [from_time, to_time)
+- timezone normalization to UTC
+- single and multiple severity filters
+- single and multiple SID filters
+- source/destination IPv4 and normalized IPv6 filters
+- all optional conditions combined with AND
+- empty result and duplicate filter values
+- deterministic first_seen/alert_id ordering
+- invalid timeframe, naive datetime, severity, SID and IP rejection
+- AlertQuery boundary type validation
+
+$ ./venv/bin/python -m pytest tests/bt4/test_repository_query.py -q
+24 passed in 2.33s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1566 passed in 12.17s
+exit_code=0

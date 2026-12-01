@@ -4,11 +4,18 @@ import json
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from ipaddress import ip_address
 from pathlib import Path
 from types import TracebackType
 from typing import Iterator, Sequence
 
-from ids.alerts.models import AggregationWindow, Alert, AlertGroupKey, AlertSeverity
+from ids.alerts.models import (
+    AggregationWindow,
+    Alert,
+    AlertGroupKey,
+    AlertQuery,
+    AlertSeverity,
+)
 
 
 SCHEMA_VERSION = 1
@@ -16,6 +23,10 @@ SCHEMA_VERSION = 1
 
 class AlertRepositoryError(RuntimeError):
     """SQLite or persisted-data failure with repository context."""
+
+
+class AlertQueryError(ValueError):
+    """Invalid query contract rejected before SQLite is accessed."""
 
 
 SCHEMA = """
@@ -158,6 +169,45 @@ def _alert(row: sqlite3.Row) -> Alert:
     )
 
 
+def _query_timestamp(value: datetime, field: str) -> str:
+    if not isinstance(value, datetime):
+        raise AlertQueryError(f"{field} must be a datetime")
+    if value.utcoffset() is None:
+        raise AlertQueryError(f"{field} must include a timezone")
+    try:
+        normalized = value.astimezone(timezone.utc)
+    except (OverflowError, ValueError) as error:
+        raise AlertQueryError(f"{field} is outside the supported datetime range") from error
+    return normalized.isoformat(timespec="microseconds").replace("+00:00", "Z")
+
+
+def _query_severities(values: tuple[AlertSeverity, ...]) -> tuple[str, ...]:
+    if not isinstance(values, tuple):
+        raise AlertQueryError("severities must be a tuple")
+    if any(not isinstance(value, AlertSeverity) for value in values):
+        raise AlertQueryError("severities must contain only AlertSeverity values")
+    return tuple(sorted({value.value for value in values}))
+
+
+def _query_sids(values: tuple[int, ...]) -> tuple[int, ...]:
+    if not isinstance(values, tuple):
+        raise AlertQueryError("sids must be a tuple")
+    if any(type(value) is not int or value <= 0 for value in values):
+        raise AlertQueryError("sids must contain only positive integers")
+    return tuple(sorted(set(values)))
+
+
+def _query_ip(value: str | None, field: str) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise AlertQueryError(f"{field} must be a valid IP address")
+    try:
+        return str(ip_address(value.strip()))
+    except ValueError as error:
+        raise AlertQueryError(f"{field} must be a valid IP address") from error
+
+
 class SQLiteAlertRepository:
     """One SQLite connection with autocommit and explicit atomic transactions."""
 
@@ -266,6 +316,45 @@ class SQLiteAlertRepository:
             "list alerts",
             f"SELECT {', '.join(COLUMNS)} FROM alerts "
             "ORDER BY first_seen ASC, alert_id ASC",
+        ).fetchall()
+        return tuple(_alert(row) for row in rows)
+
+    def query(self, query: AlertQuery) -> tuple[Alert, ...]:
+        """Find alerts by time and optional filters joined with logical AND."""
+        if not isinstance(query, AlertQuery):
+            raise TypeError("query must be an AlertQuery instance")
+
+        from_time = _query_timestamp(query.from_time, "from_time")
+        to_time = _query_timestamp(query.to_time, "to_time")
+        if from_time >= to_time:
+            raise AlertQueryError("from_time must be earlier than to_time")
+
+        severities = _query_severities(query.severities)
+        sids = _query_sids(query.sids)
+        src_ip = _query_ip(query.src_ip, "src_ip")
+        dst_ip = _query_ip(query.dst_ip, "dst_ip")
+
+        clauses = ["first_seen >= ?", "first_seen < ?"]
+        parameters: list[str | int] = [from_time, to_time]
+        if severities:
+            clauses.append(f"severity IN ({', '.join('?' for _ in severities)})")
+            parameters.extend(severities)
+        if sids:
+            clauses.append(f"sid IN ({', '.join('?' for _ in sids)})")
+            parameters.extend(sids)
+        if src_ip is not None:
+            clauses.append("src_ip = ?")
+            parameters.append(src_ip)
+        if dst_ip is not None:
+            clauses.append("dst_ip = ?")
+            parameters.append(dst_ip)
+
+        rows = self._execute(
+            "query alerts",
+            f"SELECT {', '.join(COLUMNS)} FROM alerts "
+            f"WHERE {' AND '.join(clauses)} "
+            "ORDER BY first_seen ASC, alert_id ASC",
+            parameters,
         ).fetchall()
         return tuple(_alert(row) for row in rows)
 

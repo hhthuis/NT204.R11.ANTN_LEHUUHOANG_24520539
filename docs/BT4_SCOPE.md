@@ -306,3 +306,27 @@ công và không làm mất transaction rollback.
 `AlertManagerSummary` giữ tổng event nhận, số created/aggregated/filtered/
 rejected, số lỗi xử lý và bảng đếm reason code được sắp xếp ổn định. Repository
 do caller quản lý vòng đời; manager không tự đóng database dùng chung.
+
+## 16. Truy vấn Alert
+
+Task 09 hiện thực `SQLiteAlertRepository.query(AlertQuery)`. Mỗi query bắt buộc
+có khoảng thời gian; repository chọn Alert theo:
+
+```text
+from_time <= alert.first_seen < to_time
+```
+
+Đây là khoảng nửa mở nên Alert đúng `to_time` không thuộc kết quả. Các mốc có
+timezone được đổi sang UTC trước khi truy vấn; mốc naive hoặc khoảng rỗng/ngược
+bị từ chối bằng `AlertQueryError`.
+
+Các điều kiện tùy chọn gồm một hoặc nhiều severity, một hoặc nhiều SID, source
+IP và destination IP. Nếu có nhiều điều kiện, tất cả được nối bằng `AND`; tuple
+rỗng nghĩa là không lọc theo trường đó. IP được chuẩn hóa bằng `ipaddress`, vì
+vậy IPv6 viết đầy đủ vẫn khớp địa chỉ dạng rút gọn đã lưu. Severity, SID và IP
+sai kiểu/giá trị bị chặn trước khi SQLite được gọi.
+
+SQL dùng placeholder cho toàn bộ giá trị đầu vào. Kết quả luôn sắp theo
+`first_seen ASC, alert_id ASC`, giúp test và report sau này có thứ tự ổn định.
+Task này chỉ trả các Alert đã lưu; serialize output và sinh report thuộc các
+task kế tiếp.
