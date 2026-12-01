@@ -1,0 +1,34 @@
+{
+  "results": [
+    {"status": "created", "alert_id": "tc08-group-1", "count": 1},
+    {"status": "created", "alert_id": "tc08-group-2", "count": 1}
+  ],
+  "groups": [
+    {
+      "alert_id": "tc08-group-1",
+      "first_seen": "2026-12-01T10:00:59.999999Z",
+      "last_seen": "2026-12-01T10:00:59.999999Z",
+      "count": 1,
+      "sid": 100801,
+      "src_ip": "192.0.2.10",
+      "dst_ip": "198.51.100.20",
+      "severity": "HIGH",
+      "src_ports": [51000],
+      "flow_ids": ["flow-a"],
+      "packet_ids": [1]
+    },
+    {
+      "alert_id": "tc08-group-2",
+      "first_seen": "2026-12-01T10:01:00.000000Z",
+      "last_seen": "2026-12-01T10:01:00.000000Z",
+      "count": 1,
+      "sid": 100801,
+      "src_ip": "192.0.2.10",
+      "dst_ip": "198.51.100.20",
+      "severity": "HIGH",
+      "src_ports": [51000],
+      "flow_ids": ["flow-a"],
+      "packet_ids": [2]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+BT4 TC08 — event at window end creates a new group — 2026-12-01
+
+$ ./venv/bin/python -m tests.bt4.reproduce_tc08
+event=1 status=created    alert_id=tc08-group-1 count=1
+event=2 status=created    alert_id=tc08-group-2 count=1
+TC08 PASS: 2 events produced 2 expected groups
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt4/test_tc08_outside_window.py -v
+tests/bt4/test_tc08_outside_window.py::test_tc08_event_at_window_end_creates_a_new_group PASSED
+1 passed in 0.12s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1526 passed in 10.39s
+exit_code=0
