@@ -1,0 +1,16 @@
+BT4 TC05 — suppressed SID is filtered and not stored — 2026-12-01
+
+$ ./venv/bin/python -m tests.bt4.reproduce_tc05
+event=1 status=filtered   code=sid_suppressed
+event=2 status=created    code=-
+TC05 PASS: repository_count=1, unique_ids=True
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt4/test_tc05_sid_suppression.py -v
+tests/bt4/test_tc05_sid_suppression.py::test_tc05_suppressed_sid_is_filtered_and_not_stored PASSED
+1 passed in 0.15s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1542 passed in 12.07s
+exit_code=0

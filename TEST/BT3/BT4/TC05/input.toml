@@ -1,0 +1,13 @@
+[severity]
+default_severity = "LOW"
+minimum_severity = "LOW"
+
+[severity.mapping]
+1 = "HIGH"
+
+[filtering]
+suppressed_sids = [105001]
+
+[aggregation]
+enabled = true
+window_seconds = 60
