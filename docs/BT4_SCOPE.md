@@ -439,3 +439,28 @@ khỏi thống kê. SID/IP/classtype sai hợp đồng trả `ReportStatisticsEr
 `ReportGenerator` chỉ thống kê tập Alert đã qua query period/filter, rồi ghi sáu
 collection tương ứng vào `SecurityReport`. TC12 kiểm tra Top-N SID và hai hướng
 IP bằng fixture độc lập.
+
+## 21. Protocol và thống kê theo thời gian
+
+Task 14 thêm `summarize_protocols_and_time()`. Transport protocol và application
+protocol được chuẩn hóa uppercase, nhóm theo key và sắp alphabet. Mỗi dòng vẫn
+có số nhóm Alert và tổng count. Transport hiện chấp nhận TCP/UDP đúng phạm vi
+pipeline; protocol hoặc application protocol rỗng/sai bị từ chối.
+
+Thống kê thời gian dùng bucket UTC cố định một giờ theo `Alert.first_seen`:
+
+```text
+[03:00:00, 04:00:00)
+[04:00:00, 05:00:00)
+```
+
+Alert đúng 04:00 thuộc bucket thứ hai. Timestamp có offset được đổi UTC trước
+khi xếp bucket. Chỉ bucket có dữ liệu được xuất và được sắp theo start tăng dần.
+Nếu period bắt đầu/kết thúc giữa giờ, biên bucket vẫn là đầu giờ UTC; tuy nhiên
+chỉ Alert đã qua repository query mới được đếm.
+
+`event_count` của bucket là tổng count đầy đủ của các nhóm được chọn theo
+first_seen, giống policy tổng quan; nó không khẳng định mọi detection con xảy
+ra trong đúng giờ đó. `ReportGenerator` ghi transport/application distributions
+và time buckets vào `SecurityReport`. TC13 kiểm tra các bảng này bằng fixture
+độc lập.

@@ -5,9 +5,11 @@ from ids.reports.models import ReportStatistic, SecurityReport, TimeBucketStatis
 from ids.reports.statistics import (
     GroupStatistics,
     OverviewStatistics,
+    ProtocolTimeStatistics,
     ReportStatisticsError,
     summarize_groups,
     summarize_overview,
+    summarize_protocols_and_time,
 )
 
 __all__ = [
@@ -15,10 +17,12 @@ __all__ = [
     "ReportGenerator",
     "GroupStatistics",
     "OverviewStatistics",
+    "ProtocolTimeStatistics",
     "ReportStatistic",
     "ReportStatisticsError",
     "SecurityReport",
     "TimeBucketStatistic",
     "summarize_groups",
     "summarize_overview",
+    "summarize_protocols_and_time",
 ]

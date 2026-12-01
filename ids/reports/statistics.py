@@ -3,11 +3,12 @@
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from ipaddress import ip_address
 from typing import Callable
 
 from ids.alerts.models import Alert, AlertSeverity, JsonModel
-from ids.reports.models import ReportStatistic
+from ids.reports.models import ReportStatistic, TimeBucketStatistic
 
 
 class ReportStatisticsError(ValueError):
@@ -33,6 +34,15 @@ class GroupStatistics(JsonModel):
     top_classtypes: tuple[ReportStatistic, ...] = ()
     top_sources: tuple[ReportStatistic, ...] = ()
     top_destinations: tuple[ReportStatistic, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class ProtocolTimeStatistics(JsonModel):
+    """Transport/application distributions and fixed UTC hourly buckets."""
+
+    transport_protocols: tuple[ReportStatistic, ...] = ()
+    application_protocols: tuple[ReportStatistic, ...] = ()
+    time_buckets: tuple[TimeBucketStatistic, ...] = ()
 
 
 UNCLASSIFIED_KEY = "UNCLASSIFIED"
@@ -174,4 +184,85 @@ def summarize_groups(alerts: Iterable[Alert], top_n: int) -> GroupStatistics:
         top_classtypes=_top(classtype_statistics, top_n, lambda value: value),
         top_sources=_top(source_statistics, top_n, _ip_order),
         top_destinations=_top(destination_statistics, top_n, _ip_order),
+    )
+
+
+def _protocol(value: str, field: str, index: int) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ReportStatisticsError(
+            f"alerts[{index}].{field} must be non-empty text"
+        )
+    normalized = value.strip().upper()
+    if field == "protocol" and normalized not in {"TCP", "UDP"}:
+        raise ReportStatisticsError(
+            f"alerts[{index}].protocol must be TCP or UDP"
+        )
+    return normalized
+
+
+def _hour_start(value: datetime, index: int) -> datetime:
+    try:
+        if not isinstance(value, datetime) or value.utcoffset() is None:
+            raise ValueError
+        normalized = value.astimezone(timezone.utc)
+        return normalized.replace(minute=0, second=0, microsecond=0)
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ReportStatisticsError(
+            f"alerts[{index}].first_seen must be a timezone-aware datetime"
+        ) from error
+
+
+def summarize_protocols_and_time(
+    alerts: Iterable[Alert],
+) -> ProtocolTimeStatistics:
+    """Group protocols and Alert.first_seen into fixed one-hour UTC buckets."""
+    items = _alert_items(alerts)
+    transport_keys: list[tuple[str, int]] = []
+    application_keys: list[tuple[str, int]] = []
+    bucket_alert_counts: Counter[datetime] = Counter()
+    bucket_event_counts: Counter[datetime] = Counter()
+
+    for index, alert in enumerate(items):
+        transport_keys.append(
+            (_protocol(alert.protocol, "protocol", index), alert.count)
+        )
+        application_keys.append(
+            (
+                _protocol(
+                    alert.application_protocol,
+                    "application_protocol",
+                    index,
+                ),
+                alert.count,
+            )
+        )
+        start = _hour_start(alert.first_seen, index)
+        bucket_alert_counts[start] += 1
+        bucket_event_counts[start] += alert.count
+
+    try:
+        time_buckets = tuple(
+            TimeBucketStatistic(
+                start=start,
+                end=start + timedelta(hours=1),
+                alert_count=bucket_alert_counts[start],
+                event_count=bucket_event_counts[start],
+            )
+            for start in sorted(bucket_alert_counts)
+        )
+    except OverflowError as error:
+        raise ReportStatisticsError(
+            "time bucket end is outside the supported datetime range"
+        ) from error
+
+    return ProtocolTimeStatistics(
+        transport_protocols=_statistics(
+            transport_keys,
+            lambda value: value,
+        ),
+        application_protocols=_statistics(
+            application_keys,
+            lambda value: value,
+        ),
+        time_buckets=time_buckets,
     )
