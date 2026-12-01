@@ -1,0 +1,11 @@
+[severity]
+default_severity = "LOW"
+minimum_severity = "HIGH"
+
+[severity.mapping]
+1 = "HIGH"
+4 = "LOW"
+
+[aggregation]
+enabled = true
+window_seconds = 60

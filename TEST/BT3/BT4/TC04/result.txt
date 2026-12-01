@@ -1,0 +1,16 @@
+BT4 TC04 — below-minimum severity is filtered and not stored — 2026-12-01
+
+$ ./venv/bin/python -m tests.bt4.reproduce_tc04
+event=1 status=filtered   code=severity_below_minimum
+event=2 status=created    code=-
+TC04 PASS: repository_count=1, unique_ids=True
+exit_code=0
+
+$ ./venv/bin/python -m pytest tests/bt4/test_tc04_severity_filter.py -v
+tests/bt4/test_tc04_severity_filter.py::test_tc04_below_minimum_severity_is_filtered_and_not_stored PASSED
+1 passed in 0.20s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1541 passed in 12.95s
+exit_code=0

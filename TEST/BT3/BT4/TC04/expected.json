@@ -1,0 +1,71 @@
+{
+  "results": [
+    {
+      "status": "filtered",
+      "code": "severity_below_minimum",
+      "reason": "Severity LOW is below configured minimum HIGH",
+      "alert": null
+    },
+    {
+      "status": "created",
+      "code": null,
+      "reason": null,
+      "alert": {
+        "alert_id": "00000000-0000-4000-8000-000000000001",
+        "first_seen": "2026-12-01T10:00:10.000000Z",
+        "last_seen": "2026-12-01T10:00:10.000000Z",
+        "count": 1,
+        "sid": 104002,
+        "rev": 1,
+        "msg": "TC04 high alert",
+        "severity": "HIGH",
+        "src_ip": "192.0.2.2",
+        "src_ports": [51002],
+        "dst_ip": "198.51.100.10",
+        "dst_ports": [80],
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "priority": 1,
+        "classtype": null,
+        "flow_ids": ["flow-high"],
+        "packet_ids": [2]
+      }
+    }
+  ],
+  "repository_count": 1,
+  "stored_alerts": [
+    {
+      "alert_id": "00000000-0000-4000-8000-000000000001",
+      "first_seen": "2026-12-01T10:00:10.000000Z",
+      "last_seen": "2026-12-01T10:00:10.000000Z",
+      "count": 1,
+      "sid": 104002,
+      "rev": 1,
+      "msg": "TC04 high alert",
+      "severity": "HIGH",
+      "src_ip": "192.0.2.2",
+      "src_ports": [51002],
+      "dst_ip": "198.51.100.10",
+      "dst_ports": [80],
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "priority": 1,
+      "classtype": null,
+      "flow_ids": ["flow-high"],
+      "packet_ids": [2]
+    }
+  ],
+  "alert_ids_unique": true,
+  "alert_ids_are_uuid": true,
+  "summary": {
+    "events_received": 2,
+    "alerts_created": 1,
+    "alerts_aggregated": 0,
+    "events_filtered": 1,
+    "events_rejected": 0,
+    "processing_failures": 0,
+    "reasons": [
+      {"code": "severity_below_minimum", "count": 1}
+    ]
+  }
+}
