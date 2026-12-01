@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "status": "created",
+      "alert_id": "tc06-group-1",
+      "count": 1
+    },
+    {
+      "status": "created",
+      "alert_id": "tc06-group-2",
+      "count": 1
+    },
+    {
+      "status": "created",
+      "alert_id": "tc06-group-3",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "alert_id": "tc06-group-1",
+      "first_seen": "2026-12-01T10:00:05.000000Z",
+      "last_seen": "2026-12-01T10:00:05.000000Z",
+      "count": 1,
+      "sid": 100601,
+      "src_ip": "192.0.2.1",
+      "dst_ip": "198.51.100.10",
+      "severity": "HIGH",
+      "src_ports": [
+        51001
+      ],
+      "flow_ids": [
+        "flow-a"
+      ],
+      "packet_ids": [
+        1
+      ]
+    },
+    {
+      "alert_id": "tc06-group-2",
+      "first_seen": "2026-12-01T10:00:10.000000Z",
+      "last_seen": "2026-12-01T10:00:10.000000Z",
+      "count": 1,
+      "sid": 100602,
+      "src_ip": "192.0.2.1",
+      "dst_ip": "198.51.100.10",
+      "severity": "HIGH",
+      "src_ports": [
+        51002
+      ],
+      "flow_ids": [
+        "flow-b"
+      ],
+      "packet_ids": [
+        2
+      ]
+    },
+    {
+      "alert_id": "tc06-group-3",
+      "first_seen": "2026-12-01T10:00:15.000000Z",
+      "last_seen": "2026-12-01T10:00:15.000000Z",
+      "count": 1,
+      "sid": 100601,
+      "src_ip": "192.0.2.2",
+      "dst_ip": "198.51.100.10",
+      "severity": "HIGH",
+      "src_ports": [
+        51003
+      ],
+      "flow_ids": [
+        "flow-c"
+      ],
+      "packet_ids": [
+        3
+      ]
+    }
+  ]
+}

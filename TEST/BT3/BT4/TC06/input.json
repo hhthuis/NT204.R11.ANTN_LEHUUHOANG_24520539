@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "2026-12-01T10:00:05+00:00",
+    "sid": 100601,
+    "rev": 1,
+    "msg": "TC06 rule A",
+    "src_ip": "192.0.2.1",
+    "src_port": 51001,
+    "dst_ip": "198.51.100.10",
+    "dst_port": 80,
+    "protocol": "TCP",
+    "application_protocol": "HTTP",
+    "priority": 1,
+    "classtype": "web-application-attack",
+    "flow_id": "flow-a",
+    "packet_id": 1
+  },
+  {
+    "timestamp": "2026-12-01T10:00:10+00:00",
+    "sid": 100602,
+    "rev": 1,
+    "msg": "TC06 rule B",
+    "src_ip": "192.0.2.1",
+    "src_port": 51002,
+    "dst_ip": "198.51.100.10",
+    "dst_port": 80,
+    "protocol": "TCP",
+    "application_protocol": "HTTP",
+    "priority": 1,
+    "classtype": "web-application-attack",
+    "flow_id": "flow-b",
+    "packet_id": 2
+  },
+  {
+    "timestamp": "2026-12-01T10:00:15+00:00",
+    "sid": 100601,
+    "rev": 1,
+    "msg": "TC06 rule A",
+    "src_ip": "192.0.2.2",
+    "src_port": 51003,
+    "dst_ip": "198.51.100.10",
+    "dst_port": 80,
+    "protocol": "TCP",
+    "application_protocol": "HTTP",
+    "priority": 1,
+    "classtype": "web-application-attack",
+    "flow_id": "flow-c",
+    "packet_id": 3
+  }
+]
