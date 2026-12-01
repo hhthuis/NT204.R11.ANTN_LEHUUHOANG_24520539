@@ -8,7 +8,7 @@ from pathlib import Path
 from types import TracebackType
 from typing import Iterator, Sequence
 
-from ids.alerts.models import Alert, AlertSeverity
+from ids.alerts.models import AggregationWindow, Alert, AlertGroupKey, AlertSeverity
 
 
 SCHEMA_VERSION = 1
@@ -45,6 +45,9 @@ CREATE INDEX IF NOT EXISTS idx_alerts_severity ON alerts(severity);
 CREATE INDEX IF NOT EXISTS idx_alerts_sid ON alerts(sid);
 CREATE INDEX IF NOT EXISTS idx_alerts_src_ip ON alerts(src_ip);
 CREATE INDEX IF NOT EXISTS idx_alerts_dst_ip ON alerts(dst_ip);
+CREATE INDEX IF NOT EXISTS idx_alerts_group_window ON alerts(
+    sid, rev, src_ip, dst_ip, severity, protocol, application_protocol, first_seen
+);
 """
 
 
@@ -208,6 +211,39 @@ class SQLiteAlertRepository:
             (alert_id,),
         ).fetchone()
         return None if row is None else _alert(row)
+
+    def find_group(
+        self, key: AlertGroupKey, window: AggregationWindow
+    ) -> Alert | None:
+        """Find the sole persisted group for one key in a half-open window."""
+        if not isinstance(key, AlertGroupKey):
+            raise TypeError("key must be an AlertGroupKey instance")
+        if not isinstance(window, AggregationWindow):
+            raise TypeError("window must be an AggregationWindow instance")
+        bounds = window.to_dict()
+        rows = self._execute(
+            "find alert aggregation group",
+            f"SELECT {', '.join(COLUMNS)} FROM alerts WHERE "
+            "sid = ? AND rev = ? AND src_ip = ? AND dst_ip = ? AND severity = ? "
+            "AND protocol = ? AND application_protocol = ? "
+            "AND first_seen >= ? AND first_seen < ? ORDER BY alert_id ASC LIMIT 2",
+            (
+                key.sid,
+                key.rev,
+                key.src_ip,
+                key.dst_ip,
+                key.severity.value,
+                key.protocol,
+                key.application_protocol,
+                bounds["start"],
+                bounds["end"],
+            ),
+        ).fetchall()
+        if len(rows) > 1:
+            raise AlertRepositoryError(
+                "Multiple Alert rows exist for the same aggregation key and window"
+            )
+        return None if not rows else _alert(rows[0])
 
     def update(self, alert: Alert) -> bool:
         record = _record(alert)

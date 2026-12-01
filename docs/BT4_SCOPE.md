@@ -262,3 +262,24 @@ thành `AlertRepositoryError` thay vì bị hiểu nhầm là đã lưu thành c
 
 Task 06 mới có đọc theo ID và liệt kê toàn bộ. Query theo thời gian, severity,
 SID và IP vẫn thuộc Task 09.
+
+## 14. Aggregation theo cửa sổ cố định
+
+Task 07 thêm `AlertAggregator`. Với mỗi `NormalizedDetection` đã có severity:
+
+1. Tính cửa sổ UTC cố định `[start, end)` dựa trên Unix epoch.
+2. Mở `BEGIN IMMEDIATE`.
+3. Tìm Alert có cùng `AlertGroupKey` và `first_seen` trong cửa sổ.
+4. Nếu chưa có, tạo Alert mới với UUID và `count=1`.
+5. Nếu đã có, cập nhật `count`, min `first_seen`, max `last_seen` và hợp nhất
+   các tập port/flow/packet.
+6. Commit cả bước tìm và create/update; lỗi ở bất kỳ bước nào sẽ rollback.
+
+Event đến không đúng thứ tự vẫn cập nhật đúng time bounds. Event đúng `end`
+thuộc cửa sổ kế tiếp. Khi `aggregation.enabled=false`, mỗi detection luôn tạo
+một Alert mới. Repository mở lại vẫn tìm và tiếp tục nhóm cũ.
+
+Metadata rule `msg`, `priority`, `classtype` không nằm trong khóa vì SID/revision
+phải đại diện cho cùng một rule. Nếu hai detection cùng khóa có metadata rule
+mâu thuẫn, aggregator từ chối merge và rollback thay vì âm thầm chọn một giá
+trị. Optional metadata đang `None` có thể được bổ sung từ detection sau.

@@ -1,0 +1,22 @@
+BT4 Phase 2 Task 07: fixed-window Alert aggregation — 2026-12-01
+
+Command: <repo>/venv/bin/python -m pytest tests/bt4/test_aggregation.py -v
+Collected: 19 items
+
+Coverage:
+- UTC epoch-aligned half-open windows and exact boundary
+- repeated detections aggregated in one group
+- out-of-order event time bounds
+- every aggregation-key field separates groups
+- disabled aggregation creates independent alerts
+- unique sorted port/flow/packet collections
+- continuation after repository reopen
+- metadata conflict rollback
+- severity/detection consistency and ID validation
+
+19 passed in 1.51s
+Exit code: 0
+
+Command: <repo>/venv/bin/python -m pytest -q
+1523 passed in 10.59s
+Exit code: 0
