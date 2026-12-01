@@ -1,0 +1,28 @@
+{
+  "from_time": "2026-12-01T03:00:00.000000Z",
+  "to_time": "2026-12-01T04:00:00.000000Z",
+  "total_alerts": 5,
+  "total_count": 15,
+  "severity_distribution": [
+    {
+      "key": "CRITICAL",
+      "alert_count": 1,
+      "event_count": 2
+    },
+    {
+      "key": "HIGH",
+      "alert_count": 2,
+      "event_count": 7
+    },
+    {
+      "key": "MEDIUM",
+      "alert_count": 1,
+      "event_count": 1
+    },
+    {
+      "key": "LOW",
+      "alert_count": 1,
+      "event_count": 5
+    }
+  ]
+}

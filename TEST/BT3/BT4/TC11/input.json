@@ -1,0 +1,66 @@
+{
+  "query": {
+    "from_time": "2026-12-01T10:00:00+07:00",
+    "to_time": "2026-12-01T11:00:00+07:00"
+  },
+  "generated_at": "2026-12-01T12:00:00+07:00",
+  "top_n": 3,
+  "alerts": [
+    {
+      "alert_id": "tc11-before",
+      "first_seen": "2026-12-01T09:59:59+07:00",
+      "count": 50,
+      "sid": 110001,
+      "severity": "LOW",
+      "description": "Excluded because it is before from_time"
+    },
+    {
+      "alert_id": "tc11-critical",
+      "first_seen": "2026-12-01T10:05:00+07:00",
+      "count": 2,
+      "sid": 110002,
+      "severity": "CRITICAL",
+      "description": "Selected critical group"
+    },
+    {
+      "alert_id": "tc11-high-a",
+      "first_seen": "2026-12-01T10:10:00+07:00",
+      "count": 3,
+      "sid": 110003,
+      "severity": "HIGH",
+      "description": "Selected first high group"
+    },
+    {
+      "alert_id": "tc11-high-b",
+      "first_seen": "2026-12-01T10:20:00+07:00",
+      "count": 4,
+      "sid": 110004,
+      "severity": "HIGH",
+      "description": "Selected second high group"
+    },
+    {
+      "alert_id": "tc11-medium",
+      "first_seen": "2026-12-01T10:30:00+07:00",
+      "count": 1,
+      "sid": 110005,
+      "severity": "MEDIUM",
+      "description": "Selected medium group"
+    },
+    {
+      "alert_id": "tc11-low",
+      "first_seen": "2026-12-01T10:40:00+07:00",
+      "count": 5,
+      "sid": 110006,
+      "severity": "LOW",
+      "description": "Selected low group"
+    },
+    {
+      "alert_id": "tc11-at-end",
+      "first_seen": "2026-12-01T11:00:00+07:00",
+      "count": 50,
+      "sid": 110007,
+      "severity": "CRITICAL",
+      "description": "Excluded because to_time is exclusive"
+    }
+  ]
+}
