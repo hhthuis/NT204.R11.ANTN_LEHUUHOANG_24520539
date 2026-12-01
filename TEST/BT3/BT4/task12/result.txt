@@ -1,0 +1,18 @@
+BT4 Phase 4 Task 12: overview and severity statistics — 2026-12-01
+
+Coverage:
+- zero totals and empty distribution
+- group total versus aggregated event total
+- per-severity alert_count and event_count
+- deterministic CRITICAL/HIGH/MEDIUM/LOW order
+- omitted absent severity levels
+- generator integration after repository query
+- invalid Alert, count and severity rejection
+
+$ ./venv/bin/python -m pytest tests/bt4/test_report_statistics.py -v
+11 passed in 0.14s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1603 passed in 15.56s
+exit_code=0

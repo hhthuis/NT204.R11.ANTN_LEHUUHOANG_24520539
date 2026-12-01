@@ -391,3 +391,28 @@ bảng Top-N ở Task 13, protocol/time ở Task 14.
 Lỗi query hoặc repository phải truyền ra caller, không được đổi thành report
 rỗng vì như vậy sẽ che giấu lỗi lưu trữ. Generator không đóng repository do
 caller sở hữu.
+
+## 19. Tổng quan và phân bố severity
+
+Task 12 thêm `summarize_overview()` trong `ids/reports/statistics.py`. Hàm nhận
+các Alert hiện tại đã được repository chọn và tính hai loại số đếm:
+
+```text
+total_alerts = số nhóm Alert
+total_count  = tổng Alert.count của các nhóm
+```
+
+Mỗi `ReportStatistic` severity cũng có `alert_count` và `event_count` theo đúng
+hai ý nghĩa trên. Ví dụ hai nhóm HIGH có count 3 và 4 tạo thống kê
+`HIGH(alert_count=2, event_count=7)`.
+
+Distribution chỉ chứa severity có dữ liệu và luôn theo thứ tự
+`CRITICAL, HIGH, MEDIUM, LOW`; vì vậy output không phụ thuộc thứ tự row SQLite.
+Không có Alert trả totals bằng 0 và tuple distribution rỗng. Alert có count
+không phải số nguyên dương hoặc severity sai hợp đồng bị từ chối bằng
+`ReportStatisticsError`, tránh xuất báo cáo có số liệu không đáng tin.
+
+`ReportGenerator` dùng overview này sau repository query, nên Alert ngoài
+period hoặc không khớp filter không tham gia bất kỳ tổng hay distribution nào.
+TC11 kiểm tra độc lập tổng và severity distribution bằng fixture lưu trong
+`TEST/BT3/BT4/TC11`.
