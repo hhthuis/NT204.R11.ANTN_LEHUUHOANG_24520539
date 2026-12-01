@@ -1,0 +1,70 @@
+{
+  "query": {
+    "from_time": "2026-12-01T10:00:00+07:00",
+    "to_time": "2026-12-01T11:00:00+07:00"
+  },
+  "generated_at": "2026-12-01T12:00:00+07:00",
+  "top_n": 2,
+  "alerts": [
+    {
+      "alert_id": "tc12-sid100-a",
+      "first_seen": "2026-12-01T10:05:00+07:00",
+      "count": 5,
+      "sid": 100,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "192.168.1.10",
+      "classtype": "web",
+      "description": "First SID 100 group"
+    },
+    {
+      "alert_id": "tc12-sid100-b",
+      "first_seen": "2026-12-01T10:10:00+07:00",
+      "count": 2,
+      "sid": 100,
+      "src_ip": "10.0.0.2",
+      "dst_ip": "192.168.1.20",
+      "classtype": "web",
+      "description": "Second SID 100 group"
+    },
+    {
+      "alert_id": "tc12-sid200-a",
+      "first_seen": "2026-12-01T10:20:00+07:00",
+      "count": 9,
+      "sid": 200,
+      "src_ip": "10.0.0.10",
+      "dst_ip": "192.168.1.10",
+      "classtype": "scan",
+      "description": "First SID 200 group"
+    },
+    {
+      "alert_id": "tc12-sid200-b",
+      "first_seen": "2026-12-01T10:30:00+07:00",
+      "count": 1,
+      "sid": 200,
+      "src_ip": "10.0.0.3",
+      "dst_ip": "192.168.1.10",
+      "classtype": "scan",
+      "description": "Second SID 200 group"
+    },
+    {
+      "alert_id": "tc12-sid300",
+      "first_seen": "2026-12-01T10:40:00+07:00",
+      "count": 4,
+      "sid": 300,
+      "src_ip": "10.0.0.3",
+      "dst_ip": "192.168.1.20",
+      "classtype": null,
+      "description": "Unclassified SID 300 group"
+    },
+    {
+      "alert_id": "tc12-at-end",
+      "first_seen": "2026-12-01T11:00:00+07:00",
+      "count": 100,
+      "sid": 50,
+      "src_ip": "10.0.0.1",
+      "dst_ip": "192.168.1.1",
+      "classtype": "excluded",
+      "description": "Excluded because to_time is exclusive"
+    }
+  ]
+}

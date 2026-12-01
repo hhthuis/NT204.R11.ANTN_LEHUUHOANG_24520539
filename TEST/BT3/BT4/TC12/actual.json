@@ -1,0 +1,84 @@
+{
+  "sid_statistics": [
+    {
+      "key": "100",
+      "alert_count": 2,
+      "event_count": 7
+    },
+    {
+      "key": "200",
+      "alert_count": 2,
+      "event_count": 10
+    },
+    {
+      "key": "300",
+      "alert_count": 1,
+      "event_count": 4
+    }
+  ],
+  "classtype_statistics": [
+    {
+      "key": "UNCLASSIFIED",
+      "alert_count": 1,
+      "event_count": 4
+    },
+    {
+      "key": "scan",
+      "alert_count": 2,
+      "event_count": 10
+    },
+    {
+      "key": "web",
+      "alert_count": 2,
+      "event_count": 7
+    }
+  ],
+  "top_sids": [
+    {
+      "key": "100",
+      "alert_count": 2,
+      "event_count": 7
+    },
+    {
+      "key": "200",
+      "alert_count": 2,
+      "event_count": 10
+    }
+  ],
+  "top_classtypes": [
+    {
+      "key": "scan",
+      "alert_count": 2,
+      "event_count": 10
+    },
+    {
+      "key": "web",
+      "alert_count": 2,
+      "event_count": 7
+    }
+  ],
+  "top_sources": [
+    {
+      "key": "10.0.0.2",
+      "alert_count": 2,
+      "event_count": 7
+    },
+    {
+      "key": "10.0.0.3",
+      "alert_count": 2,
+      "event_count": 5
+    }
+  ],
+  "top_destinations": [
+    {
+      "key": "192.168.1.10",
+      "alert_count": 3,
+      "event_count": 15
+    },
+    {
+      "key": "192.168.1.20",
+      "alert_count": 2,
+      "event_count": 6
+    }
+  ]
+}
