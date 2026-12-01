@@ -1,0 +1,75 @@
+{
+  "query": {
+    "from_time": "2026-12-01T10:00:00+07:00",
+    "to_time": "2026-12-01T11:00:00+07:00",
+    "severities": ["HIGH"],
+    "sids": [100010],
+    "src_ip": "192.0.2.10",
+    "dst_ip": "198.51.100.20"
+  },
+  "alerts": [
+    {
+      "alert_id": "tc10-before-time",
+      "first_seen": "2026-12-01T09:59:59+07:00",
+      "sid": 100010,
+      "severity": "HIGH",
+      "src_ip": "192.0.2.10",
+      "dst_ip": "198.51.100.20",
+      "reason": "Excluded: before from_time"
+    },
+    {
+      "alert_id": "tc10-wrong-severity",
+      "first_seen": "2026-12-01T10:10:00+07:00",
+      "sid": 100010,
+      "severity": "LOW",
+      "src_ip": "192.0.2.10",
+      "dst_ip": "198.51.100.20",
+      "reason": "Excluded: severity differs"
+    },
+    {
+      "alert_id": "tc10-match",
+      "first_seen": "2026-12-01T10:15:00+07:00",
+      "sid": 100010,
+      "severity": "HIGH",
+      "src_ip": "192.0.2.10",
+      "dst_ip": "198.51.100.20",
+      "reason": "Included: every condition matches"
+    },
+    {
+      "alert_id": "tc10-wrong-sid",
+      "first_seen": "2026-12-01T10:20:00+07:00",
+      "sid": 100011,
+      "severity": "HIGH",
+      "src_ip": "192.0.2.10",
+      "dst_ip": "198.51.100.20",
+      "reason": "Excluded: SID differs"
+    },
+    {
+      "alert_id": "tc10-wrong-source",
+      "first_seen": "2026-12-01T10:30:00+07:00",
+      "sid": 100010,
+      "severity": "HIGH",
+      "src_ip": "192.0.2.99",
+      "dst_ip": "198.51.100.20",
+      "reason": "Excluded: source IP differs"
+    },
+    {
+      "alert_id": "tc10-wrong-destination",
+      "first_seen": "2026-12-01T10:40:00+07:00",
+      "sid": 100010,
+      "severity": "HIGH",
+      "src_ip": "192.0.2.10",
+      "dst_ip": "198.51.100.99",
+      "reason": "Excluded: destination IP differs"
+    },
+    {
+      "alert_id": "tc10-at-exclusive-end",
+      "first_seen": "2026-12-01T11:00:00+07:00",
+      "sid": 100010,
+      "severity": "HIGH",
+      "src_ip": "192.0.2.10",
+      "dst_ip": "198.51.100.20",
+      "reason": "Excluded: exactly at to_time"
+    }
+  ]
+}
