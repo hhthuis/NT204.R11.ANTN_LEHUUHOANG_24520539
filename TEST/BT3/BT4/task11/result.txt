@@ -1,0 +1,20 @@
+BT4 Phase 4 Task 11: Report Generator and time range — 2026-12-01
+
+Coverage:
+- valid empty SecurityReport with zero counts and empty statistics
+- half-open first_seen time selection through AlertQuery
+- optional repository filters are preserved
+- group count versus aggregated event count
+- report period and generated_at normalized to UTC
+- configured top_n propagated into the report
+- invalid query and closed repository are not misreported as empty data
+- invalid/failing report clock has explicit generation errors
+- public boundary type validation
+
+$ ./venv/bin/python -m pytest tests/bt4/test_report_generator.py -v
+11 passed in 0.81s
+exit_code=0
+
+$ ./venv/bin/python -m pytest -q
+1592 passed in 14.80s
+exit_code=0

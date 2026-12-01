@@ -360,3 +360,34 @@ Writer hỗ trợ tạo mới hoặc append file. Lỗi mở, ghi, flush hoặc 
 chuyển thành `AlertOutputError`; caller không được xem thao tác đó là thành
 công. Hợp đồng processing không nhất quán cũng bị từ chối thay vì xuất dữ liệu
 sai.
+
+## 18. Report Generator và khoảng thời gian
+
+Task 11 thêm `ReportGenerator.generate(AlertQuery)`. Generator không đọc packet,
+Detection Event hay Alert change log; nó gọi repository để lấy trạng thái hiện
+tại của các nhóm Alert:
+
+```text
+AlertQuery + ReportConfig
+            |
+            v
+SQLiteAlertRepository.query()
+            |
+            v
+SecurityReport envelope
+```
+
+Period tiếp tục dùng policy `from_time <= first_seen < to_time` cùng các filter
+tùy chọn của `AlertQuery`. Timestamp period và `generated_at` được chuẩn hóa
+sang UTC. Clock được inject để kiểm thử tái lập được; clock sai hoặc thất bại
+trả `ReportGenerationError`.
+
+Ở bước nền này, report đã giữ `top_n`, `total_alerts` là số nhóm được chọn và
+`total_count` là tổng `Alert.count` của các nhóm đó. Nếu không có dữ liệu, hai
+giá trị bằng 0 và mọi collection thống kê là tuple rỗng; đây vẫn là một
+`SecurityReport` hợp lệ. Severity distribution được triển khai ở Task 12, các
+bảng Top-N ở Task 13, protocol/time ở Task 14.
+
+Lỗi query hoặc repository phải truyền ra caller, không được đổi thành report
+rỗng vì như vậy sẽ che giấu lỗi lưu trữ. Generator không đóng repository do
+caller sở hữu.
